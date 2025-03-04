@@ -4,8 +4,8 @@
 TagManager:
   serializedVersion: 3
   tags:
-  - Floor
-  - Corspe
+  - Ground
+  - Corpse
   layers:
   - Default
   - TransparentFX
@@ -16,7 +16,7 @@ TagManager:
   - Player
   - Corspe
   - Ground
-  - 
+  - Star
   - 
   - 
   - 

@@ -3,6 +3,7 @@ using UnityEngine;
 public class PlayerStatus : MonoBehaviour
 {
     public static Vector3 PlayerLastPosition;
+    public static int BonusStarCollected = 0;
 
     private void Start()
     {
