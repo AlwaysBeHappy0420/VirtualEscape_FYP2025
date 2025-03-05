@@ -39,9 +39,11 @@ public class SeeSawSpike : MechanicsStatic
         yield return new WaitForSeconds(waitTime);
         Die(Object);
 
+        //to stick the corpse with the spike
         Object.gameObject.GetComponent<FixedJoint2D>().enabled = true;
         Object.gameObject.GetComponent<FixedJoint2D>().connectedBody = transform.gameObject.GetComponent<Rigidbody2D>();
 
+        //letting the spike to become heavier to fall down
         transform.gameObject.GetComponent<Rigidbody2D>().mass = 1.0f;
     }
 
@@ -49,9 +51,11 @@ public class SeeSawSpike : MechanicsStatic
     {
         yield return new WaitForSeconds(waitTime);
 
+        //to stick the corpse with the spike
         Object.gameObject.GetComponent<FixedJoint2D>().enabled = true;
         Object.gameObject.GetComponent<FixedJoint2D>().connectedBody = transform.gameObject.GetComponent<Rigidbody2D>();
 
+        //letting the spike to become heavier to fall down
         transform.gameObject.GetComponent<Rigidbody2D>().mass = 1.0f;
     }
 }

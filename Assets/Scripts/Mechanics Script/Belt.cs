@@ -38,9 +38,13 @@ public class Belt : MonoBehaviour
     }
     private void OnCollisionStay2D(Collision2D collision)
     {
+        //to see what is on the belt
         Object = collision.gameObject;
 
+        //need something to be on the pressure plate
         if (PressureScript.Activated)
+            
+            //if either player or corpse, just slowly push it to the left or right
             if (Object.layer == LayerIndex || Object.layer == SecondLayerIndex)
             {
                 Object.transform.position += new Vector3(BeltSpeed * Direction, 0, 0);
