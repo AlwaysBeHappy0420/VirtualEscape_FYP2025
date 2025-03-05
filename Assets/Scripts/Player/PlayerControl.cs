@@ -71,6 +71,11 @@ public class PlayerControl : MonoBehaviour
             rb.gravityScale = 1;
     }
 
+    private void Grab()
+    {
+
+    }
+
     private void StatusCheck()
     {
         if (rb.linearVelocityY > 0)

@@ -4,7 +4,6 @@ using UnityEngine.Rendering.Universal;
 public abstract class MechanicsStatic : MonoBehaviour
 {
     [SerializeField]protected GameObject PlayerPrefab;
-
     public void Die(GameObject Object)
     {
         //dying animation
@@ -20,5 +19,6 @@ public abstract class MechanicsStatic : MonoBehaviour
             Instantiate(PlayerPrefab, PlayerStatus.PlayerLastPosition, Quaternion.identity);
             SceneStatus.IncreaseCorspeCount();
         }
+        
     }
 }
