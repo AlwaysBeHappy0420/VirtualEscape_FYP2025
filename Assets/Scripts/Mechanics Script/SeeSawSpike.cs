@@ -1,38 +1,57 @@
 using System.Collections;
+using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
 
 public class SeeSawSpike : MechanicsStatic
 {
+    //this is to detect which gameobject is collide with the spike
     private GameObject Object;
 
-    private int LayerIndex = 6;
-    private int SecondLayerIndex = 7;
+    private int LayerIndex = 6; //6 is player
+    private int SecondLayerIndex = 7; //7 is corpse
 
-    private float Waittime = 0.0f;
+    private float Waittime = 0.0f; //wait time to give reaction time for animation
+
+
     private void OnCollisionEnter2D(Collision2D collision)
     {
         Object = collision.gameObject;
+        //when player hit
         if(Object.layer == LayerIndex)
         {
             StartCoroutine(PlayerWaiting(Waittime));
         }
 
+        //when corpse hit
         if(Object.layer == SecondLayerIndex)
         {
             StartCoroutine(CorpseWaiting(Waittime));
         }
     }
 
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        Object = null;
+    }
+
     IEnumerator PlayerWaiting(float waitTime)
     {
         yield return new WaitForSeconds(waitTime);
         Die(Object);
+
+        Object.gameObject.GetComponent<FixedJoint2D>().enabled = true;
+        Object.gameObject.GetComponent<FixedJoint2D>().connectedBody = transform.gameObject.GetComponent<Rigidbody2D>();
+
+        transform.gameObject.GetComponent<Rigidbody2D>().mass = 1.0f;
     }
 
     IEnumerator CorpseWaiting(float waitTime)
     {
         yield return new WaitForSeconds(waitTime);
-        Object.transform.SetParent(transform);
-        //transform.gameObject.GetComponent<Rigidbody2D>().mass = 1.0f;
+
+        Object.gameObject.GetComponent<FixedJoint2D>().enabled = true;
+        Object.gameObject.GetComponent<FixedJoint2D>().connectedBody = transform.gameObject.GetComponent<Rigidbody2D>();
+
+        transform.gameObject.GetComponent<Rigidbody2D>().mass = 1.0f;
     }
 }
