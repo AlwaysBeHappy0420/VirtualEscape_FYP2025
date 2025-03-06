@@ -131,6 +131,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PlayerPrefab: {fileID: 5755041375790057424, guid: e864fdaaf307c454a99a5d09935842af, type: 3}
+  GrabbablePrefab: {fileID: 0}
 --- !u!61 &1831243403204186921
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -193,7 +194,7 @@ FixedJoint2D:
   m_BreakAction: 3
   m_AutoConfigureConnectedAnchor: 1
   m_Anchor: {x: 0, y: 0}
-  m_ConnectedAnchor: {x: -0.35528332, y: -1.015625}
+  m_ConnectedAnchor: {x: -0.3552834, y: -1.0156244}
   m_DampingRatio: 0
   m_Frequency: 0
 --- !u!1 &7380972549170039460
@@ -244,7 +245,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 1
+  m_Mass: 1.5
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 1
@@ -275,7 +276,7 @@ HingeJoint2D:
   m_BreakAction: 3
   m_AutoConfigureConnectedAnchor: 1
   m_Anchor: {x: -3.5, y: 0}
-  m_ConnectedAnchor: {x: 9.2, y: 0.6}
+  m_ConnectedAnchor: {x: 10.654647, y: -2.130001}
   m_UseConnectedAnchor: 1
   m_UseMotor: 0
   m_Motor:
@@ -298,6 +299,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PlayerPrefab: {fileID: 5755041375790057424, guid: e864fdaaf307c454a99a5d09935842af, type: 3}
+  GrabbablePrefab: {fileID: 0}
 --- !u!1 &8190213270288766707
 GameObject:
   m_ObjectHideFlags: 0
@@ -431,7 +433,7 @@ HingeJoint2D:
   m_BreakAction: 3
   m_AutoConfigureConnectedAnchor: 1
   m_Anchor: {x: 0.5, y: 0}
-  m_ConnectedAnchor: {x: -3.295, y: 0}
+  m_ConnectedAnchor: {x: -3.2949991, y: 0}
   m_UseConnectedAnchor: 1
   m_UseMotor: 0
   m_Motor:

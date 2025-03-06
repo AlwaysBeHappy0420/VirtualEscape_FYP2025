@@ -134,6 +134,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PlayerPrefab: {fileID: 5755041375790057424, guid: e864fdaaf307c454a99a5d09935842af, type: 3}
+  GrabbablePrefab: {fileID: 0}
 --- !u!58 &4358522981151418098
 CircleCollider2D:
   m_ObjectHideFlags: 0

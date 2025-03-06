@@ -7,29 +7,35 @@ public class GrabbableObject : MonoBehaviour
     // this is to detect if player is grabbing the point or not
     private bool IsGrabbing = false;
 
+    private int LayerIndex = 6; //6 is Player
+    private int SecondLayerIndex = 7; //7 is Corpse
+
     //since rigidbody is still in working, error may appear due to not completely zero, tolerance should be considered.
     private double Tolerance = 0.00000005f;
 
-    public Vector2 CenterPoint = new Vector2(0.0f, 0.0f);
-    public Vector2 BoxSize = new Vector2(1.0f, 1.0f);
-    public float Radius = 0.75f;
-
     private void Update()
     {
-        gameObject.GetComponent<BoxCollider2D>().offset = CenterPoint;
-        gameObject.GetComponent<CircleCollider2D>().offset = CenterPoint;
-        gameObject.GetComponent<BoxCollider2D>().size = BoxSize;
-        gameObject.GetComponent<CircleCollider2D>().radius = Radius;
+
     }
 
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
         Player = collision.gameObject;
+        if(Player.CompareTag("Player"))
+        {
+            Debug.Log("PlayerIN");
+            
+        }
+        else
+        {
+            return;
+        }
         //player need to press F and can grab only once
         if (Input.GetKey(KeyCode.F) &&!IsGrabbing)
         {
             //Stick the player at the point he is
+            Player.GetComponent<PlayerControl>().enabled = false;
             Player.GetComponent<TargetJoint2D>().enabled = true;
             IsGrabbing = true;
         }
@@ -38,10 +44,20 @@ public class GrabbableObject : MonoBehaviour
     private void OnCollisionStay2D(Collision2D collision)
     {
         Player = collision.gameObject;
+        if (Player.CompareTag("Player"))
+        {
+            Debug.Log("PlayerStay");
+            
+        }
+        else
+        {
+            return;
+        }
         //player need to press F and can grab only once
         if (Input.GetKey(KeyCode.F) && !IsGrabbing)
         {
             //Stick the player at the point he is
+            Player.GetComponent<PlayerControl>().enabled = false;
             Player.GetComponent<TargetJoint2D>().enabled = true;
             IsGrabbing = true;
         }
@@ -51,8 +67,14 @@ public class GrabbableObject : MonoBehaviour
     {
         Player = collision.gameObject;
 
+        if (Player.layer != LayerIndex)
+        {
+            return;
+        }
+        
+
         //Set the player velocity to zero, this should be avoiding the next if statement to return a void value by stopping the player movement
-        if(Player.GetComponent<TargetJoint2D>().enabled)
+        if (Player.GetComponent<TargetJoint2D>().enabled)
         {
             Player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
         }
@@ -64,13 +86,17 @@ public class GrabbableObject : MonoBehaviour
         }
         else
         {
-            Debug.Log("Sucessfully Grabbed");
+            if (IsGrabbing)
+                Debug.Log("Sucessfully Grabbed");
+            else
+                Debug.Log("In but not grab");
         }
-
+        
         //if player is stopped at the grab point, he may proceed to jump at that moment.
         //Jump can be failed due to rigidbody issue.
-        if(Input.GetKey(KeyCode.Space) && IsGrabbing)
-        {
+        if(Input.GetKey(KeyCode.Space)&& IsGrabbing)
+        { 
+            Player.GetComponent<PlayerControl>().enabled = true;
             Player.GetComponent<TargetJoint2D>().enabled = false;
             Player.GetComponent<Rigidbody2D>().AddForce(new Vector3(0, 10, 0), ForceMode2D.Impulse);
         }
@@ -80,8 +106,16 @@ public class GrabbableObject : MonoBehaviour
     {
         //After player has left the collision, reset all 
         Player = collision.gameObject;
+        if (Player.layer != LayerIndex || Player.layer != SecondLayerIndex)
+        {
+            return;
+        }
         Player.GetComponent<TargetJoint2D>().enabled = false;
-        IsGrabbing = false;
         Player = null;
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        IsGrabbing = false;
     }
 }

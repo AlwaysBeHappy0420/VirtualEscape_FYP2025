@@ -5,8 +5,6 @@ public abstract class MechanicsStatic : MonoBehaviour
 {
     [SerializeField]protected GameObject PlayerPrefab;
     [SerializeField] private GrabbableObject GrabbablePrefab;
-    private GrabbableObject[] SymmGrabbableObjects;
-    private GrabbableObject[] GrabbableObjects;
     public void Die(GameObject Object)
     {
         //dying animation
@@ -24,45 +22,28 @@ public abstract class MechanicsStatic : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="Object"> the object that is collide with the trap</param>
+    /// <param name="Xaxis"> the X axis from the collide object</param>
+    /// <param name="Yaxis"> the Y axis from the collide object</param>
+    /// <param name="Symmetrical"> if the object should have grabbable objects at both top/down or left/right side , default as no</param>
     public void CreateGrabbableObject(GameObject Object, float Xaxis, float Yaxis, bool Symmetrical = false)
     {
-        
+        GrabbableObject Obj1, Obj2,Obj3;
         if(Symmetrical)
         {
-            SymmGrabbableObjects[0] = Instantiate(GrabbablePrefab, new Vector3(Xaxis, Yaxis, 0), Quaternion.identity);
-            SymmGrabbableObjects[1] = Instantiate(GrabbablePrefab, new Vector3(-Xaxis, -Yaxis, 0), Quaternion.identity);
+            Obj1 = Instantiate(GrabbablePrefab, Object.transform.position + new Vector3(Xaxis, Yaxis, 0), Quaternion.identity);
+            Obj2 = Instantiate(GrabbablePrefab, Object.transform.position + new Vector3(-Xaxis, -Yaxis, 0), Quaternion.identity);
+            Obj1.transform.SetParent(Object.transform);
+            Obj2.transform.SetParent(Object.transform);
         }
         else
         {
-            for (int GrabbableInObject = GrabbableObjects.Length -1 ; GrabbableInObject < GrabbableObjects.Length; GrabbableInObject++)
-            {
-                GrabbableObjects[GrabbableInObject] = Instantiate(GrabbablePrefab, new Vector3(Xaxis, Yaxis, 0), Quaternion.identity);
-            }
-        }
 
-    }
-
-    public void DeleteGrabbableObject()
-    {
-        for (int i = 0; i < GrabbableObjects.Length; i++)
-            Destroy(GrabbableObjects[i]);
-        for (int j = 0; j < SymmGrabbableObjects.Length; j++)
-            Destroy(SymmGrabbableObjects[j]);
-    }
-
-    public void AdjustGrabbableObjectCenterPointAndSize(int IndexNumber, Vector2 CenterPoint, Vector2 BoxSize, float Radius)
-    {
-        for (int i =0;i<SymmGrabbableObjects.Length;i++)
-        {
-            SymmGrabbableObjects[i].BoxSize = BoxSize;
-            SymmGrabbableObjects[i].CenterPoint = CenterPoint;
-            SymmGrabbableObjects[i].Radius = Radius;
-        }
-        for(int j = 0; j<GrabbableObjects.Length;j++)
-        {
-            GrabbableObjects[j].Radius = Radius;
-            GrabbableObjects[j].CenterPoint = CenterPoint;
-            GrabbableObjects[j].BoxSize = BoxSize;
+            Obj3 = Instantiate(GrabbablePrefab, new Vector3(Xaxis, Yaxis, 0), Quaternion.identity);
+            Obj3.transform.SetParent(Object.transform);
         }
     }
 }

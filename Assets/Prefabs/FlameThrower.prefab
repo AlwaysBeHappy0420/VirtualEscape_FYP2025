@@ -357,5 +357,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PlayerPrefab: {fileID: 5755041375790057424, guid: e864fdaaf307c454a99a5d09935842af, type: 3}
+  GrabbablePrefab: {fileID: 0}
   FlameHeight: 1
   FlameWidth: 1
