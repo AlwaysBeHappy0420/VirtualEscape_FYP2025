@@ -100,6 +100,7 @@ GameObject:
   - component: {fileID: 9166996156917653800}
   - component: {fileID: 2764887565638878511}
   - component: {fileID: 7405703963420736215}
+  - component: {fileID: 3426437291031956939}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -204,7 +205,7 @@ MonoBehaviour:
   Jumpforce: 3.5
   GroundLayer:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 384
 --- !u!255 &7405703963420736215
 FixedJoint2D:
   m_ObjectHideFlags: 0
@@ -224,6 +225,26 @@ FixedJoint2D:
   m_ConnectedAnchor: {x: -1.9005527, y: 11}
   m_DampingRatio: 0
   m_Frequency: 0
+--- !u!257 &3426437291031956939
+TargetJoint2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5755041375790057424}
+  m_Enabled: 0
+  serializedVersion: 4
+  m_EnableCollision: 1
+  m_ConnectedRigidBody: {fileID: 0}
+  m_BreakForce: Infinity
+  m_BreakTorque: Infinity
+  m_BreakAction: 3
+  m_Anchor: {x: 0, y: 0}
+  m_Target: {x: 1.82, y: -2.35}
+  m_AutoConfigureTarget: 1
+  m_MaxForce: 10000
+  m_DampingRatio: 1
+  m_Frequency: 5
 --- !u!1 &8038933426799848562
 GameObject:
   m_ObjectHideFlags: 0

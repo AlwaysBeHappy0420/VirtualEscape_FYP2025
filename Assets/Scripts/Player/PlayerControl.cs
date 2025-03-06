@@ -9,7 +9,7 @@ public class PlayerControl : MonoBehaviour
     [SerializeField] private float MoveSpeed = 10.0f;
 
     // this variable is to control jumpforce
-    [SerializeField] private float Jumpforce = 3.5f;
+    [SerializeField] private float Jumpforce;
 
     //private bool IsJumping;
     private bool IsFalling;
@@ -32,6 +32,12 @@ public class PlayerControl : MonoBehaviour
 
     private void Update() 
     {
+        //Jump force needs to be controlled with delta time in case player is running on a lower fps screen
+        //by adding the value below can make the player jump higher
+        //each 0.01f can make the player jump 1.5x higher
+        //holding the bar can jump abit higher
+        Jumpforce = 0.04f / Time.deltaTime;
+
         Control();
         StatusCheck();
     }
@@ -71,11 +77,6 @@ public class PlayerControl : MonoBehaviour
             rb.gravityScale = 1;
     }
 
-    private void Grab()
-    {
-
-    }
-
     private void StatusCheck()
     {
         if (rb.linearVelocityY > 0)
@@ -100,7 +101,7 @@ public class PlayerControl : MonoBehaviour
 
     private bool IsGrounded()
     {
-        if (Physics2D.BoxCast(transform.position, new Vector2(2.0f, 2.0f), 0, -transform.up, GroundCheckDistance, GroundLayer))
+        if (Physics2D.BoxCast(transform.position, new Vector2(0.5f, 2.0f), 0, -transform.up, GroundCheckDistance, GroundLayer))
         {
             return true;
         }
@@ -108,6 +109,11 @@ public class PlayerControl : MonoBehaviour
         {
             return false;
         }
+    }
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.DrawCube(transform.position, new Vector3(0.5f, 2.0f, 0));
     }
 
 }

@@ -1,0 +1,87 @@
+using UnityEngine;
+
+public class GrabbableObject : MonoBehaviour
+{
+    //This is the game object which collides with the trigger
+    private GameObject Player;
+    // this is to detect if player is grabbing the point or not
+    private bool IsGrabbing = false;
+
+    //since rigidbody is still in working, error may appear due to not completely zero, tolerance should be considered.
+    private double Tolerance = 0.00000005f;
+
+    public Vector2 CenterPoint = new Vector2(0.0f, 0.0f);
+    public Vector2 BoxSize = new Vector2(1.0f, 1.0f);
+    public float Radius = 0.75f;
+
+    private void Update()
+    {
+        gameObject.GetComponent<BoxCollider2D>().offset = CenterPoint;
+        gameObject.GetComponent<CircleCollider2D>().offset = CenterPoint;
+        gameObject.GetComponent<BoxCollider2D>().size = BoxSize;
+        gameObject.GetComponent<CircleCollider2D>().radius = Radius;
+    }
+
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        Player = collision.gameObject;
+        //player need to press F and can grab only once
+        if (Input.GetKey(KeyCode.F) &&!IsGrabbing)
+        {
+            //Stick the player at the point he is
+            Player.GetComponent<TargetJoint2D>().enabled = true;
+            IsGrabbing = true;
+        }
+    }
+
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        Player = collision.gameObject;
+        //player need to press F and can grab only once
+        if (Input.GetKey(KeyCode.F) && !IsGrabbing)
+        {
+            //Stick the player at the point he is
+            Player.GetComponent<TargetJoint2D>().enabled = true;
+            IsGrabbing = true;
+        }
+    }
+
+    private void OnTriggerStay2D(Collider2D collision)
+    {
+        Player = collision.gameObject;
+
+        //Set the player velocity to zero, this should be avoiding the next if statement to return a void value by stopping the player movement
+        if(Player.GetComponent<TargetJoint2D>().enabled)
+        {
+            Player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+        }
+
+        //if player is still moving (movement bigger than tolerance value), and he is grabbing, then this should not be considered as grabbed and stopped
+        if ((Player.GetComponent<Rigidbody2D>().linearVelocityX > Tolerance || Player.GetComponent<Rigidbody2D>().linearVelocityY > Tolerance) && IsGrabbing)
+        {
+            return;
+        }
+        else
+        {
+            Debug.Log("Sucessfully Grabbed");
+        }
+
+        //if player is stopped at the grab point, he may proceed to jump at that moment.
+        //Jump can be failed due to rigidbody issue.
+        if(Input.GetKey(KeyCode.Space) && IsGrabbing)
+        {
+            Player.GetComponent<TargetJoint2D>().enabled = false;
+            Player.GetComponent<Rigidbody2D>().AddForce(new Vector3(0, 10, 0), ForceMode2D.Impulse);
+        }
+    }
+
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        //After player has left the collision, reset all 
+        Player = collision.gameObject;
+        Player.GetComponent<TargetJoint2D>().enabled = false;
+        IsGrabbing = false;
+        Player = null;
+    }
+}
