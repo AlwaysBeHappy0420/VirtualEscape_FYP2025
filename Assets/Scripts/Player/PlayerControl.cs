@@ -36,7 +36,7 @@ public class PlayerControl : MonoBehaviour
         //by adding the value below can make the player jump higher
         //each 0.01f can make the player jump 1.5x higher
         //holding the bar can jump abit higher
-        Jumpforce = 0.04f / Time.deltaTime;
+        Jumpforce = 0.035f / Time.deltaTime;
 
         Control();
         StatusCheck();

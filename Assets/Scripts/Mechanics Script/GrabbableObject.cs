@@ -69,6 +69,7 @@ public class GrabbableObject : MonoBehaviour
 
         if (Player.layer != LayerIndex)
         {
+            Debug.Log("Return First, this is bug");
             return;
         }
         
@@ -112,10 +113,22 @@ public class GrabbableObject : MonoBehaviour
         }
         Player.GetComponent<TargetJoint2D>().enabled = false;
         Player = null;
+        Player.GetComponent<PlayerControl>().enabled = true;
     }
 
     private void OnTriggerExit2D(Collider2D collision)
     {
+        Player = collision.gameObject;
+        if (Player.CompareTag("Player"))
+        {
+            Debug.Log("Player Exit");
+        }
+        else
+        {
+            return;
+        }
+
+        Player.GetComponent<PlayerControl>().enabled = true;
         IsGrabbing = false;
     }
 }

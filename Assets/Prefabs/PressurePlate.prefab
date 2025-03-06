@@ -98,7 +98,7 @@ GameObject:
   - component: {fileID: 899887384333571823}
   - component: {fileID: 8514646685592402078}
   - component: {fileID: 3386250058505155298}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PressurePlate
   m_TagString: Untagged
   m_Icon: {fileID: 0}
