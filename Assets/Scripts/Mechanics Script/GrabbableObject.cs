@@ -13,12 +13,6 @@ public class GrabbableObject : MonoBehaviour
     //since rigidbody is still in working, error may appear due to not completely zero, tolerance should be considered.
     private double Tolerance = 0.00000005f;
 
-    private void Update()
-    {
-
-    }
-
-
     private void OnCollisionEnter2D(Collision2D collision)
     {
         Player = collision.gameObject;

@@ -1,3 +1,4 @@
+using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -5,11 +6,13 @@ public class PlayerControl : MonoBehaviour
 {
     //this sctipt is to get inputs from player, and mostly in private to avoid misusage.
 
+
+    private bool Started = false;
     //this variable is to control move speed
     [SerializeField] private float MoveSpeed = 10.0f;
 
     // this variable is to control jumpforce
-    [SerializeField] private float Jumpforce;
+    [SerializeField] private float Jumpforce = 4f;
 
     //private bool IsJumping;
     private bool IsFalling;
@@ -18,13 +21,14 @@ public class PlayerControl : MonoBehaviour
     private Rigidbody2D rb;
 
     //this variable is to check if player is standing on ground;
-    [SerializeField]private LayerMask GroundLayer;
+    public LayerMask GroundLayer;
     private float GroundCheckDistance = 0.1f;
 
 
 
     private void Start()
     {
+        StartCoroutine(Wait());
         //this is to get player rigid body
         rb = transform.GetComponent<Rigidbody2D>();
     }
@@ -32,12 +36,8 @@ public class PlayerControl : MonoBehaviour
 
     private void Update() 
     {
-        //Jump force needs to be controlled with delta time in case player is running on a lower fps screen
-        //by adding the value below can make the player jump higher
-        //each 0.01f can make the player jump 1.5x higher
-        //holding the bar can jump abit higher
-        Jumpforce = 0.035f / Time.deltaTime;
-
+        if (!Started)
+            return;
         Control();
         StatusCheck();
     }
@@ -101,7 +101,7 @@ public class PlayerControl : MonoBehaviour
 
     private bool IsGrounded()
     {
-        if (Physics2D.BoxCast(transform.position, new Vector2(0.5f, 2.0f), 0, -transform.up, GroundCheckDistance, GroundLayer))
+        if (Physics2D.BoxCast(transform.position, new Vector2(0.5f, 4.0f), 0, -transform.up, GroundCheckDistance, GroundLayer))
         {
             return true;
         }
@@ -113,7 +113,12 @@ public class PlayerControl : MonoBehaviour
 
     private void OnDrawGizmos()
     {
-        Gizmos.DrawCube(transform.position, new Vector3(0.5f, 2.0f, 0));
+        Gizmos.DrawCube(transform.position, new Vector3(0.5f, 4.0f, 1));
     }
 
+    IEnumerator Wait()
+    {
+        yield return new WaitForSeconds(2.0f);
+        Started = true;
+    }
 }

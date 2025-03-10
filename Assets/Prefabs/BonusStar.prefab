@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8549613584206454461}
   - component: {fileID: 2503090962056186491}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Circle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -98,7 +98,7 @@ GameObject:
   - component: {fileID: 4642320346648846115}
   - component: {fileID: 8285079878126883892}
   - component: {fileID: 1808552440652213083}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: BonusStar
   m_TagString: Untagged
   m_Icon: {fileID: 0}

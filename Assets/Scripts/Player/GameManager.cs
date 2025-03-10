@@ -21,18 +21,13 @@ public class GameManager : MonoBehaviour
     void Update()
     {
         RefreshTime -= Time.deltaTime;
-        if(RefreshTime <=0)
+        if(RefreshTime <= 2)
         {
             CorpseCollecter();
             RefreshTime = TimeWanted;
             PlayerDetect(Player);
         }
 
-        if(Input.GetKeyDown(KeyCode.R))
-        {
-            PlayerStatus.Reset();
-            SceneManager.LoadScene(0);
-        }
 
     }
 

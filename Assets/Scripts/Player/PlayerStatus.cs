@@ -7,7 +7,7 @@ public class PlayerStatus : MonoBehaviour
 
     private void Start()
     {
-        PlayerLastPosition = new Vector3(0, 0, 0);
+        PlayerLastPosition = new Vector3(-11, 10, 0);
     }
 
     public static void SetPosition(Vector3 LastSavePoint)

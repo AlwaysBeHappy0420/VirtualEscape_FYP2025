@@ -194,7 +194,7 @@ FixedJoint2D:
   m_BreakAction: 3
   m_AutoConfigureConnectedAnchor: 1
   m_Anchor: {x: 0, y: 0}
-  m_ConnectedAnchor: {x: -0.35528353, y: -1.0156244}
+  m_ConnectedAnchor: {x: -0.35528332, y: -1.015625}
   m_DampingRatio: 0
   m_Frequency: 0
 --- !u!1 &7380972549170039460
@@ -208,7 +208,7 @@ GameObject:
   - component: {fileID: 8593899479614105281}
   - component: {fileID: 4643362972834155781}
   - component: {fileID: 4900682906926610764}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: SeeSawSpike
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -275,7 +275,7 @@ HingeJoint2D:
   m_BreakAction: 3
   m_AutoConfigureConnectedAnchor: 1
   m_Anchor: {x: -3.5, y: 0}
-  m_ConnectedAnchor: {x: 19.784649, y: 12.49}
+  m_ConnectedAnchor: {x: 9.2, y: 0.6}
   m_UseConnectedAnchor: 1
   m_UseMotor: 0
   m_Motor:
@@ -298,7 +298,7 @@ GameObject:
   - component: {fileID: 2319024890179685744}
   - component: {fileID: 7403095456816240111}
   - component: {fileID: 7748872589717343772}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}

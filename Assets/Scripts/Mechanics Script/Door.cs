@@ -7,10 +7,12 @@ public class Door : MonoBehaviour
     private Pressureplate PressureScript;
 
     //controlling the open/close by animation
-    [SerializeField]private Animator animator;
+    [SerializeField]private Vector3 CurrentPosition;
+    private float Height = 10.0f;
 
     private void Start()
     {
+        CurrentPosition = transform.position;
         PressureScript = PressurePlate.GetComponent<Pressureplate>();
         if(PressurePlate == null)
         {
@@ -24,12 +26,18 @@ public class Door : MonoBehaviour
         if (PressureScript == null)
             return;
 
-
         if (PressureScript.Activated)
-            animator.SetBool("Activated", true);
+        {
+            if (transform.position.y <= CurrentPosition.y + Height)
+                transform.position += new Vector3(0, 5 * Time.deltaTime, 0);
+        }
         else
-            animator.SetBool("Activated", false);
-
+        {
+            if (transform.position.y >= CurrentPosition.y)
+            {
+                transform.position -= new Vector3(0, 5 * Time.deltaTime, 0);
+            }
+        }
     }
 
 }

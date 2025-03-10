@@ -4,6 +4,10 @@ using UnityEngine;
 
 public class FlameThrower : MechanicsStatic
 {
+    //to define which pressure plate is the siwtch
+    [SerializeField] private GameObject PressurePlate;
+    private Pressureplate PressureScript;
+
     private int LayerIndex = 6; //6 is player
     private int SecondLayerIndex = 7; //7 is Corspe
 
@@ -19,31 +23,57 @@ public class FlameThrower : MechanicsStatic
     [Tooltip("Change this to adjust flame width")]
     public float FlameWidth = 1.0f;
 
+    private void Start()
+    {
+        PressureScript = PressurePlate.GetComponent<Pressureplate>();
+        if (PressurePlate == null)
+        {
+            Debug.LogError("There must be a PressurePlate attached to this sript");
+        }
+    }
+
     private void Update()
     {
-        transform.localScale = new Vector3 (FlameWidth,FlameHeight,0);
-    }
+        //to see if PressureScript is null
+        if (PressureScript == null)
+            return;
 
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        Object = collision.gameObject;
-        if(Object.layer == LayerIndex)
+        if (!PressureScript.Activated)
         {
-            StartCoroutine(PlayerWaiting(WaitTime));
+            transform.localScale = new Vector3(FlameWidth, FlameHeight, 0);
         }
-
-        if(Object.layer == SecondLayerIndex)
+        else
         {
-            StartCoroutine(CorpseWaiting(WaitTime));
+            transform.localScale = new Vector3(0, 0, 0);
         }
     }
 
-    private void OnCollisionExit2D(Collision2D collision)
+    private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.layer == LayerIndex)
-            Object = null;
-        if (collision.gameObject.layer == SecondLayerIndex)
-            Object = null;
+        if (!PressureScript.Activated)
+        {
+            Object = collision.gameObject;
+            if (Object.layer == LayerIndex)
+            {
+                StartCoroutine(PlayerWaiting(WaitTime));
+            }
+
+            if (Object.layer == SecondLayerIndex)
+            {
+                StartCoroutine(CorpseWaiting(WaitTime));
+            }
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (!PressureScript.Activated)
+        {
+            if (collision.gameObject.layer == LayerIndex)
+                Object = null;
+            if (collision.gameObject.layer == SecondLayerIndex)
+                Object = null;
+        }
     }
 
     IEnumerator PlayerWaiting(float waitTime)
