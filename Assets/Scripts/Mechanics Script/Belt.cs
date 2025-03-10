@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class Belt : MonoBehaviour
@@ -33,8 +34,7 @@ public class Belt : MonoBehaviour
     {
         //to see if PressureScript is null
         if (PressureScript == null)
-            return;
-
+         return;
     }
     private void OnCollisionStay2D(Collision2D collision)
     {
@@ -43,11 +43,17 @@ public class Belt : MonoBehaviour
 
         //need something to be on the pressure plate
         if (PressureScript.Activated)
-            
-            //if either player or corpse, just slowly push it to the left or right
-            if (Object.layer == LayerIndex || Object.layer == SecondLayerIndex)
-            {
-                Object.transform.position += new Vector3(BeltSpeed * Direction, 0, 0);
-            }
+        {
+            Object.gameObject.GetComponent<Rigidbody2D>().simulated = false;
+            Object.gameObject.GetComponent<Rigidbody2D>().simulated = true;
+            Object.transform.position += new Vector3(BeltSpeed * Direction, 0, 0);
+        }
+    }
+
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        if(PressureScript.Activated)
+        Object.gameObject.GetComponent<Rigidbody2D>().AddForce(new Vector2(1.0f * BeltSpeed, 0), ForceMode2D.Impulse);
+        Object = null;
     }
 }

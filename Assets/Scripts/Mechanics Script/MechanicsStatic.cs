@@ -36,6 +36,7 @@ public abstract class MechanicsStatic : MonoBehaviour
         {
             Obj1 = Instantiate(GrabbablePrefab, Object.transform.position + new Vector3(Xaxis, Yaxis, 0), Quaternion.identity);
             Obj2 = Instantiate(GrabbablePrefab, Object.transform.position + new Vector3(-Xaxis, -Yaxis, 0), Quaternion.identity);
+            //Obj1.transform.localScale = 
             Obj1.transform.SetParent(Object.transform);
             Obj2.transform.SetParent(Object.transform);
         }

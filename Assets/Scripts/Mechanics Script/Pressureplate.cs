@@ -5,6 +5,9 @@ public class Pressureplate : MonoBehaviour
     [Tooltip("Put in which trap you want to connect with")]
     public GameObject ObjectToBeConnectedWith;
 
+    [Tooltip("Tick this when it only works for ON/OFF")]
+    public bool Toggle;
+
     private int ObjectLayerIndex = 6; //6 == player layer
     private int ObjectSecondLayerIndex = 7; // 7 is corpse
 
@@ -14,14 +17,22 @@ public class Pressureplate : MonoBehaviour
     //this is a variable to hold the collision object
     private GameObject Object;
 
+    private void Update()
+    {
+        if(Toggle)
+        {
+            transform.gameObject.GetComponent<BoxCollider2D>().isTrigger = true;
+        }
+    }
+
     private void OnCollisionStay2D(Collision2D collision)
     {
         Object = collision.gameObject;
 
-        if (collision.gameObject.layer == ObjectLayerIndex)
+        if (Object.layer == ObjectLayerIndex)
             Activated = true;
 
-        if (collision.gameObject.layer == ObjectSecondLayerIndex)
+        if (Object.layer == ObjectSecondLayerIndex)
             Activated = true;
     }
 
@@ -37,5 +48,17 @@ public class Pressureplate : MonoBehaviour
             Activated = false;
         }
     }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        Object = collision.gameObject;
+
+        if (Object.layer == ObjectLayerIndex)
+            Activated = !Activated;
+
+        if (Object.layer == ObjectSecondLayerIndex)
+            Activated = !Activated;
+    }
+
 
 }

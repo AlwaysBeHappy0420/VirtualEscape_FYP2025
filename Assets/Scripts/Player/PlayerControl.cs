@@ -12,7 +12,7 @@ public class PlayerControl : MonoBehaviour
     [SerializeField] private float MoveSpeed = 10.0f;
 
     // this variable is to control jumpforce
-    [SerializeField] private float Jumpforce = 4f;
+    [SerializeField] private float Jumpforce = 2f;
 
     //private bool IsJumping;
     private bool IsFalling;
@@ -101,7 +101,7 @@ public class PlayerControl : MonoBehaviour
 
     private bool IsGrounded()
     {
-        if (Physics2D.BoxCast(transform.position, new Vector2(0.5f, 4.0f), 0, -transform.up, GroundCheckDistance, GroundLayer))
+        if (Physics2D.BoxCast(transform.position, new Vector2(0.5f, 1.5f), 0, -transform.up, GroundCheckDistance, GroundLayer))
         {
             return true;
         }
@@ -110,12 +110,6 @@ public class PlayerControl : MonoBehaviour
             return false;
         }
     }
-
-    private void OnDrawGizmos()
-    {
-        Gizmos.DrawCube(transform.position, new Vector3(0.5f, 4.0f, 1));
-    }
-
     IEnumerator Wait()
     {
         yield return new WaitForSeconds(2.0f);

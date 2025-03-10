@@ -180,4 +180,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ObjectToBeConnectedWith: {fileID: 0}
+  Toggle: 1
   Activated: 0

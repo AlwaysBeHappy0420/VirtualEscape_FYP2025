@@ -22,6 +22,7 @@ public class BuzzSaw : MechanicsStatic
     IEnumerator Wait(float waitTime)
     {
         yield return new WaitForSeconds(waitTime);
+        CreateGrabbableObject(Player, 0, 0.3f, true);
         Die(Player);
     }
 }
