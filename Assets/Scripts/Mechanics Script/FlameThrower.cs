@@ -23,6 +23,8 @@ public class FlameThrower : MechanicsStatic
     [Tooltip("Change this to adjust flame width")]
     public float FlameWidth = 1.0f;
 
+    [SerializeField] private Animator animator;
+
     private void Start()
     {
         PressureScript = PressurePlate.GetComponent<Pressureplate>();
@@ -40,11 +42,13 @@ public class FlameThrower : MechanicsStatic
 
         if (!PressureScript.Activated)
         {
-            transform.localScale = new Vector3(FlameWidth, FlameHeight, 0);
+            AnimationTime("IsOpened", true);
+            transform.gameObject.GetComponent<BoxCollider2D>().size = new Vector2(FlameWidth, FlameHeight);
         }
         else
         {
-            transform.localScale = new Vector3(0, 0, 0);
+            AnimationTime("IsOpened", false);
+            transform.gameObject.GetComponent<BoxCollider2D>().size = new Vector2(0, 0);
         }
     }
 
@@ -89,4 +93,8 @@ public class FlameThrower : MechanicsStatic
         Destroy(Object);
     }
 
+    private void AnimationTime(string AnimationName,bool True_False)
+    {
+        animator.SetBool(AnimationName, True_False);
+    }
 }

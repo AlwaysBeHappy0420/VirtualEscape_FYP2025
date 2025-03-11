@@ -35,7 +35,7 @@ public class NormalSpike : MechanicsStatic
     IEnumerator Wait(float WaitTime)
     {
         yield return new WaitForSeconds(WaitTime);
-        CreateGrabbableObject(Player, 0, 0.3f, true);
+        CreateGrabbableObject(Player, 0, 0.5f, true,true);
         Die(Player);
     }
 }

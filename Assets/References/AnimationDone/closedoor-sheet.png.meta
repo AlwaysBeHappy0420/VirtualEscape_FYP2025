@@ -1,0 +1,462 @@
+fileFormatVersion: 2
+guid: cb038f3fcb6fb614a8415bb3f29edeb6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 87692376736002034
+    second: closedoor-sheet_0
+  - first:
+      213: 4650925589363814496
+    second: closedoor-sheet_1
+  - first:
+      213: 8705089213139669259
+    second: closedoor-sheet_2
+  - first:
+      213: 3885466778286140911
+    second: closedoor-sheet_3
+  - first:
+      213: -4755452777628062450
+    second: closedoor-sheet_4
+  - first:
+      213: -7972652627761106031
+    second: closedoor-sheet_5
+  - first:
+      213: -2679481400291672387
+    second: closedoor-sheet_6
+  - first:
+      213: 8951946051023848782
+    second: closedoor-sheet_7
+  - first:
+      213: -5495849978607759654
+    second: closedoor-sheet_8
+  - first:
+      213: 6009005784591816301
+    second: closedoor-sheet_9
+  - first:
+      213: -8123808234023468864
+    second: closedoor-sheet_10
+  - first:
+      213: 2824649791707698703
+    second: closedoor-sheet_11
+  - first:
+      213: 3701651752572734582
+    second: closedoor-sheet_12
+  - first:
+      213: 1685104841960637800
+    second: closedoor-sheet_13
+  - first:
+      213: -5344300503019002921
+    second: closedoor-sheet_14
+  - first:
+      213: 5479263265962568906
+    second: closedoor-sheet_15
+  - first:
+      213: 6872729788893857889
+    second: closedoor-sheet_16
+  - first:
+      213: -6904892232214678388
+    second: closedoor-sheet_17
+  - first:
+      213: -8632353345567052597
+    second: closedoor-sheet_18
+  - first:
+      213: 1402844085134798325
+    second: closedoor-sheet_19
+  - first:
+      213: 2126819580241457706
+    second: closedoor-sheet_20
+  - first:
+      213: -4441515237704126826
+    second: closedoor-sheet_21
+  - first:
+      213: 9140156314111962686
+    second: closedoor-sheet_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: closedoor-sheet_0
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 0
+        width: 116
+        height: 181
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ffebd480cb873100800000000000000
+      internalID: 87692376736002034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: closedoor-sheet_1
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 0
+        width: 116
+        height: 181
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 060fdce8e286b8040800000000000000
+      internalID: 4650925589363814496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: closedoor-sheet_2
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 0
+        width: 116
+        height: 181
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b01564f8480bec870800000000000000
+      internalID: 8705089213139669259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: closedoor-sheet_3
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 0
+        width: 116
+        height: 181
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: feda352e273fbe530800000000000000
+      internalID: 3885466778286140911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: closedoor-sheet_4
+      rect:
+        serializedVersion: 2
+        x: 803
+        y: 0
+        width: 116
+        height: 181
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0da55be4ec310eb0800000000000000
+      internalID: -4755452777628062450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: closedoor-sheet_5
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 0
+        width: 116
+        height: 181
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 193f6bc0da27b5190800000000000000
+      internalID: -7972652627761106031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: closedoor-sheet_6
+      rect:
+        serializedVersion: 2
+        x: 1187
+        y: 0
+        width: 116
+        height: 181
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbe3959ecd190dad0800000000000000
+      internalID: -2679481400291672387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: closedoor-sheet_7
+      rect:
+        serializedVersion: 2
+        x: 1379
+        y: 0
+        width: 116
+        height: 181
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e45ccb30183bb3c70800000000000000
+      internalID: 8951946051023848782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: closedoor-sheet_8
+      rect:
+        serializedVersion: 2
+        x: 1571
+        y: 0
+        width: 116
+        height: 181
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ade0f3e0091dab3b0800000000000000
+      internalID: -5495849978607759654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: closedoor-sheet_9
+      rect:
+        serializedVersion: 2
+        x: 1763
+        y: 0
+        width: 116
+        height: 181
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d66dcdb8ce6446350800000000000000
+      internalID: 6009005784591816301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: closedoor-sheet_10
+      rect:
+        serializedVersion: 2
+        x: 1955
+        y: 0
+        width: 116
+        height: 181
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c043a3f37f624f80800000000000000
+      internalID: -8123808234023468864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: closedoor-sheet_11
+      rect:
+        serializedVersion: 2
+        x: 2147
+        y: 0
+        width: 122
+        height: 181
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f065e99150c233720800000000000000
+      internalID: 2824649791707698703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 75929ef2845fd584a8ca00b76e45e248
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      closedoor-sheet_0: 87692376736002034
+      closedoor-sheet_1: 4650925589363814496
+      closedoor-sheet_10: -8123808234023468864
+      closedoor-sheet_11: 2824649791707698703
+      closedoor-sheet_2: 8705089213139669259
+      closedoor-sheet_3: 3885466778286140911
+      closedoor-sheet_4: -4755452777628062450
+      closedoor-sheet_5: -7972652627761106031
+      closedoor-sheet_6: -2679481400291672387
+      closedoor-sheet_7: 8951946051023848782
+      closedoor-sheet_8: -5495849978607759654
+      closedoor-sheet_9: 6009005784591816301
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

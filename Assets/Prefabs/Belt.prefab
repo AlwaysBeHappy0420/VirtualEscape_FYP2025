@@ -93,8 +93,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PressurePlate: {fileID: 0}
-  BeltSpeed: 0.5
+  BeltSpeed: 1
   Direction: -1
+  Length: 0
+  Player_CorpseLayer:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!1 &5408617075266667918
 GameObject:
   m_ObjectHideFlags: 0

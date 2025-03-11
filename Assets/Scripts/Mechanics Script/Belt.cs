@@ -8,18 +8,19 @@ public class Belt : MonoBehaviour
     private Pressureplate PressureScript;
 
     [Tooltip("This controls the speed of the belt")]
-    [Range(0,0.5f)]
+    [Range(1,10f)]
     public float BeltSpeed = 1.0f;
 
     [Tooltip("This control the direction of the belt, Choose Only -1 or 1 ")]
     [Range(-1,1)]
     public int Direction = 1;
 
-    //this is a variable to hold what object is collide with the belt
-    private GameObject Object;
+    //To adjust the raycast length
+    [SerializeField] private float Length;
 
-    private int LayerIndex = 6; //6 is player
-    private int SecondLayerIndex = 7; // 7 is player
+    //to detect only player and corpse
+    [SerializeField] private LayerMask Player_CorpseLayer;
+    RaycastHit2D hit;
 
     private void Start()
     {
@@ -28,6 +29,7 @@ public class Belt : MonoBehaviour
         {
             Debug.LogError("There must be a PressurePlate attached to this sript");
         }
+        Length = transform.localScale.x;
     }
 
     private void Update()
@@ -35,25 +37,37 @@ public class Belt : MonoBehaviour
         //to see if PressureScript is null
         if (PressureScript == null)
          return;
-    }
-    private void OnCollisionStay2D(Collision2D collision)
-    {
-        //to see what is on the belt
-        Object = collision.gameObject;
 
-        //need something to be on the pressure plate
         if (PressureScript.Activated)
         {
-            Object.gameObject.GetComponent<Rigidbody2D>().simulated = false;
-            Object.gameObject.GetComponent<Rigidbody2D>().simulated = true;
-            Object.transform.position += new Vector3(BeltSpeed * Direction, 0, 0);
+            hit = Physics2D.Raycast(new Vector2(transform.position.x - Length / 2, transform.position.y + 1f), Vector2.right, Mathf.Infinity, Player_CorpseLayer);
+            if(hit == false)
+            {
+                return;
+            }
+            if (hit.collider.gameObject != null)
+            {
+                hit.transform.position += new Vector3(BeltSpeed * Direction * Time.deltaTime, 0, 0);
+            }
         }
     }
 
-    private void OnCollisionExit2D(Collision2D collision)
-    {
-        if(PressureScript.Activated)
-        Object.gameObject.GetComponent<Rigidbody2D>().AddForce(new Vector2(1.0f * BeltSpeed, 0), ForceMode2D.Impulse);
-        Object = null;
-    }
+    //private void OnCollisionStay2D(Collision2D collision)
+    //{
+    //    //to see what is on the belt
+    //    Object = collision.gameObject;
+
+    //    //need something to be on the pressure plate
+    //    if (PressureScript.Activated)
+    //    {
+    //        Object.transform.position += new Vector3(BeltSpeed * Direction, 0, 0);
+    //    }
+    //}
+
+    //private void OnCollisionExit2D(Collision2D collision)
+    //{
+    //    if(PressureScript.Activated)
+    //    Object.gameObject.GetComponent<Rigidbody2D>().AddForce(new Vector2(1.0f * BeltSpeed, 0), ForceMode2D.Impulse);
+    //    Object = null;
+    //}
 }

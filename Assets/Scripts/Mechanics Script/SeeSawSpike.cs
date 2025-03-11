@@ -37,8 +37,8 @@ public class SeeSawSpike : MechanicsStatic
     IEnumerator PlayerWaiting(float waitTime)
     {
         yield return new WaitForSeconds(waitTime);
-        CreateGrabbableObject(Object, 0, 0.3f, true);
-        Die(Object);
+        CreateGrabbableObject(Object, 0, 0.5f, true,true);
+        Die(Object,true);
 
         //to stick the corpse with the spike
         Object.gameObject.GetComponent<FixedJoint2D>().enabled = true;
