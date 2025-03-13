@@ -93,7 +93,7 @@ public class GrabbableObject : MonoBehaviour
         { 
             Player.GetComponent<PlayerControl>().enabled = true;
             Player.GetComponent<TargetJoint2D>().enabled = false;
-            Player.GetComponent<Rigidbody2D>().AddForce(new Vector3(0, 10, 0), ForceMode2D.Impulse);
+            Player.GetComponent<Rigidbody2D>().AddForce(new Vector3(0, 2, 0), ForceMode2D.Impulse);
         }
     }
 

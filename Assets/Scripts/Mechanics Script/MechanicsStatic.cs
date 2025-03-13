@@ -5,15 +5,13 @@ public abstract class MechanicsStatic : MonoBehaviour
 {
     [SerializeField]protected GameObject PlayerPrefab;
     [SerializeField] private GrabbableObject GrabbablePrefab;
-    private Vector3 NewScale = new Vector3(1f, 0.75f, 1);
+    private Vector3 NewScale = new Vector3(0.9f, 0.5f, 1);
 
     public void Die(GameObject Object, bool Heavier = false)
     {
         //dying animation
         Object.GetComponent<Rigidbody2D>().freezeRotation = false;
         Object.GetComponent<PlayerControl>().enabled = false;
-        Object.GetComponentInChildren<AudioListener>().enabled = false;
-        Object.GetComponentInChildren<UniversalAdditionalCameraData>().enabled = false;
         Object.gameObject.tag = "Corpse";
         Object.gameObject.layer = 7;
         Object.gameObject.name = "Corpse";
