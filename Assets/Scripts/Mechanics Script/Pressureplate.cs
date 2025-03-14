@@ -17,6 +17,7 @@ public class Pressureplate : MonoBehaviour
     //this is a variable to hold the collision object
     private GameObject Object;
 
+    [SerializeField] private Animator animator;
     private void Update()
     {
         if(Toggle)
@@ -27,6 +28,7 @@ public class Pressureplate : MonoBehaviour
 
     private void OnCollisionStay2D(Collision2D collision)
     {
+        animator.SetBool("IsPressed", true);
         Object = collision.gameObject;
 
         if (Object.layer == ObjectLayerIndex)
@@ -39,6 +41,7 @@ public class Pressureplate : MonoBehaviour
     private void OnCollisionExit2D(Collision2D collision)
     {
         Object = null;
+        animator.SetBool("IsPressed", false);
         if (collision.gameObject.layer == ObjectLayerIndex)
         {
             Activated = false;
@@ -52,6 +55,15 @@ public class Pressureplate : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
         Object = collision.gameObject;
+
+        if (Activated)
+        {
+            animator.SetBool("IsPressed", true);
+        }
+        else
+        {
+            animator.SetBool("IsPressed", false);
+        }
 
         if (Object.layer == ObjectLayerIndex)
             Activated = !Activated;

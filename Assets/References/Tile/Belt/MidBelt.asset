@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13b75c95f34a00d4e8c04f76b73312e6, type: 3}
+  m_Name: MidBelt
+  m_EditorClassIdentifier: 
+  m_AnimatedSprites:
+  - {fileID: -5510993592487579991, guid: b93518913eddb354cb2a437829ed3e70, type: 3}
+  - {fileID: -975077423516261585, guid: 64b26a139efe58143b1f8f84c0d0f562, type: 3}
+  - {fileID: -8220668926528321587, guid: 78842a6fa516b574b8090ff7ef655bfe, type: 3}
+  - {fileID: 5386825644995142469, guid: 58b201fd2d7f33f4580504ece2ad6333, type: 3}
+  - {fileID: -7664585312337601923, guid: 887667d86cbc82c4dad99045d07d20ae, type: 3}
+  - {fileID: -3701680582258260839, guid: 856bebc40d5c9f74c89cb17d1ad3aa44, type: 3}
+  - {fileID: 2582139407858125181, guid: 2b7f3a6c18120484c81e87fe27e42c65, type: 3}
+  - {fileID: 487240413337383725, guid: 4119bd446a9f6d04387d68394acf2515, type: 3}
+  - {fileID: -3228251779999604431, guid: c8ea2ae2846b84042b052ef0e955f82b, type: 3}
+  - {fileID: 8528123964842023695, guid: 3c979e5f96d0d584b88d414ccc70f393, type: 3}
+  - {fileID: 4361823943165212134, guid: 1fb84be0b6e8a2f4cacc6a4aed750bf0, type: 3}
+  - {fileID: 2475570865812312241, guid: cc403e15d963a38498b8e2c27eec214b, type: 3}
+  m_MinSpeed: 10
+  m_MaxSpeed: 10
+  m_AnimationStartTime: 0
+  m_AnimationStartFrame: 0
+  m_TileColliderType: 1
+  m_TileAnimationFlags: 0

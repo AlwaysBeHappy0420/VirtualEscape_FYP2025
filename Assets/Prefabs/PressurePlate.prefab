@@ -77,7 +77,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -9190513909347224925, guid: 23dac1b0f8695974d922bac090497fce, type: 3}
+  m_Sprite: {fileID: 1086331387851373080, guid: f0c659403a544ae458b968108d2543b3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -191,6 +191,7 @@ MonoBehaviour:
   ObjectToBeConnectedWith: {fileID: 0}
   Toggle: 1
   Activated: 0
+  animator: {fileID: 8074634177152164903}
 --- !u!61 &5440856031584538603
 BoxCollider2D:
   m_ObjectHideFlags: 0
