@@ -46,6 +46,7 @@ public class SeeSawSpike : MechanicsStatic
 
         //letting the spike to become heavier to fall down
         transform.gameObject.GetComponent<Rigidbody2D>().mass = 1.0f;
+        yield break;
     }
 
     IEnumerator CorpseWaiting(float waitTime)
@@ -58,5 +59,6 @@ public class SeeSawSpike : MechanicsStatic
 
         //letting the spike to become heavier to fall down
         transform.gameObject.GetComponent<Rigidbody2D>().mass = 1.0f;
+        yield break;
     }
 }

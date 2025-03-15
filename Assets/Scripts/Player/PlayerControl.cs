@@ -14,8 +14,10 @@ public class PlayerControl : MonoBehaviour
     // this variable is to control jumpforce
     [SerializeField] private float Jumpforce = 2f;
 
-    //private bool IsJumping;
-    private bool IsFalling;
+    public bool IsJumping;
+    public bool IsFalling;
+    public bool IsRunning;
+    public bool IsIdle;
 
     //this variable is to hold player rigidbody 2d
     private Rigidbody2D rb;
@@ -24,6 +26,7 @@ public class PlayerControl : MonoBehaviour
     public LayerMask GroundLayer;
     private float GroundCheckDistance = 0.1f;
 
+    private bool IsMovingRight = true;
 
 
     private void Start()
@@ -55,6 +58,34 @@ public class PlayerControl : MonoBehaviour
         Vector3 Direction = new Vector3(Input.GetAxis("Horizontal") * MoveSpeed * Time.deltaTime, 0, 0);
 
         transform.position += Direction;
+
+        if(Input.GetAxis("Horizontal") < 0.0f)
+        {
+            IsMovingRight = false;
+        }
+        else if (Input.GetAxis("Horizontal") > 0.0f)
+        {
+            IsMovingRight = true;
+        }
+
+        Flip(IsMovingRight);
+
+        if(!IsGrounded())
+        {
+            IsRunning = false;
+            IsIdle = false;
+            return;
+        }
+
+        if(Input.GetAxis("Horizontal") != 0.0f)
+        {
+            IsRunning = true;
+            IsIdle = false;
+        }
+        else
+        {
+            IsRunning = false;
+        }
     }
 
     private void JumpControl()
@@ -79,27 +110,40 @@ public class PlayerControl : MonoBehaviour
 
     private void StatusCheck()
     {
+        //if force is added to up then is jumping
         if (rb.linearVelocityY > 0)
         {
-            //IsJumping = true;
+            IsJumping = true;
+            IsIdle = false;
         }
         else
         {
-            //IsJumping = false;
+            IsJumping = false;
         }
+
+        //if force is added to down then is falling
         if (rb.linearVelocityY < 0)
         {
             IsFalling = true;
+            IsIdle = false;
         }
         else
         {
             IsFalling = false;
         }
 
+        //if nothing is doing then is idle
+        if (IsJumping) return;
+        if (IsFalling) return;
+        if (IsRunning) return;
+        if(!gameObject.CompareTag("Corpse"))
+        {
+            IsIdle = true;
+        }
     }
 
 
-    private bool IsGrounded()
+    public bool IsGrounded()
     {
         if (Physics2D.BoxCast(transform.position, new Vector2(0.5f, 1.5f), 0, -transform.up, GroundCheckDistance, GroundLayer))
         {
@@ -110,9 +154,20 @@ public class PlayerControl : MonoBehaviour
             return false;
         }
     }
+
+    private void Flip(bool FacingRight)
+    {
+        //rotating player by changing Y axis rotation to 180
+        if(!FacingRight)
+            transform.rotation = Quaternion.Euler(new Vector3(transform.rotation.x,180,transform.rotation.z));
+        else
+            transform.rotation = Quaternion.Euler(new Vector3(transform.rotation.x, 0 , transform.rotation.z));
+    }
+
     IEnumerator Wait()
     {
-        yield return new WaitForSeconds(2.0f);
+        yield return new WaitForSeconds(1.0f);
         Started = true;
+        yield break;
     }
 }
