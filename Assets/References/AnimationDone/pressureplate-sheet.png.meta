@@ -120,6 +120,19 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -334,7 +347,16 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      pressureplate-sheet_0: -9190513909347224925
+      pressureplate-sheet_1: 5369996277254520775
+      pressureplate-sheet_2: -6666893002432499199
+      pressureplate-sheet_3: -2766292987878453430
+      pressureplate-sheet_4: 6963095618485922220
+      pressureplate-sheet_5: -3328168268583429940
+      pressureplate-sheet_6: -8084635776394756685
+      pressureplate-sheet_7: 1062861746234710980
+      pressureplate-sheet_8: 8107793767251146172
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
