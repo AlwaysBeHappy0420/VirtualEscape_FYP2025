@@ -1,49 +1,49 @@
 fileFormatVersion: 2
-guid: aa21acaa9a454cd4cbfe3b797ef244f7
+guid: 81991a6a4f0bb5a4a99fa7700d3653d8
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3333254761949951694
-    second: walk 1_0
+      213: -6747106750420087653
+    second: DefaultWalk_0
   - first:
-      213: 7940832716429157321
-    second: walk 1_1
+      213: 5962802478555958696
+    second: DefaultWalk_1
   - first:
-      213: 7150543419540403252
-    second: walk 1_2
+      213: 139903234192815070
+    second: DefaultWalk_2
   - first:
-      213: -2329486858704168473
-    second: walk 1_3
+      213: -8474926522402797957
+    second: DefaultWalk_3
   - first:
-      213: 997774324659384114
-    second: walk 1_4
+      213: -7310039295888827891
+    second: DefaultWalk_4
   - first:
-      213: 6501237754767990083
-    second: walk 1_5
+      213: -8981638666068252373
+    second: DefaultWalk_5
   - first:
-      213: 1830525485031167292
-    second: walk 1_6
+      213: -5116732333139152472
+    second: DefaultWalk_6
   - first:
-      213: 8148620075498058241
-    second: walk 1_7
+      213: 6127634886472284614
+    second: DefaultWalk_7
   - first:
-      213: 2269413553915619824
-    second: walk 1_8
+      213: -3908542574165927982
+    second: DefaultWalk_8
   - first:
-      213: -2307391982236326712
-    second: walk 1_9
+      213: 2490966742967820894
+    second: DefaultWalk_9
   - first:
-      213: 665311326822030021
-    second: walk 1_10
+      213: 976733945249245853
+    second: DefaultWalk_10
   - first:
-      213: 2696617810030805284
-    second: walk 1_11
+      213: -8931688959255602465
+    second: DefaultWalk_11
   - first:
-      213: -2872079390340845009
-    second: walk 1_12
+      213: -3292735449962307059
+    second: DefaultWalk_12
   - first:
-      213: -7805263365611098577
-    second: walk 1_13
+      213: 817621819969857618
+    second: DefaultWalk_13
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -152,13 +152,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: walk 1_0
+      name: DefaultWalk_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 320
-        height: 320
+        width: 256
+        height: 256
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -167,20 +167,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0c9c2ecfac5129f49a1dce18c2377b99
-      internalID: 2002974339
+      spriteID: 3069b4ea51eecdd4ca12552ae888b4b6
+      internalID: 561944288
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: walk 1_1
+      name: DefaultWalk_1
       rect:
         serializedVersion: 2
-        x: 320
+        x: 256
         y: 0
-        width: 320
-        height: 320
+        width: 256
+        height: 256
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -189,20 +189,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 086f2f732d501ce4a861a964332b14a0
-      internalID: -317900781
+      spriteID: 0028b63dc180e6c49a4624a52c2cc457
+      internalID: 1465658435
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: walk 1_2
+      name: DefaultWalk_2
       rect:
         serializedVersion: 2
-        x: 640
+        x: 512
         y: 0
-        width: 320
-        height: 320
+        width: 256
+        height: 256
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -211,20 +211,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2a23d3f377e57084fb4377da76b481b7
-      internalID: -242921799
+      spriteID: 1f5069f016bd86947990997959b6b512
+      internalID: -1167333526
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: walk 1_3
+      name: DefaultWalk_3
       rect:
         serializedVersion: 2
-        x: 960
+        x: 768
         y: 0
-        width: 320
-        height: 320
+        width: 256
+        height: 256
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -233,20 +233,42 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1f1894829c8eca148ad0e15d5b204d99
-      internalID: 1201057641
+      spriteID: 29706f8cb332a8c41b088245567867c3
+      internalID: -245470119
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: walk 1_4
+      name: DefaultWalk_4
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a391775362bc3214e875bc7fda32e39e
+      internalID: 863554415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DefaultWalk_5
       rect:
         serializedVersion: 2
         x: 1280
         y: 0
-        width: 320
-        height: 320
+        width: 256
+        height: 256
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -255,20 +277,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9658e4673e0a61d40bbcbb11526f5ece
-      internalID: 1886332051
+      spriteID: 2a9dd8de79b2ad347b9ade38e818e8e0
+      internalID: -898600344
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: walk 1_5
+      name: DefaultWalk_6
       rect:
         serializedVersion: 2
-        x: 1600
+        x: 1536
         y: 0
-        width: 320
-        height: 320
+        width: 256
+        height: 256
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -277,20 +299,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ae40500af46b00a449f5a504c5994ec5
-      internalID: 250232037
+      spriteID: 092909e07a8e2204da3b34c4ba15437b
+      internalID: 1826801093
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: walk 1_6
+      name: DefaultWalk_7
       rect:
         serializedVersion: 2
-        x: 1920
+        x: 1792
         y: 0
-        width: 320
-        height: 320
+        width: 256
+        height: 256
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -299,30 +321,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 550e9c5890fca524392a88c667a7a669
-      internalID: -815016039
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: walk 1_7
-      rect:
-        serializedVersion: 2
-        x: 2240
-        y: 0
-        width: 320
-        height: 320
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c20eaf8c52d8aef48be6842638ad2717
-      internalID: -1717057446
+      spriteID: 5ca05a287f75da54f817f1a7d173cd9d
+      internalID: -245032672
       vertices: []
       indices: 
       edges: []
@@ -331,7 +331,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 6007847984703e045ac1d71e3bcb9157
+    spriteID: b5e90912a69b4b945a890504b1d5a474
     internalID: 0
     vertices: []
     indices: 
@@ -341,14 +341,14 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      walk 1_0: 2002974339
-      walk 1_1: -317900781
-      walk 1_2: -242921799
-      walk 1_3: 1201057641
-      walk 1_4: 1886332051
-      walk 1_5: 250232037
-      walk 1_6: -815016039
-      walk 1_7: -1717057446
+      DefaultWalk_0: 561944288
+      DefaultWalk_1: 1465658435
+      DefaultWalk_2: -1167333526
+      DefaultWalk_3: -245470119
+      DefaultWalk_4: 863554415
+      DefaultWalk_5: -898600344
+      DefaultWalk_6: 1826801093
+      DefaultWalk_7: -245032672
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
