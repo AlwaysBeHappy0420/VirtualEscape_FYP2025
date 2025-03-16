@@ -11,7 +11,7 @@ public class AnimationState : MonoBehaviour
     //animator is independent from player (attaching this to sprite, only appearance will be changed)
     private Animator animator;
 
-    [Header("ANIMATIONS")]
+    [Header("==============ANIMATIONS=================")]
     public AnimatorOverrideController[] AnimationsArray; // this is an array to hold animations that is going to be replace
     //if new specific aniamtions is added, should be adding a who new animator override controller
 
@@ -29,7 +29,7 @@ public class AnimationState : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
+        
         if (Player == null)
             Player = GameObject.FindGameObjectWithTag("Player");
 
@@ -41,18 +41,26 @@ public class AnimationState : MonoBehaviour
         }
 
         //Changing Animation State Start
-        if (PlayerScript.IsJumping) animator.SetBool("IsJumping", true);
-        else animator.SetBool("IsJumping", false);
+        if (PlayerScript.IsJumping) 
+            animator.SetBool("IsJumping", true);
+        else 
+            animator.SetBool("IsJumping", false);
 
-        if (PlayerScript.IsRunning) animator.SetBool("IsRunning", true);
-        else animator.SetBool("IsRunning", false);
+        if (PlayerScript.IsRunning) 
+            animator.SetBool("IsRunning", true);
+        else 
+            animator.SetBool("IsRunning", false);
 
 
-        if (PlayerScript.IsFalling) animator.SetBool("IsFalling", true);
-        else animator.SetBool("IsFalling", false);
+        if (PlayerScript.IsFalling) 
+            animator.SetBool("IsFalling", true);
+        else 
+            animator.SetBool("IsFalling", false);
 
-        if(PlayerScript.IsIdle) animator.SetBool("IsIdle", true);
-        else animator.SetBool("IsIdle", false);
+        if(PlayerScript.IsIdle) 
+            animator.SetBool("IsIdle", true);
+        else 
+            animator.SetBool("IsIdle", false);
 
         //Changing Animations State End
 

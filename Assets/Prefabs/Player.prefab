@@ -245,6 +245,7 @@ MonoBehaviour:
   IsJumping: 0
   IsFalling: 0
   IsRunning: 0
+  IsIdle: 0
   GroundLayer:
     serializedVersion: 2
     m_Bits: 384

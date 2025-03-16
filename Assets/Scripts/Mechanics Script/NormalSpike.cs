@@ -7,6 +7,7 @@ public class NormalSpike : MechanicsStatic
 {
     //this layer is to define which layer will be affected by the spike
     [SerializeField] private int ObjectLayerIndex = 6;
+    [SerializeField] private int SecondLayerIndex = 7;
 
     //this is to know what has collide with the spike, mostly player
     private GameObject Player;
@@ -18,11 +19,18 @@ public class NormalSpike : MechanicsStatic
     //this is to detect whether player is on collider
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        Player = collision.gameObject;
         //detect using layer
-        if(collision.gameObject.layer == ObjectLayerIndex)
+        if (collision.gameObject.layer == ObjectLayerIndex)
         {
-            Player = collision.gameObject;
+            
             StartCoroutine(Wait(WaitTime));
+        }
+
+        //when corpse hit
+        if (Player.layer == SecondLayerIndex)
+        {
+            StartCoroutine(CorpseWaiting(WaitTime));
         }
     }
 
@@ -37,5 +45,26 @@ public class NormalSpike : MechanicsStatic
         yield return new WaitForSeconds(WaitTime);
         CreateGrabbableObject(Player, 0, 0.5f, true,true);
         Die(Player);
+
+        //to stick the corpse with the spike
+        Player.GetComponent<FixedJoint2D>().enabled = true;
+        Player.GetComponent<FixedJoint2D>().connectedBody = transform.gameObject.GetComponent<Rigidbody2D>();
+
+        //letting the spike to become heavier to fall down
+        transform.gameObject.GetComponent<Rigidbody2D>().mass = 1.0f;
+        yield break;
+    }
+
+    IEnumerator CorpseWaiting(float waitTime)
+    {
+        yield return new WaitForSeconds(waitTime);
+
+        //to stick the corpse with the spike
+        Player.GetComponent<FixedJoint2D>().enabled = true;
+        Player.GetComponent<FixedJoint2D>().connectedBody = transform.gameObject.GetComponent<Rigidbody2D>();
+
+        //letting the spike to become heavier to fall down
+        transform.gameObject.GetComponent<Rigidbody2D>().mass = 1.0f;
+        yield break;
     }
 }

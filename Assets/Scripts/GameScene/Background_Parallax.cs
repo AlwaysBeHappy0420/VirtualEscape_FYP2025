@@ -20,7 +20,7 @@ public class Background_Parallax : MonoBehaviour
         dist = cam.transform.position.x * parallaxEffect;
         temp = (cam.transform.position.x * (1 - parallaxEffect));
 
-        transform.position = new Vector3(startpos + dist, transform.position.y, transform.position.z);
+        transform.position = new Vector3(startpos + dist, cam.transform.position.y, transform.position.z);
 
         if (temp > startpos + length)
             startpos += length;

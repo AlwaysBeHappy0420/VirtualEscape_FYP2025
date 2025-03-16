@@ -5,7 +5,7 @@ public abstract class MechanicsStatic : MonoBehaviour
 {
     [SerializeField]protected GameObject PlayerPrefab;
     [SerializeField] private GrabbableObject GrabbablePrefab;
-    private Vector3 NewScale = new Vector3(0.9f, 0.5f, 1);
+    private Vector3 NewScale = new Vector3(0.8f, 0.5f, 1);
 
     public void Die(GameObject Object, bool Heavier = false)
     {

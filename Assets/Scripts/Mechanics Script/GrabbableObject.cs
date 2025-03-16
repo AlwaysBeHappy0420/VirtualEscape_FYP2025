@@ -7,11 +7,14 @@ public class GrabbableObject : MonoBehaviour
     // this is to detect if player is grabbing the point or not
     private bool IsGrabbing = false;
 
+    public LayerMask PlayerLayer;
     private int LayerIndex = 6; //6 is Player
     private int SecondLayerIndex = 7; //7 is Corpse
 
     //since rigidbody is still in working, error may appear due to not completely zero, tolerance should be considered.
     private double Tolerance = 0.00000005f;
+
+    private ContactPoint2D[] ContactPoints;
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -63,7 +66,8 @@ public class GrabbableObject : MonoBehaviour
 
         if (Player.layer != LayerIndex)
         {
-            Debug.Log("Return First, this is bug");
+            Player = null;
+            Debug.Log("Return First, I cannot get this object layer");
             return;
         }
         
@@ -93,7 +97,7 @@ public class GrabbableObject : MonoBehaviour
         { 
             Player.GetComponent<PlayerControl>().enabled = true;
             Player.GetComponent<TargetJoint2D>().enabled = false;
-            Player.GetComponent<Rigidbody2D>().AddForce(new Vector3(0, 2, 0), ForceMode2D.Impulse);
+            Player.GetComponent<Rigidbody2D>().AddForce(new Vector3(0, 10, 0), ForceMode2D.Impulse);
         }
     }
 

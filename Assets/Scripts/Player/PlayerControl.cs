@@ -43,6 +43,11 @@ public class PlayerControl : MonoBehaviour
             return;
         Control();
         StatusCheck();
+
+        if(rb.linearVelocityY > 5.0f)
+        {
+            rb.linearVelocityY = 5.0f;
+        }
     }
 
     private void FixedUpdate()
