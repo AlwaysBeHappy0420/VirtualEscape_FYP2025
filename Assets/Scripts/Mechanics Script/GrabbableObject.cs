@@ -83,13 +83,6 @@ public class GrabbableObject : MonoBehaviour
         {
             return;
         }
-        else
-        {
-            if (IsGrabbing)
-                Debug.Log("Sucessfully Grabbed");
-            else
-                Debug.Log("In but not grab");
-        }
         
         //if player is stopped at the grab point, he may proceed to jump at that moment.
         //Jump can be failed due to rigidbody issue.

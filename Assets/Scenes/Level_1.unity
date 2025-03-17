@@ -3830,6 +3830,11 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!1 &800395440 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8068313551593089161, guid: 17c95ecf8f92a534a901cce6c618c1d1, type: 3}
+  m_PrefabInstance: {fileID: 1051016930}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &809336478
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6581,37 +6586,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 899887384333571823, guid: 17c95ecf8f92a534a901cce6c618c1d1, type: 3}
   m_PrefabInstance: {fileID: 1425825315}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1441958394
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1441958395}
-  m_Layer: 0
-  m_Name: GameObject
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1441958395
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1441958394}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.87, y: -21.83, z: 0.04147966}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1448160937
 GameObject:
   m_ObjectHideFlags: 0
@@ -6861,11 +6835,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2459491674075438101, guid: e864fdaaf307c454a99a5d09935842af, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 57.5
+      value: 73.3
       objectReference: {fileID: 0}
     - target: {fileID: 2459491674075438101, guid: e864fdaaf307c454a99a5d09935842af, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -15.4
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2459491674075438101, guid: e864fdaaf307c454a99a5d09935842af, type: 3}
       propertyPath: m_LocalPosition.z
@@ -7572,6 +7546,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FlameThrower
       objectReference: {fileID: 0}
+    - target: {fileID: 7015438531090100339, guid: 66cf4e99857105b449aaafb54fe7e687, type: 3}
+      propertyPath: PressurePlate
+      value: 
+      objectReference: {fileID: 800395440}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -43902,7 +43880,7 @@ Tilemap:
       - {fileID: -4485191316407643022, guid: a81a13721aaabb44d8d77cdcf9af3ede, type: 3}
       - {fileID: 6923932584941928557, guid: d52527175f8bca74885d9775533d8cab, type: 3}
       - {fileID: 7382902596709267638, guid: 8a9728119c023504d958550d8182cc43, type: 3}
-      m_AnimationSpeed: 10.000001
+      m_AnimationSpeed: 10
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 17, y: -31, z: 0}
@@ -43921,7 +43899,7 @@ Tilemap:
       - {fileID: -4485191316407643022, guid: a81a13721aaabb44d8d77cdcf9af3ede, type: 3}
       - {fileID: 6923932584941928557, guid: d52527175f8bca74885d9775533d8cab, type: 3}
       - {fileID: 7382902596709267638, guid: 8a9728119c023504d958550d8182cc43, type: 3}
-      m_AnimationSpeed: 10
+      m_AnimationSpeed: 10.000001
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 18, y: -31, z: 0}
@@ -43978,7 +43956,7 @@ Tilemap:
       - {fileID: -4485191316407643022, guid: a81a13721aaabb44d8d77cdcf9af3ede, type: 3}
       - {fileID: 6923932584941928557, guid: d52527175f8bca74885d9775533d8cab, type: 3}
       - {fileID: 7382902596709267638, guid: 8a9728119c023504d958550d8182cc43, type: 3}
-      m_AnimationSpeed: 10
+      m_AnimationSpeed: 10.000001
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 21, y: -31, z: 0}
@@ -44016,7 +43994,7 @@ Tilemap:
       - {fileID: 4845277955836595489, guid: a81a13721aaabb44d8d77cdcf9af3ede, type: 3}
       - {fileID: -8065646008435298709, guid: d52527175f8bca74885d9775533d8cab, type: 3}
       - {fileID: 2757029216014012673, guid: 8a9728119c023504d958550d8182cc43, type: 3}
-      m_AnimationSpeed: 10
+      m_AnimationSpeed: 10.000001
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 7, y: -19, z: 0}
@@ -44640,4 +44618,3 @@ SceneRoots:
   - {fileID: 1768619370}
   - {fileID: 1152075535}
   - {fileID: 553949579}
-  - {fileID: 1441958395}

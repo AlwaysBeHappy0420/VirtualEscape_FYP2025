@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2738078500543245799}
-  m_Layer: 8
+  m_Layer: 10
   m_Name: FlameThrower
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45,7 +45,7 @@ GameObject:
   - component: {fileID: 7015438531090100339}
   - component: {fileID: 1339731061593278058}
   - component: {fileID: 2499826936092210755}
-  m_Layer: 8
+  m_Layer: 10
   m_Name: Flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -137,9 +137,8 @@ MonoBehaviour:
   PlayerPrefab: {fileID: 5755041375790057424, guid: e864fdaaf307c454a99a5d09935842af, type: 3}
   GrabbablePrefab: {fileID: 1045876856572994254, guid: c02ae9302bb13d6478df28e6eb8a77ab, type: 3}
   PressurePlate: {fileID: 0}
-  FlameHeight: 1
-  FlameWidth: 1
   animator: {fileID: 2499826936092210755}
+  IsReversed: 0
 --- !u!61 &1339731061593278058
 BoxCollider2D:
   m_ObjectHideFlags: 0

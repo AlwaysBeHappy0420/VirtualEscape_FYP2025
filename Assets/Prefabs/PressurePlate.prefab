@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 653651362607730897}
   - component: {fileID: 5457837761854886634}
   - component: {fileID: 8074634177152164903}
-  m_Layer: 8
+  m_Layer: 10
   m_Name: PP_Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -119,7 +119,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 899887384333571823}
-  m_Layer: 8
+  m_Layer: 10
   m_Name: PressurePlate
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -154,7 +154,7 @@ GameObject:
   - component: {fileID: 2596264303753322267}
   - component: {fileID: 5575636702021464282}
   - component: {fileID: 5440856031584538603}
-  m_Layer: 8
+  m_Layer: 10
   m_Name: PP_Collider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -188,7 +188,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5120e878f6848c4ea8933aae25f131e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ObjectToBeConnectedWith: {fileID: 0}
   Toggle: 1
   Activated: 0
   animator: {fileID: 8074634177152164903}
