@@ -22,26 +22,43 @@ public class Belt : MonoBehaviour
     [SerializeField] private LayerMask Player_CorpseLayer;
     RaycastHit2D hit;
 
+    //this is a variable that should controlled by developer to decide if the belt should work or not, default is no
+    [SerializeField] private bool IsAlwaysMoving = false;
+
+
     private void Start()
     {
-        PressureScript = PressurePlate.GetComponent<Pressureplate>();
-        if (PressurePlate == null)
-        {
-            Debug.LogError("There must be a PressurePlate attached to this sript");
-        }
         Length = transform.localScale.x;
+        if (PressurePlate == null)
+            return;
+        PressureScript = PressurePlate.GetComponent<Pressureplate>();
+        
     }
 
     private void Update()
     {
+        if(IsAlwaysMoving)
+        {
+            hit = Physics2D.Raycast(new Vector2(transform.position.x - Length / 2, transform.position.y + 0.75f), Vector2.right, 2 * Length, Player_CorpseLayer);
+            if (!hit)
+            {
+                Debug.Log(gameObject.name + "Hit nothing");
+                return;
+            }
+            if (hit.collider.gameObject != null)
+            {
+                hit.transform.position += new Vector3(BeltSpeed * Direction * Time.deltaTime, 0, 0);
+            }
+        }
+
         //to see if PressureScript is null
         if (PressureScript == null)
          return;
 
         if (PressureScript.Activated)
         {
-            hit = Physics2D.Raycast(new Vector2(transform.position.x - Length / 2, transform.position.y + 1f), Vector2.right, Mathf.Infinity, Player_CorpseLayer);
-            if(hit == false)
+            hit = Physics2D.Raycast(new Vector2(transform.position.x - Length / 2, transform.position.y + 0.75f), Vector2.right,2 *Length, Player_CorpseLayer);
+            if(!hit)
             {
                 return;
             }

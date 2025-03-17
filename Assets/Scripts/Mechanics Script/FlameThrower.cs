@@ -5,8 +5,8 @@ using UnityEngine;
 public class FlameThrower : MechanicsStatic
 {
     //to define which pressure plate is the siwtch
-    [SerializeField] private GameObject PressurePlate;
-    private Pressureplate PressureScript;
+    [SerializeField] private GameObject PressurePlate = null;
+    private Pressureplate PressureScript = null;
 
     private int LayerIndex = 6; //6 is player
     private int SecondLayerIndex = 7; //7 is Corspe
@@ -17,21 +17,17 @@ public class FlameThrower : MechanicsStatic
     ////this is to know what has collide with the flame
     private GameObject Object;
 
-    [Header("Flame Size")]
-    [Tooltip("Change this to adjust flame height")]
-    public float FlameHeight = 1.0f;
-    [Tooltip("Change this to adjust flame width")]
-    public float FlameWidth = 1.0f;
-
     [SerializeField] private Animator animator;
+
+
+    //this is a variable that should be decided by the developer if this flame thrower is needed to be switch
+    [SerializeField] private bool IsReversed = false;
 
     private void Start()
     {
-        PressureScript = PressurePlate.GetComponent<Pressureplate>();
         if (PressurePlate == null)
-        {
-            Debug.LogError("There must be a PressurePlate attached to this sript");
-        }
+            return;
+        PressureScript = PressurePlate.GetComponent<Pressureplate>();
     }
 
     private void Update()
@@ -42,48 +38,48 @@ public class FlameThrower : MechanicsStatic
 
         if (!PressureScript.Activated)
         {
-            AnimationTime("IsOpened", true);
-            transform.gameObject.GetComponent<BoxCollider2D>().size = new Vector2(FlameWidth, FlameHeight);
+            if (!IsReversed)
+                AnimationTime("IsOpened", true);
+            else
+                AnimationTime("IsOpened", false);
         }
         else
         {
-            AnimationTime("IsOpened", false);
-            transform.gameObject.GetComponent<BoxCollider2D>().size = new Vector2(0, 0);
+            if (!IsReversed)
+                AnimationTime("IsOpened", false);
+            else
+                AnimationTime("IsOpened", true);
         }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (!PressureScript.Activated)
+        Object = collision.gameObject;
+        if (Object.layer == LayerIndex)
         {
-            Object = collision.gameObject;
-            if (Object.layer == LayerIndex)
-            {
-                StartCoroutine(PlayerWaiting(WaitTime));
-            }
+            StartCoroutine(PlayerWaiting(WaitTime));
+        }
 
-            if (Object.layer == SecondLayerIndex)
-            {
-                StartCoroutine(CorpseWaiting(WaitTime));
-            }
+        if (Object.layer == SecondLayerIndex)
+        {
+            StartCoroutine(CorpseWaiting(WaitTime));
         }
     }
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        if (!PressureScript.Activated)
-        {
-            if (collision.gameObject.layer == LayerIndex)
-                Object = null;
-            if (collision.gameObject.layer == SecondLayerIndex)
-                Object = null;
-        }
+        if (collision.gameObject.layer == LayerIndex)
+            Object = null;
+        if (collision.gameObject.layer == SecondLayerIndex)
+            Object = null;
+
     }
 
     IEnumerator PlayerWaiting(float waitTime)
     {
         yield return new WaitForSeconds(waitTime);
         Die(Object);
+        yield break;
     }
 
     IEnumerator CorpseWaiting(float waitTime)
@@ -91,6 +87,7 @@ public class FlameThrower : MechanicsStatic
         yield return new WaitForSeconds(waitTime);
         SceneStatus.DecreaseCorspeCount();
         Destroy(Object);
+        yield break;
     }
 
     private void AnimationTime(string AnimationName,bool True_False)

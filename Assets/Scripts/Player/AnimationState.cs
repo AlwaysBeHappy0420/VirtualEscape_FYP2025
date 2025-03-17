@@ -29,9 +29,9 @@ public class AnimationState : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+
         if (Player == null)
-            Player = GameObject.FindGameObjectWithTag("Player");
+            return;
 
         if (Player.gameObject.CompareTag("Corpse"))
         {

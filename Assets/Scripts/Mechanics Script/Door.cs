@@ -7,14 +7,34 @@ public class Door : MonoBehaviour
     private Pressureplate PressureScript;
 
     //controlling the open/close by animation
-    [SerializeField]private Vector3 CurrentPosition;
-    private float Height = 10.0f;
-
     [SerializeField]private Animator animator;
+    private BoxCollider2D Collider;
+    private float speed = 1.5f;
+
+    public Sprite ClosedImage;
+    public Sprite OpenedImage;
+
+    //this is  a variable that should be checked by developer to see if the door should be opened at first or not, default is always no.
+    [SerializeField] private bool Begin_IsOpened = false;
 
     private void Start()
     {
-        CurrentPosition = transform.position;
+        //check the boolean and decide to open or to close
+        if (!Begin_IsOpened)
+        {
+            gameObject.GetComponentInParent<SpriteRenderer>().sprite = ClosedImage;
+            animator.SetBool("Idle_ClosedDoor", true);
+        }
+        else if(Begin_IsOpened)
+        {
+            gameObject.GetComponentInParent<SpriteRenderer>().sprite = OpenedImage;
+            animator.SetBool("Idle_OpenedDoor", true);
+        }
+
+        
+        Collider = gameObject.GetComponent<BoxCollider2D>();
+
+        //to get the script of the pressure plate
         PressureScript = PressurePlate.GetComponent<Pressureplate>();
         if(PressurePlate == null)
         {
@@ -28,20 +48,91 @@ public class Door : MonoBehaviour
         if (PressureScript == null)
             return;
 
-        if (PressureScript.Activated)
+        //when begin is closed, when pp is activated should be opening, and deactivated should be closing
+        if (!Begin_IsOpened)
         {
-            animator.SetBool("DoorOpening", true);
-            if (transform.position.y <= CurrentPosition.y + Height)
-                transform.position += new Vector3(0, 5 * Time.deltaTime, 0);
-        }
-        else
-        {
-            animator.SetBool("DoorOpening", false);
-            if (transform.position.y >= CurrentPosition.y)
+            //opening
+            if (PressureScript.Activated)
             {
-                transform.position -= new Vector3(0, 5 * Time.deltaTime, 0);
+                animator.SetBool("DoorOpening", true);
+                CheckStatus();
+                //this is to terminate until the door collider disappear
+                OpeningDoor();
+            }
+            else
+            //closing
+            {
+                animator.SetBool("DoorOpening", false);
+
+                CheckStatus();
+
+                //this is to terminate until the door collider disappear
+                ClosingDoor();
+
             }
         }
+        else
+        //when begin is opened, when pp is activated should be closing, and deactivated should be opening
+        {
+            if(PressureScript.Activated)
+            {
+                animator.SetBool("DoorOpening", false);
+
+                CheckStatus();
+
+                //this is to terminate until the door collider disappear
+                ClosingDoor();
+
+            }
+            else
+            {
+                animator.SetBool("DoorOpening", true);
+                CheckStatus();
+
+                //this is to terminate until the door collider disappear
+                OpeningDoor();
+
+            }
+        }
+    }
+
+    // this function is to avoid over large number
+    private void CheckStatus()
+    {
+        if (Collider.size.y > 2.0f)
+        {
+            Collider.size = new Vector2(Collider.size.x, 2);
+        }
+        if (Collider.offset.y < 0.0f)
+        {
+            Collider.offset = new Vector2(Collider.offset.x, 0);
+        }
+        if (Collider.size.y < 0.0f)
+        {
+            Collider.size = new Vector2(Collider.size.x, 0);
+        }
+        if (Collider.offset.y > 1.0f)
+        {
+            Collider.offset = new Vector2(Collider.offset.x, 1);
+        }
+    }
+
+    private void ClosingDoor()
+    {
+        if (Collider.size.y >= 0 && Collider.size.y <= 2)
+            Collider.size += new Vector2(0, speed * Time.deltaTime);
+
+        if (Collider.offset.y >= 0 && Collider.offset.y <= 1f)
+            Collider.offset -= new Vector2(0, speed * Time.deltaTime / 2);
+    }
+
+    private void OpeningDoor()
+    {
+        if (Collider.size.y >= 0 && Collider.size.y <= 2)
+            Collider.size -= new Vector2(0, speed * Time.deltaTime);
+
+        if (Collider.offset.y >= 0 && Collider.offset.y <= 1)
+            Collider.offset += new Vector2(0, speed * Time.deltaTime / 2);
     }
 
 }

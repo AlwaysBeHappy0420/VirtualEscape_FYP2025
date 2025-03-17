@@ -2,8 +2,6 @@ using UnityEngine;
 
 public class Pressureplate : MonoBehaviour
 {
-    [Tooltip("Put in which trap you want to connect with")]
-    public GameObject ObjectToBeConnectedWith;
 
     [Tooltip("Tick this when it only works for ON/OFF")]
     public bool Toggle;
