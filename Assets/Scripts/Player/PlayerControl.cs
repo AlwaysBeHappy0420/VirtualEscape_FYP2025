@@ -12,7 +12,7 @@ public class PlayerControl : MonoBehaviour
     [SerializeField] private float MoveSpeed = 10.0f;
 
     // this variable is to control jumpforce
-    [SerializeField] private float Jumpforce = 2f;
+    [SerializeField] private float Jumpforce = 4f;
 
     public bool IsJumping;
     public bool IsFalling;
@@ -52,6 +52,8 @@ public class PlayerControl : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (!Started)
+            return;
         JumpControl();
     }
 

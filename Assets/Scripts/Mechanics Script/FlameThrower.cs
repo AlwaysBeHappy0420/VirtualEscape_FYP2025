@@ -23,6 +23,9 @@ public class FlameThrower : MechanicsStatic
     //this is a variable that should be decided by the developer if this flame thrower is needed to be switch
     [SerializeField] private bool IsReversed = false;
 
+    [SerializeField] private bool IsAlwaysOpening = false;
+    private float Timer = 0.0f;
+    private bool closing = false;
     private void Start()
     {
         if (PressurePlate == null)
@@ -32,6 +35,27 @@ public class FlameThrower : MechanicsStatic
 
     private void Update()
     {
+        if(IsAlwaysOpening)
+        {
+            Timer += Time.deltaTime;
+
+            if(!closing && Timer >= 3.0f)
+            {
+                animator.SetBool("IsOpened", false);
+                gameObject.GetComponent<BoxCollider2D>().enabled = false;
+                Timer = 0.0f;
+                closing = true;
+            }
+
+            if(closing && Timer >=2.0f)
+            {
+                animator.SetBool("IsOpened", true);
+                gameObject.GetComponent<BoxCollider2D>().enabled = true;
+                Timer = 0.0f;
+                closing = false;
+            }
+        }
+
         //to see if PressureScript is null
         if (PressureScript == null)
             return;
@@ -39,20 +63,46 @@ public class FlameThrower : MechanicsStatic
         if (!PressureScript.Activated)
         {
             if (!IsReversed)
+            {
                 AnimationTime("IsOpened", true);
+                gameObject.GetComponent<BoxCollider2D>().enabled = true;
+            }
             else
+            {
                 AnimationTime("IsOpened", false);
+                gameObject.GetComponent<BoxCollider2D>().enabled = false;
+            }
         }
         else
         {
             if (!IsReversed)
+            {
                 AnimationTime("IsOpened", false);
+                gameObject.GetComponent<BoxCollider2D>().enabled = false;
+            }
             else
+            {
                 AnimationTime("IsOpened", true);
+                gameObject.GetComponent<BoxCollider2D>().enabled = true;
+            }
         }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
+    {
+        Object = collision.gameObject;
+        if (Object.layer == LayerIndex)
+        {
+            StartCoroutine(PlayerWaiting(WaitTime));
+        }
+
+        if (Object.layer == SecondLayerIndex)
+        {
+            StartCoroutine(CorpseWaiting(WaitTime));
+        }
+    }
+
+    private void OnTriggerStay2D(Collider2D collision)
     {
         Object = collision.gameObject;
         if (Object.layer == LayerIndex)

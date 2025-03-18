@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1712417233811385699}
   - component: {fileID: 6196854976487017509}
   - component: {fileID: 2532789453746592008}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: GameObject
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -82,7 +82,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 2
+  m_Mass: 0.5
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 1
@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 8136755222304835447}
   - component: {fileID: 1831243403204186921}
   - component: {fileID: 7888715918940227826}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Square
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -414,7 +414,7 @@ GameObject:
   - component: {fileID: 2319024890179685744}
   - component: {fileID: 7403095456816240111}
   - component: {fileID: 7748872589717343772}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}

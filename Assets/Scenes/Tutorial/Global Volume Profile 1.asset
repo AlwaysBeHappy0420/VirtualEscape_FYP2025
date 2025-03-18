@@ -24,13 +24,13 @@ MonoBehaviour:
     m_Value: 1
   scatter:
     m_OverrideState: 1
-    m_Value: 0.176
+    m_Value: 1
   clamp:
     m_OverrideState: 0
     m_Value: 1
   tint:
     m_OverrideState: 1
-    m_Value: {r: 0.58219075, g: 0.031249434, b: 0.87169814, a: 1}
+    m_Value: {r: 0.79622644, g: 0, b: 0.115482055, a: 1}
   highQualityFiltering:
     m_OverrideState: 1
     m_Value: 1

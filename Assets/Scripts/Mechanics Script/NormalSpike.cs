@@ -47,8 +47,8 @@ public class NormalSpike : MechanicsStatic
         Die(Player);
 
         //to stick the corpse with the spike
-        Player.GetComponent<FixedJoint2D>().enabled = true;
-        Player.GetComponent<FixedJoint2D>().connectedBody = transform.gameObject.GetComponent<Rigidbody2D>();
+        //Player.GetComponent<FixedJoint2D>().enabled = true;
+        //Player.GetComponent<FixedJoint2D>().connectedBody = transform.gameObject.GetComponent<Rigidbody2D>();
 
         //letting the spike to become heavier to fall down
         transform.gameObject.GetComponent<Rigidbody2D>().mass = 1.0f;
@@ -60,8 +60,8 @@ public class NormalSpike : MechanicsStatic
         yield return new WaitForSeconds(waitTime);
 
         //to stick the corpse with the spike
-        Player.GetComponent<FixedJoint2D>().enabled = true;
-        Player.GetComponent<FixedJoint2D>().connectedBody = transform.gameObject.GetComponent<Rigidbody2D>();
+        //Player.GetComponent<FixedJoint2D>().enabled = true;
+        //Player.GetComponent<FixedJoint2D>().connectedBody = transform.gameObject.GetComponent<Rigidbody2D>();
 
         //letting the spike to become heavier to fall down
         transform.gameObject.GetComponent<Rigidbody2D>().mass = 1.0f;
