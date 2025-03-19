@@ -20,7 +20,7 @@ public abstract class MechanicsStatic : MonoBehaviour
         if (SceneStatus.CorspeCountCheck())
         {
             Instantiate(PlayerPrefab, PlayerStatus.PlayerLastPosition, Quaternion.identity);
-            SceneStatus.IncreaseCorspeCount();
+            SceneStatus.IncreasePlayerOwnedCorspeCount();
         }
     }
 

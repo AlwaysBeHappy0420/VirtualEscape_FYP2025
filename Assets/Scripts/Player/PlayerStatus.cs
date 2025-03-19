@@ -19,7 +19,7 @@ public class PlayerStatus : MonoBehaviour
     {
         PlayerLastPosition = new Vector3(0, 0, 0);
         BonusStarCollected = 0;
-        SceneStatus.CorspeCountInScene = 0;
-        SceneStatus.CorspeLimitInScene = 1;
+        SceneStatus.PlayerOwnedCorpseCountInScene = 0;
+        SceneStatus.CorpseLimitInScene = 1;
     }
 }

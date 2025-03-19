@@ -47,16 +47,16 @@ public class GameManager : MonoBehaviour
         CorpseInScene = GameObject.FindGameObjectsWithTag("Corpse");
 
         // when the total amount (length of array) of corpse is bigger than the limit of the scene, auto delete the first corpse (first generated)
-        if (CorpseInScene.Length > SceneStatus.CorspeLimitInScene)
+        if (CorpseInScene.Length > SceneStatus.CorpseLimitInScene)
         {
             //delete the first corpse in the array
             Destroy(CorpseInScene[0]);
 
             //since the first is deleted, the second will be come the first, changing the second to the first,
             //until the last (or the limit of the scene) of the array is null, which means is able to have more corpse
-            for (int LoopTimes = 0; LoopTimes < SceneStatus.CorspeLimitInScene; LoopTimes++)
+            for (int LoopTimes = 0; LoopTimes < SceneStatus.CorpseLimitInScene; LoopTimes++)
             {
-                if (CorpseInScene[SceneStatus.CorspeLimitInScene] == null)
+                if (CorpseInScene[SceneStatus.CorpseLimitInScene] == null)
                     return;
                 else
                     CorpseInScene[LoopTimes] = CorpseInScene[LoopTimes + 1];

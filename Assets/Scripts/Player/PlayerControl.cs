@@ -201,8 +201,8 @@ public class PlayerControl : MonoBehaviour
         GameObject[] Corpse;
         Players = GameObject.FindGameObjectsWithTag("Player");
         Corpse = GameObject.FindGameObjectsWithTag("Corpse");
-        SceneStatus.CorspeCountInScene = 0;
-        SceneStatus.CorspeLimitInScene = 1;
+        SceneStatus.PlayerOwnedCorpseCountInScene = 0;
+        SceneStatus.CorpseLimitInScene = 1;
         
         for(int i = 0;i<Players.Length; i++)
             Destroy(Players[i]);

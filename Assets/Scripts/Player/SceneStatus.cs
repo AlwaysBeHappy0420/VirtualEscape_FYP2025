@@ -2,12 +2,14 @@ using UnityEngine;
 
 public class SceneStatus : MonoBehaviour
 {
-    public static int CorspeLimitInScene = 1;
-    public static int CorspeCountInScene = 0;
+
+    public static int CorpseLimitInScene = 1;
+    public static int AdditionalCorpseCountInScene = 0; // blue corpse
+    public static int PlayerOwnedCorpseCountInScene = 0; //red corpse
 
     public static bool CorspeCountCheck()
     {
-        if(CorspeCountInScene < CorspeLimitInScene)
+        if(PlayerOwnedCorpseCountInScene < CorpseLimitInScene)
         {
             return true;
         }
@@ -17,20 +19,20 @@ public class SceneStatus : MonoBehaviour
         }
     }
 
-    public static void IncreaseCorspeCount()
+    public static void IncreasePlayerOwnedCorspeCount()
     {
-        CorspeCountInScene++;
+        PlayerOwnedCorpseCountInScene++;
     }
-    public static void DecreaseCorspeCount()
+    public static void DecreasePlayerOwnedCorspeCount()
     {
-        CorspeCountInScene--;
+        PlayerOwnedCorpseCountInScene--;
     }
     public static void IncreaseCorspeLimit()
     {
-        CorspeLimitInScene++;
+        CorpseLimitInScene++;
     }
     public static void DecreaseCorspeLimit()
     {
-        CorspeLimitInScene++;
+        CorpseLimitInScene++;
     }
 }

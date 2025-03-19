@@ -97,7 +97,7 @@ GameObject:
   m_Component:
   - component: {fileID: 297976804258502941}
   - component: {fileID: 8486032389140705818}
-  - component: {fileID: 3062989907201401835}
+  - component: {fileID: 8777247067480113577}
   m_Layer: 0
   m_Name: Statue
   m_TagString: Untagged
@@ -134,7 +134,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   CorpseLimit: 2
---- !u!61 &3062989907201401835
+--- !u!61 &8777247067480113577
 BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -164,7 +164,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -178,5 +178,5 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 2}
+  m_Size: {x: 10, y: 10}
   m_EdgeRadius: 0
