@@ -9,7 +9,7 @@ public class PlayerControl : MonoBehaviour
 
     private bool Started = false;
     //this variable is to control move speed
-    [SerializeField] private float MoveSpeed = 10.0f;
+    [SerializeField] private float MoveSpeed = 100.0f;
 
     // this variable is to control jumpforce
     [SerializeField] private float Jumpforce = 4f;
@@ -44,7 +44,7 @@ public class PlayerControl : MonoBehaviour
         Control();
         StatusCheck();
 
-        if(rb.linearVelocityY > 5.0f)
+        if(rb.linearVelocityY > 10.0f)
         {
             rb.linearVelocityY = 5.0f;
         }
@@ -62,9 +62,15 @@ public class PlayerControl : MonoBehaviour
     private void Control()
     {
         //this variable is to collect the direction of X-axis
-        Vector3 Direction = new Vector3(Input.GetAxis("Horizontal") * MoveSpeed * Time.deltaTime, 0, 0);
+        Vector2 Direction = new Vector2(Input.GetAxis("Horizontal") * MoveSpeed * Time.deltaTime, 0);
 
-        transform.position += Direction;
+        if(Direction == Vector2.zero)
+        {
+            rb.linearVelocity = new Vector2(0,rb.linearVelocityY);
+        }
+
+        rb.AddForce(Direction, ForceMode2D.Impulse);
+        //transform.position += Direction;
 
         if(Input.GetAxis("Horizontal") < 0.0f)
         {

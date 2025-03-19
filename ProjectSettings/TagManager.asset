@@ -49,5 +49,8 @@ TagManager:
   - name: Player
     uniqueID: 2882156949
     locked: 0
+  - name: FrontBackGround
+    uniqueID: 3950649889
+    locked: 0
   m_RenderingLayers:
   - Default
