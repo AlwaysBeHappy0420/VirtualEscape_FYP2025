@@ -9,10 +9,10 @@ public class PlayerControl : MonoBehaviour
 
     private bool Started = false;
     //this variable is to control move speed
-    [SerializeField] private float MoveSpeed = 100.0f;
+    [SerializeField] private float MoveSpeed = 10.0f;
 
     // this variable is to control jumpforce
-    [SerializeField] private float Jumpforce = 4f;
+    [SerializeField] private float Jumpforce = 3f;
 
     public bool IsJumping;
     public bool IsFalling;
@@ -26,7 +26,7 @@ public class PlayerControl : MonoBehaviour
     public LayerMask GroundLayer;
     private float GroundCheckDistance = 0.1f;
 
-    private bool IsMovingRight = true;
+    public bool IsMovingRight = true;
 
 
     private void Start()
@@ -44,10 +44,16 @@ public class PlayerControl : MonoBehaviour
         Control();
         StatusCheck();
 
+        //setting limit to how high player can jump
         if(rb.linearVelocityY > 10.0f)
         {
             rb.linearVelocityY = 5.0f;
         }
+
+        //if(Input.GetKey(KeyCode.R))
+        //{
+        //    Reset();
+        //}
     }
 
     private void FixedUpdate()
@@ -182,5 +188,21 @@ public class PlayerControl : MonoBehaviour
         yield return new WaitForSeconds(1.0f);
         Started = true;
         yield break;
+    }
+
+    private void Reset()
+    {
+        GameObject[] Players;
+        GameObject[] Corpse;
+        Players = GameObject.FindGameObjectsWithTag("Player");
+        Corpse = GameObject.FindGameObjectsWithTag("Corpse");
+        SceneStatus.CorspeCountInScene = 0;
+        SceneStatus.CorspeLimitInScene = 1;
+        
+        for(int i = 0;i<Players.Length; i++)
+            Destroy(Players[i]);
+
+        for (int i = 0; i < Corpse.Length; i++)
+            Destroy(Corpse[i]);
     }
 }

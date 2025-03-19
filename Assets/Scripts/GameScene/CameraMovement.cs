@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class CameraMovement : MonoBehaviour
@@ -13,6 +14,8 @@ public class CameraMovement : MonoBehaviour
             Player = null;
             Player = GameObject.FindGameObjectWithTag("Player");
         }
+
+        
         
         transform.position = new Vector3(Player.transform.position.x, Player.transform.position.y + 1.0f,transform.position.z);
     }

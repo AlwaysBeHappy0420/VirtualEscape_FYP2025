@@ -131,7 +131,7 @@ GameObject:
   - component: {fileID: 1831243403204186921}
   - component: {fileID: 1096405398031840987}
   m_Layer: 10
-  m_Name: Square
+  m_Name: Spike
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -247,7 +247,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PlayerPrefab: {fileID: 5755041375790057424, guid: e864fdaaf307c454a99a5d09935842af, type: 3}
-  GrabbablePrefab: {fileID: 1045876856572994254, guid: c02ae9302bb13d6478df28e6eb8a77ab, type: 3}
+  GrabbablePrefab: {fileID: 7311494003859923521, guid: c02ae9302bb13d6478df28e6eb8a77ab, type: 3}
 --- !u!61 &1831243403204186921
 BoxCollider2D:
   m_ObjectHideFlags: 0

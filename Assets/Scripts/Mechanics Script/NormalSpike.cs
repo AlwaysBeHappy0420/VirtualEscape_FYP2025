@@ -14,6 +14,8 @@ public class NormalSpike : MechanicsStatic
 
     //this is to decide how long to disable player script when die;
     public float WaitTime = 0.0f;
+
+    [SerializeField] private bool NeededToStick = false;
     
 
     //this is to detect whether player is on collider
@@ -43,12 +45,15 @@ public class NormalSpike : MechanicsStatic
     IEnumerator Wait(float WaitTime)
     {
         yield return new WaitForSeconds(WaitTime);
-        CreateGrabbableObject(Player, 0, 0.5f, true,true);
+        CreateGrabbableObject(Player, 0f, 0f, true);
         Die(Player);
 
         //to stick the corpse with the spike
-        //Player.GetComponent<FixedJoint2D>().enabled = true;
-        //Player.GetComponent<FixedJoint2D>().connectedBody = transform.gameObject.GetComponent<Rigidbody2D>();
+        if (NeededToStick)
+        {
+            Player.GetComponent<FixedJoint2D>().enabled = true;
+            Player.GetComponent<FixedJoint2D>().connectedBody = transform.gameObject.GetComponent<Rigidbody2D>();
+        }
 
         //letting the spike to become heavier to fall down
         transform.gameObject.GetComponent<Rigidbody2D>().mass = 1.0f;
@@ -60,8 +65,11 @@ public class NormalSpike : MechanicsStatic
         yield return new WaitForSeconds(waitTime);
 
         //to stick the corpse with the spike
-        //Player.GetComponent<FixedJoint2D>().enabled = true;
-        //Player.GetComponent<FixedJoint2D>().connectedBody = transform.gameObject.GetComponent<Rigidbody2D>();
+        if (NeededToStick)
+        {
+            Player.GetComponent<FixedJoint2D>().enabled = true;
+            Player.GetComponent<FixedJoint2D>().connectedBody = transform.gameObject.GetComponent<Rigidbody2D>();
+        }
 
         //letting the spike to become heavier to fall down
         transform.gameObject.GetComponent<Rigidbody2D>().mass = 1.0f;
