@@ -7,7 +7,6 @@ public class CameraMovement : MonoBehaviour
 
     private void Update()
     {
-        Debug.Log(Player.layer);
         
         if(Player.layer == 7)
         {

@@ -19,12 +19,7 @@ public class GrabbableObject : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D collision)
     {
         Player = collision.gameObject;
-        if(Player.CompareTag("Player"))
-        {
-            Debug.Log("PlayerIN");
-            
-        }
-        else
+        if(!Player.CompareTag("Player"))
         {
             return;
         }
@@ -41,12 +36,7 @@ public class GrabbableObject : MonoBehaviour
     private void OnCollisionStay2D(Collision2D collision)
     {
         Player = collision.gameObject;
-        if (Player.CompareTag("Player"))
-        {
-            Debug.Log("PlayerStay");
-            
-        }
-        else
+        if (!Player.CompareTag("Player"))
         {
             return;
         }
@@ -110,11 +100,7 @@ public class GrabbableObject : MonoBehaviour
     private void OnTriggerExit2D(Collider2D collision)
     {
         Player = collision.gameObject;
-        if (Player.CompareTag("Player"))
-        {
-            Debug.Log("Player Exit");
-        }
-        else
+        if (!Player.CompareTag("Player"))
         {
             return;
         }

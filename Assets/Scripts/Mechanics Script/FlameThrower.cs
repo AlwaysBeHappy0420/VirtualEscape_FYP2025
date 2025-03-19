@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 public class FlameThrower : MechanicsStatic
 {
@@ -41,16 +43,14 @@ public class FlameThrower : MechanicsStatic
 
             if(!closing && Timer >= 3.0f)
             {
-                animator.SetBool("IsOpened", false);
-                gameObject.GetComponent<BoxCollider2D>().enabled = false;
+                FlameController("IsOpened", false);
                 Timer = 0.0f;
                 closing = true;
             }
 
             if(closing && Timer >=2.0f)
             {
-                animator.SetBool("IsOpened", true);
-                gameObject.GetComponent<BoxCollider2D>().enabled = true;
+                FlameController("IsOpened", true);
                 Timer = 0.0f;
                 closing = false;
             }
@@ -64,26 +64,22 @@ public class FlameThrower : MechanicsStatic
         {
             if (!IsReversed)
             {
-                AnimationTime("IsOpened", true);
-                gameObject.GetComponent<BoxCollider2D>().enabled = true;
+                FlameController("IsOpened", true);
             }
             else
             {
-                AnimationTime("IsOpened", false);
-                gameObject.GetComponent<BoxCollider2D>().enabled = false;
+                FlameController("IsOpened", false);
             }
         }
         else
         {
             if (!IsReversed)
             {
-                AnimationTime("IsOpened", false);
-                gameObject.GetComponent<BoxCollider2D>().enabled = false;
+                FlameController("IsOpened", false);
             }
             else
             {
-                AnimationTime("IsOpened", true);
-                gameObject.GetComponent<BoxCollider2D>().enabled = true;
+                FlameController("IsOpened", true);
             }
         }
     }
@@ -140,8 +136,23 @@ public class FlameThrower : MechanicsStatic
         yield break;
     }
 
-    private void AnimationTime(string AnimationName,bool True_False)
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="AnimationName"> This is a string to hold the animator parameter, mostly using IsOpened for flame</param>
+    /// <param name="True_False">This is a bool to decide wheter the fire is closing or not</param>
+    private void FlameController(string AnimationName,bool True_False)
     {
         animator.SetBool(AnimationName, True_False);
+        gameObject.GetComponent<BoxCollider2D>().enabled = True_False;
+        StartCoroutine(EffectDelay(0.5f, True_False));
+    }
+
+    IEnumerator EffectDelay(float WaitTime, bool True_False)
+    {
+        yield return new WaitForSeconds(WaitTime);
+        gameObject.GetComponentInChildren<Light2D>().enabled = True_False;
+        gameObject.GetComponentInChildren<Volume>().enabled = True_False;
+        yield break;
     }
 }

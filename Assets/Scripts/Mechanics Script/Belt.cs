@@ -39,10 +39,9 @@ public class Belt : MonoBehaviour
     {
         if(IsAlwaysMoving)
         {
-            hit = Physics2D.Raycast(new Vector2(transform.position.x - Length / 2, transform.position.y + 0.75f), Vector2.right, 2 * Length, Player_CorpseLayer);
+            hit = Physics2D.Raycast(new Vector2(transform.position.x - Length / 2, transform.position.y + 0.75f), Vector2.right, Length, Player_CorpseLayer);
             if (!hit)
             {
-                Debug.Log(gameObject.name + "Hit nothing");
                 return;
             }
             if (hit.collider.gameObject != null)
@@ -57,7 +56,7 @@ public class Belt : MonoBehaviour
 
         if (PressureScript.Activated)
         {
-            hit = Physics2D.Raycast(new Vector2(transform.position.x - Length / 2, transform.position.y + 0.75f), Vector2.right,2 *Length, Player_CorpseLayer);
+            hit = Physics2D.Raycast(new Vector2(transform.position.x - Length / 2, transform.position.y + 0.75f), Vector2.right,Length, Player_CorpseLayer);
             if(!hit)
             {
                 return;
