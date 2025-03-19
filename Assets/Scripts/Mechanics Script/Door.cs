@@ -9,7 +9,7 @@ public class Door : MonoBehaviour
     //controlling the open/close by animation
     [SerializeField]private Animator animator;
     private BoxCollider2D Collider;
-    private float speed = 1.5f;
+    private float speed = 1f;
 
     public Sprite ClosedImage;
     public Sprite OpenedImage;

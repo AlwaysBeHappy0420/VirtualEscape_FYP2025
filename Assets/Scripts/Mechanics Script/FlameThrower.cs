@@ -28,6 +28,7 @@ public class FlameThrower : MechanicsStatic
     [SerializeField] private bool IsAlwaysOpening = false;
     private float Timer = 0.0f;
     private bool closing = false;
+
     private void Start()
     {
         if (PressurePlate == null)

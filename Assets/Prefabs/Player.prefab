@@ -174,7 +174,7 @@ CapsuleCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 654a8db7cd297b94594c28331fb0954b, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -249,6 +249,7 @@ MonoBehaviour:
   GroundLayer:
     serializedVersion: 2
     m_Bits: 384
+  IsMovingRight: 1
 --- !u!255 &7405703963420736215
 FixedJoint2D:
   m_ObjectHideFlags: 0
