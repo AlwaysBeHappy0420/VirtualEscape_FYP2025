@@ -240,6 +240,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d298b725319edbd4894bed00a022e4b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Started: 0
   MoveSpeed: 10
   Jumpforce: 3.5
   IsJumping: 0

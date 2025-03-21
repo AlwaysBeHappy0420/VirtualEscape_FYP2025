@@ -125,7 +125,7 @@ public class FlameThrower : MechanicsStatic
     IEnumerator PlayerWaiting(float waitTime)
     {
         yield return new WaitForSeconds(waitTime);
-        Die(Object);
+        DieAndCreateGrabbableObject(Object);
         yield break;
     }
 

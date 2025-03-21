@@ -3,44 +3,44 @@ using UnityEngine.Rendering.Universal;
 
 public abstract class MechanicsStatic : MonoBehaviour
 {
-    [SerializeField] protected GameObject PlayerPrefab;
+    [SerializeField] private GameObject CorpsePrefab;
     [SerializeField] private GameObject GrabbablePrefab;
+    protected float GeneralWaitTime = 0.0f;
     private Vector3 NewScale = new Vector3(0.9f, 1.5f, 1);
-
-    public void Die(GameObject Object, bool Heavier = false)
-    {
-        //dying animation
-        Object.GetComponent<Rigidbody2D>().freezeRotation = false;
-        Object.GetComponent<PlayerControl>().enabled = false;
-        Object.gameObject.tag = "Corpse";
-        Object.gameObject.layer = 7;
-        Object.gameObject.name = "Corpse";
-        if (Heavier)
-            Object.GetComponent<Rigidbody2D>().mass = 10;
-        if (SceneStatus.CorspeCountCheck())
-        {
-            Instantiate(PlayerPrefab, PlayerStatus.PlayerLastPosition, Quaternion.identity);
-            SceneStatus.IncreasePlayerOwnedCorspeCount();
-        }
-    }
 
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="Object"> the object that is collide with the trap</param>
-    /// <param name="Xaxis"> the X axis from the collide object</param>
-    /// <param name="Yaxis"> the Y axis from the collide object</param>
-    /// <param name="Symmetrical"> if the object should have grabbable objects at both top/down or left/right side , default as no</param>
-    public void CreateGrabbableObject(GameObject Object, float Xaxis, float Yaxis, bool BiggerSize = false)
+    /// <param name="Object">game object that is needed to die</param>
+    /// <param name="Heavier">changing the rigidbody mass</param>
+    /// <returns>Returning a corpse gameObject that is going to be spawned at the position</returns>
+    public GameObject DieAndCreateGrabbableObject(GameObject Object, bool Heavier = false)
     {
-        GameObject Obj3;
-        
-        Obj3 = Instantiate(GrabbablePrefab, new Vector3(Object.transform.position.x + Xaxis, Object.transform.position.y + Yaxis, 0), Quaternion.identity);
-        Obj3.transform.SetParent(Object.transform);
-        if (BiggerSize)
+        if(Object == null)
         {
-            Obj3.transform.localScale += NewScale;
+            return Object;
         }
+        //to note down player last position when die
+        Vector3 DyingPosition = Object.transform.position;
+        Object.transform.position = PlayerStatus.PlayerLastPosition;
 
+        //Generate Corpse, using a variable to detect
+        GameObject Corpse = Instantiate(CorpsePrefab, DyingPosition, Quaternion.identity);
+        //to be free to move and rotate
+        Corpse.GetComponent<Rigidbody2D>().freezeRotation = false;
+
+        if (Heavier)
+            Corpse.GetComponent<Rigidbody2D>().mass = 5;
+
+        //Increase Corpse Count
+        SceneStatus.IncreasePlayerOwnedCorspeCount();
+
+        GameObject Obj3;
+        //Create Grabbable Event
+        Obj3 = Instantiate(GrabbablePrefab, DyingPosition, Quaternion.identity);
+        Obj3.transform.SetParent(Corpse.transform);
+        Obj3.transform.localScale += NewScale;
+
+        return Corpse;
     }
 }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public class Pressureplate : MonoBehaviour
 {
@@ -12,15 +13,36 @@ public class Pressureplate : MonoBehaviour
     //this is a boolean to detect if there is something touching it
     public bool Activated;
 
+    //this is to control light using intensity
+    [SerializeField] Light2D light;
+    private float intensity = 0.0f;
+
     //this is a variable to hold the collision object
     private GameObject Object;
 
     [SerializeField] private Animator animator;
+
+    private void Awake()
+    {
+        light.intensity = intensity;
+    }
     private void Update()
     {
         if(Toggle)
         {
             transform.gameObject.GetComponent<BoxCollider2D>().isTrigger = true;
+        }
+
+        if (Activated)
+        {
+            light.enabled = true;
+            if(light.intensity <=1.0f)
+            light.intensity += Time.deltaTime;
+        }
+        else
+        {
+            light.enabled = false;
+            light.intensity = 0.0f;
         }
     }
 
@@ -54,6 +76,9 @@ public class Pressureplate : MonoBehaviour
     {
         Object = collision.gameObject;
 
+        if (Object.layer == ObjectLayerIndex)
+            Activated = !Activated;
+
         if (Activated)
         {
             animator.SetBool("IsPressed", true);
@@ -63,11 +88,7 @@ public class Pressureplate : MonoBehaviour
             animator.SetBool("IsPressed", false);
         }
 
-        if (Object.layer == ObjectLayerIndex)
-            Activated = !Activated;
-
-        if (Object.layer == ObjectSecondLayerIndex)
-            Activated = !Activated;
+        
     }
 
 

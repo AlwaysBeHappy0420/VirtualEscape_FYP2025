@@ -7,7 +7,7 @@ public class PlayerControl : MonoBehaviour
     //this sctipt is to get inputs from player, and mostly in private to avoid misusage.
 
 
-    private bool Started = false;
+    public bool Started = false;
     //this variable is to control move speed
     [SerializeField] private float MoveSpeed = 10.0f;
 
@@ -80,6 +80,11 @@ public class PlayerControl : MonoBehaviour
             rb.linearVelocity = new Vector2(0,rb.linearVelocityY);
         }
 
+        if(rb.linearVelocityX > 0.0f && rb.linearVelocityX<=0.5f)
+        {
+            //Start running Burst
+            rb.AddForce(3 * Direction, ForceMode2D.Impulse);
+        }
         rb.AddForce(Direction, ForceMode2D.Impulse);
         //transform.position += Direction;
 

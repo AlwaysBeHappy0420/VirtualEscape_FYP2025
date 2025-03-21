@@ -147,7 +147,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -5}
-  m_LocalScale: {x: 3, y: 3, z: 10}
+  m_LocalScale: {x: 5, y: 5, z: 10}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6280079840179564737}
@@ -294,7 +294,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ffc5af24c28326448b664d576b3b4cf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PlayerPrefab: {fileID: 5755041375790057424, guid: e864fdaaf307c454a99a5d09935842af, type: 3}
+  CorpsePrefab: {fileID: 6337469625011020399, guid: 6d3c8967bc41c7a40a8e2f188951ebea, type: 3}
   GrabbablePrefab: {fileID: 7311494003859923521, guid: c02ae9302bb13d6478df28e6eb8a77ab, type: 3}
   PressurePlate: {fileID: 0}
   animator: {fileID: 2499826936092210755}

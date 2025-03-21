@@ -17,6 +17,11 @@ public class GameManager : MonoBehaviour
 
     [SerializeField]private GameObject PlayerPrefab;
 
+    private void Start()
+    {
+        Cursor.visible = false;
+    }
+
     // Update is called once per frame
     void Update()
     {
@@ -25,21 +30,21 @@ public class GameManager : MonoBehaviour
         {
             CorpseCollecter();
             RefreshTime = TimeWanted;
-            PlayerDetect(Player);
+            //PlayerDetect(Player);
         }
 
 
     }
 
-    public void PlayerDetect(GameObject Player)
-    {
-        Player = GameObject.FindGameObjectWithTag("Player");
-        if (Player == null)
-        {
-            Instantiate(PlayerPrefab, PlayerStatus.PlayerLastPosition, Quaternion.identity);
-            Debug.Log("There is none of the players in scene. Player is auto-generated");
-        }
-    }
+    //public void PlayerDetect(GameObject Player)
+    //{
+    //    Player = GameObject.FindGameObjectWithTag("Player");
+    //    if (Player == null)
+    //    {
+    //        Instantiate(PlayerPrefab, PlayerStatus.PlayerLastPosition, Quaternion.identity);
+    //        Debug.Log("There is none of the players in scene. Player is auto-generated");
+    //    }
+    //}
 
     private void CorpseCollecter()
     {
@@ -51,6 +56,7 @@ public class GameManager : MonoBehaviour
         {
             //delete the first corpse in the array
             Destroy(CorpseInScene[0]);
+            SceneStatus.DecreasePlayerOwnedCorspeCount();
 
             //since the first is deleted, the second will be come the first, changing the second to the first,
             //until the last (or the limit of the scene) of the array is null, which means is able to have more corpse

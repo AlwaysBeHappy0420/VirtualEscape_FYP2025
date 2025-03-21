@@ -47,11 +47,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21a245d12796f24469c107b391367253, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PlayerPrefab: {fileID: 5755041375790057424, guid: e864fdaaf307c454a99a5d09935842af, type: 3}
+  CorpsePrefab: {fileID: 6337469625011020399, guid: 6d3c8967bc41c7a40a8e2f188951ebea, type: 3}
   GrabbablePrefab: {fileID: 7311494003859923521, guid: c02ae9302bb13d6478df28e6eb8a77ab, type: 3}
   ObjectLayerIndex: 6
   SecondLayerIndex: 7
-  WaitTime: 0
+  NeededToStick: 0
 --- !u!61 &6707622242130557447
 BoxCollider2D:
   m_ObjectHideFlags: 0

@@ -20,7 +20,7 @@ public class Belt : MonoBehaviour
 
     //to detect only player and corpse
     [SerializeField] private LayerMask Player_CorpseLayer;
-    RaycastHit2D hit;
+    RaycastHit2D[] hitObjects;
 
     //this is a variable that should controlled by developer to decide if the belt should work or not, default is no
     [SerializeField] private bool IsAlwaysMoving = false;
@@ -39,14 +39,18 @@ public class Belt : MonoBehaviour
     {
         if(IsAlwaysMoving)
         {
-            hit = Physics2D.Raycast(new Vector2(transform.position.x - Length / 2, transform.position.y + 0.75f), Vector2.right, Length, Player_CorpseLayer);
-            if (!hit)
+            hitObjects = Physics2D.RaycastAll(new Vector2(transform.position.x - Length / 2, transform.position.y + 0.75f), Vector2.right, Length, Player_CorpseLayer);
+
+            foreach (RaycastHit2D hit in hitObjects)
             {
-                return;
-            }
-            if (hit.collider.gameObject != null)
-            {
-                hit.transform.position += new Vector3(BeltSpeed * Direction * Time.deltaTime, 0, 0);
+                if (!hit)
+                {
+                    return;
+                }
+                if (hit.collider.gameObject != null)
+                {
+                    hit.transform.position += new Vector3(BeltSpeed * Direction * Time.deltaTime, 0, 0);
+                }
             }
         }
 
@@ -56,14 +60,18 @@ public class Belt : MonoBehaviour
 
         if (PressureScript.Activated)
         {
-            hit = Physics2D.Raycast(new Vector2(transform.position.x - Length / 2, transform.position.y + 0.75f), Vector2.right,Length, Player_CorpseLayer);
-            if(!hit)
+            hitObjects = Physics2D.RaycastAll(new Vector2(transform.position.x - Length / 2, transform.position.y + 0.75f), Vector2.right,Length, Player_CorpseLayer);
+
+            foreach (RaycastHit2D hit in hitObjects)
             {
-                return;
-            }
-            if (hit.collider.gameObject != null)
-            {
-                hit.transform.position += new Vector3(BeltSpeed * Direction * Time.deltaTime, 0, 0);
+                if (!hit)
+                {
+                    return;
+                }
+                if (hit.collider.gameObject != null)
+                {
+                    hit.transform.position += new Vector3(BeltSpeed * Direction * Time.deltaTime, 0, 0);
+                }
             }
         }
     }

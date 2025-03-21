@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class Door : MonoBehaviour
@@ -9,7 +10,7 @@ public class Door : MonoBehaviour
     //controlling the open/close by animation
     [SerializeField]private Animator animator;
     private BoxCollider2D Collider;
-    private float speed = 1f;
+    [SerializeField]private float speed = 1f;
 
     public Sprite ClosedImage;
     public Sprite OpenedImage;
@@ -57,7 +58,7 @@ public class Door : MonoBehaviour
                 animator.SetBool("DoorOpening", true);
                 CheckStatus();
                 //this is to terminate until the door collider disappear
-                OpeningDoor();
+                StartCoroutine(OpeningDoor());
             }
             else
             //closing
@@ -67,7 +68,7 @@ public class Door : MonoBehaviour
                 CheckStatus();
 
                 //this is to terminate until the door collider disappear
-                ClosingDoor();
+                StartCoroutine(ClosingDoor());
 
             }
         }
@@ -81,7 +82,7 @@ public class Door : MonoBehaviour
                 CheckStatus();
 
                 //this is to terminate until the door collider disappear
-                ClosingDoor();
+                StartCoroutine(ClosingDoor());
 
             }
             else
@@ -90,7 +91,7 @@ public class Door : MonoBehaviour
                 CheckStatus();
 
                 //this is to terminate until the door collider disappear
-                OpeningDoor();
+                StartCoroutine(OpeningDoor());
 
             }
         }
@@ -117,17 +118,18 @@ public class Door : MonoBehaviour
         }
     }
 
-    private void ClosingDoor()
+    IEnumerator ClosingDoor()
     {
+        yield return new WaitForSeconds(1.0f);
         if (Collider.size.y >= 0 && Collider.size.y <= 2)
             Collider.size += new Vector2(0, speed * Time.deltaTime);
 
         if (Collider.offset.y >= 0 && Collider.offset.y <= 1f)
             Collider.offset -= new Vector2(0, speed * Time.deltaTime / 2);
     }
-
-    private void OpeningDoor()
+    IEnumerator OpeningDoor()
     {
+        yield return new WaitForSeconds(1.0f);
         if (Collider.size.y >= 0 && Collider.size.y <= 2)
             Collider.size -= new Vector2(0, speed * Time.deltaTime);
 

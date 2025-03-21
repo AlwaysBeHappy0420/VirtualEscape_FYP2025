@@ -8,21 +8,18 @@ public class BuzzSaw : MechanicsStatic
     //this is to know what has collide with the spike, mostly player
     private GameObject Player;
 
-    //this is to decide how long to disable player script when die;
-    private float WaitTime = 0.0f;
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if(collision.gameObject.layer == LayerIndex)
         {
             Player = collision.gameObject;
-            StartCoroutine(Wait(WaitTime));
+            StartCoroutine(Wait(GeneralWaitTime));
         }
     }
 
     IEnumerator Wait(float waitTime)
     {
         yield return new WaitForSeconds(waitTime);
-        CreateGrabbableObject(Player, 0f, 0f, true);
-        Die(Player);
+        DieAndCreateGrabbableObject(Player);
     }
 }

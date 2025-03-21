@@ -11,6 +11,7 @@ public class Background_Parallax : MonoBehaviour
     private void Start()
     {
         startpos = transform.position.x;
+
         length = GetComponent<SpriteRenderer>().bounds.size.x;
         
     }
@@ -25,6 +26,6 @@ public class Background_Parallax : MonoBehaviour
         if (temp > startpos + length)
             startpos += length;
         else if (temp < startpos - length)
-            startpos -= length;  
+            startpos -= length;
     }
 }
