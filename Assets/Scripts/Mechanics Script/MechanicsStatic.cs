@@ -38,6 +38,7 @@ public abstract class MechanicsStatic : MonoBehaviour
         GameObject Obj3;
         //Create Grabbable Event
         Obj3 = Instantiate(GrabbablePrefab, DyingPosition, Quaternion.identity);
+        Obj3.GetComponentInChildren<SpriteRenderer>().enabled = false;
         Obj3.transform.SetParent(Corpse.transform);
         Obj3.transform.localScale += NewScale;
 
