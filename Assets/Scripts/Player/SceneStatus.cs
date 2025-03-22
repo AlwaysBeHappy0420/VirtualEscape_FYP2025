@@ -2,14 +2,18 @@ using UnityEngine;
 
 public class SceneStatus : MonoBehaviour
 {
+    //this script is mainly to hold whatever will effect the gameplay
+    //This is similar to a whole game manager
 
-    public static int CorpseLimitInScene = 1;
     public static int AdditionalCorpseCountInScene = 0; // blue corpse
+    public static int AdditionalCorpseLimit = 0;
+
     public static int PlayerOwnedCorpseCountInScene = 0; //red corpse
+    public static int PlayerOwnedCorpseLimit = 1;
 
     public static bool CorspeCountCheck()
     {
-        if(PlayerOwnedCorpseCountInScene < CorpseLimitInScene)
+        if(PlayerOwnedCorpseCountInScene + AdditionalCorpseCountInScene < AdditionalCorpseLimit + PlayerOwnedCorpseLimit)
         {
             return true;
         }
@@ -27,12 +31,18 @@ public class SceneStatus : MonoBehaviour
     {
         PlayerOwnedCorpseCountInScene--;
     }
-    public static void IncreaseCorspeLimit()
+
+    public static void IncreaseAdditionalCorspeCount()
     {
-        CorpseLimitInScene++;
+        AdditionalCorpseCountInScene++;
     }
-    public static void DecreaseCorspeLimit()
+    public static void DecreaseAdditionalCorspeCount()
     {
-        CorpseLimitInScene++;
+        AdditionalCorpseCountInScene--;
+    }
+    
+    public static int TotalCorpseLimit()
+    {
+        return AdditionalCorpseLimit + PlayerOwnedCorpseLimit;
     }
 }

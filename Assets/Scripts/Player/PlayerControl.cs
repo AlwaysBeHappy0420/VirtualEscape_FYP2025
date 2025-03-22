@@ -6,7 +6,6 @@ public class PlayerControl : MonoBehaviour
 {
     //this sctipt is to get inputs from player, and mostly in private to avoid misusage.
 
-
     public bool Started = false;
     //this variable is to control move speed
     [SerializeField] private float MoveSpeed = 10.0f;
@@ -31,6 +30,8 @@ public class PlayerControl : MonoBehaviour
 
     private void Start()
     {
+        if (GameManager.GameIsPaused)
+            return;
         StartCoroutine(Wait());
         //this is to get player rigid body
         rb = transform.GetComponent<Rigidbody2D>();
@@ -39,10 +40,15 @@ public class PlayerControl : MonoBehaviour
 
     private void Update() 
     {
+        if (GameManager.GameIsPaused)
+            return;
+
         if (!Started)
             return;
         Control();
         StatusCheck();
+
+        
 
         //setting limit to how high player can jump
         if(rb.linearVelocityY > 10.0f)
@@ -55,14 +61,16 @@ public class PlayerControl : MonoBehaviour
         }
 
 
-        //if(Input.GetKey(KeyCode.R))
-        //{
-        //    Reset();
-        //}
+        if (Input.GetKey(KeyCode.R))
+        {
+            Teleport();
+        }
     }
 
     private void FixedUpdate()
     {
+        if (GameManager.GameIsPaused)
+            return;
         if (!Started)
             return;
         JumpControl();
@@ -195,24 +203,13 @@ public class PlayerControl : MonoBehaviour
 
     IEnumerator Wait()
     {
-        yield return new WaitForSeconds(1.0f);
+        yield return new WaitForSeconds(2.0f);
         Started = true;
         yield break;
     }
 
-    private void Reset()
+    private void Teleport()
     {
-        GameObject[] Players;
-        GameObject[] Corpse;
-        Players = GameObject.FindGameObjectsWithTag("Player");
-        Corpse = GameObject.FindGameObjectsWithTag("Corpse");
-        SceneStatus.PlayerOwnedCorpseCountInScene = 0;
-        SceneStatus.CorpseLimitInScene = 1;
-        
-        for(int i = 0;i<Players.Length; i++)
-            Destroy(Players[i]);
-
-        for (int i = 0; i < Corpse.Length; i++)
-            Destroy(Corpse[i]);
+        transform.position = PlayerStatus.PlayerLastPosition;
     }
 }

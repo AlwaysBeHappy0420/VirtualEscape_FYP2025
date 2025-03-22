@@ -3,13 +3,14 @@ using UnityEngine;
 
 public class Statue : MonoBehaviour
 {
-    public int CorpseLimit;
+    public int AdditionalCorpse;
     //Change limit for only once
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.layer == 6)
         {
-            SceneStatus.CorpseLimitInScene = CorpseLimit;
+            //Open Statue UI
+            SceneStatus.AdditionalCorpseLimit = AdditionalCorpse;
             Debug.Log("Corpse Limit Changed");
         }
     }
@@ -18,7 +19,8 @@ public class Statue : MonoBehaviour
     {
         if(collision.gameObject.layer == 6)
         {
-            SceneStatus.CorpseLimitInScene = 1;
+            //close statue UI
+            SceneStatus.AdditionalCorpseLimit = 0;
             Debug.Log("Corpse Limit Reset");
         }
     }

@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class PlayerStatus : MonoBehaviour
 {
+    //This is a script holding player status for the respawn place. 
     public static Vector3 PlayerLastPosition;
     public static int BonusStarCollected = 0;
 
@@ -13,13 +14,5 @@ public class PlayerStatus : MonoBehaviour
     public static void SetPosition(Vector3 LastSavePoint)
     {
         PlayerLastPosition = LastSavePoint;
-    }
-
-    public static void Reset()
-    {
-        PlayerLastPosition = new Vector3(0, 0, 0);
-        BonusStarCollected = 0;
-        SceneStatus.PlayerOwnedCorpseCountInScene = 0;
-        SceneStatus.CorpseLimitInScene = 1;
     }
 }

@@ -132,7 +132,14 @@ public class FlameThrower : MechanicsStatic
     IEnumerator CorpseWaiting(float waitTime)
     {
         yield return new WaitForSeconds(waitTime);
-        SceneStatus.DecreasePlayerOwnedCorspeCount();
+        if (SceneStatus.AdditionalCorpseCountInScene >= 1)
+        {
+            SceneStatus.DecreaseAdditionalCorspeCount();
+        }
+        else if (SceneStatus.PlayerOwnedCorpseCountInScene >= 1)
+        {
+            SceneStatus.DecreasePlayerOwnedCorspeCount();
+        }
         Destroy(Object);
         yield break;
     }

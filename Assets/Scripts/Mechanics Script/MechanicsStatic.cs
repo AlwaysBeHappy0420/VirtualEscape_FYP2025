@@ -33,7 +33,11 @@ public abstract class MechanicsStatic : MonoBehaviour
             Corpse.GetComponent<Rigidbody2D>().mass = 5;
 
         //Increase Corpse Count
-        SceneStatus.IncreasePlayerOwnedCorspeCount();
+        if (SceneStatus.CorspeCountCheck())
+        {
+            if (SceneStatus.AdditionalCorpseCountInScene < SceneStatus.AdditionalCorpseLimit) SceneStatus.IncreaseAdditionalCorspeCount();
+            else SceneStatus.IncreasePlayerOwnedCorspeCount();
+        }
 
         GameObject Obj3;
         //Create Grabbable Event
