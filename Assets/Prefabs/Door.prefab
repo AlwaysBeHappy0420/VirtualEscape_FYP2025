@@ -178,7 +178,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: -0.011337936}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -188,7 +188,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 2}
+  m_Size: {x: 1, y: 1.7539786}
   m_EdgeRadius: 0
 --- !u!114 &2903841658851656356
 MonoBehaviour:
@@ -204,6 +204,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PressurePlate: {fileID: 0}
   animator: {fileID: 5365499001832234752}
+  speed: 1
   ClosedImage: {fileID: 7131781148393023394, guid: 7006971d7de22d247b2961aa5731477e, type: 3}
   OpenedImage: {fileID: 1856984310661221900, guid: 02e3fd79cf9e6b342acea4c4b23e85e4, type: 3}
   Begin_IsOpened: 0

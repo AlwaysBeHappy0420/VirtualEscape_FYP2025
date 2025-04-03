@@ -56,19 +56,19 @@ public class Door : MonoBehaviour
             if (PressureScript.Activated)
             {
                 animator.SetBool("DoorOpening", true);
-                CheckStatus();
-                //this is to terminate until the door collider disappear
-                StartCoroutine(OpeningDoor());
+                //CheckStatus();
+                ////this is to terminate until the door collider disappear
+                //StartCoroutine(OpeningDoor());
             }
             else
             //closing
             {
                 animator.SetBool("DoorOpening", false);
 
-                CheckStatus();
+                //CheckStatus();
 
-                //this is to terminate until the door collider disappear
-                StartCoroutine(ClosingDoor());
+                ////this is to terminate until the door collider disappear
+                //StartCoroutine(ClosingDoor());
 
             }
         }
@@ -79,62 +79,62 @@ public class Door : MonoBehaviour
             {
                 animator.SetBool("DoorOpening", false);
 
-                CheckStatus();
+                //CheckStatus();
 
-                //this is to terminate until the door collider disappear
-                StartCoroutine(ClosingDoor());
+                ////this is to terminate until the door collider disappear
+                //StartCoroutine(ClosingDoor());
 
             }
             else
             {
                 animator.SetBool("DoorOpening", true);
-                CheckStatus();
+                //CheckStatus();
 
-                //this is to terminate until the door collider disappear
-                StartCoroutine(OpeningDoor());
+                ////this is to terminate until the door collider disappear
+                //StartCoroutine(OpeningDoor());
 
             }
         }
     }
 
     // this function is to avoid over large number
-    private void CheckStatus()
-    {
-        if (Collider.size.y > 2.0f)
-        {
-            Collider.size = new Vector2(Collider.size.x, 2);
-        }
-        if (Collider.offset.y < 0.0f)
-        {
-            Collider.offset = new Vector2(Collider.offset.x, 0);
-        }
-        if (Collider.size.y < 0.0f)
-        {
-            Collider.size = new Vector2(Collider.size.x, 0);
-        }
-        if (Collider.offset.y > 1.0f)
-        {
-            Collider.offset = new Vector2(Collider.offset.x, 1);
-        }
-    }
+    //private void CheckStatus()
+    //{
+    //    if (Collider.size.y > 2.0f)
+    //    {
+    //        Collider.size = new Vector2(Collider.size.x, 2);
+    //    }
+    //    if (Collider.offset.y < 0.0f)
+    //    {
+    //        Collider.offset = new Vector2(Collider.offset.x, 0);
+    //    }
+    //    if (Collider.size.y < 0.0f)
+    //    {
+    //        Collider.size = new Vector2(Collider.size.x, 0);
+    //    }
+    //    if (Collider.offset.y > 1.0f)
+    //    {
+    //        Collider.offset = new Vector2(Collider.offset.x, 1);
+    //    }
+    //}
 
-    IEnumerator ClosingDoor()
-    {
-        yield return new WaitForSeconds(1.0f);
-        if (Collider.size.y >= 0 && Collider.size.y <= 2)
-            Collider.size += new Vector2(0, speed * Time.deltaTime);
+    //IEnumerator ClosingDoor()
+    //{
+    //    yield return new WaitForSeconds(1.0f);
+    //    if (Collider.size.y >= 0 && Collider.size.y <= 2)
+    //        Collider.size += new Vector2(0, speed * Time.deltaTime);
 
-        if (Collider.offset.y >= 0 && Collider.offset.y <= 1f)
-            Collider.offset -= new Vector2(0, speed * Time.deltaTime / 2);
-    }
-    IEnumerator OpeningDoor()
-    {
-        yield return new WaitForSeconds(1.0f);
-        if (Collider.size.y >= 0 && Collider.size.y <= 2)
-            Collider.size -= new Vector2(0, speed * Time.deltaTime);
+    //    if (Collider.offset.y >= 0 && Collider.offset.y <= 1f)
+    //        Collider.offset -= new Vector2(0, speed * Time.deltaTime / 2);
+    //}
+    //IEnumerator OpeningDoor()
+    //{
+    //    yield return new WaitForSeconds(1.0f);
+    //    if (Collider.size.y >= 0 && Collider.size.y <= 2)
+    //        Collider.size -= new Vector2(0, speed * Time.deltaTime);
 
-        if (Collider.offset.y >= 0 && Collider.offset.y <= 1)
-            Collider.offset += new Vector2(0, speed * Time.deltaTime / 2);
-    }
+    //    if (Collider.offset.y >= 0 && Collider.offset.y <= 1)
+    //        Collider.offset += new Vector2(0, speed * Time.deltaTime / 2);
+    //}
 
 }
