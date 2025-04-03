@@ -41,8 +41,8 @@ public class Pressureplate : MonoBehaviour
         }
         else
         {
-            light.enabled = false;
-            light.intensity = 0.0f;
+            light.enabled = true;
+            light.intensity = 1.0f;
         }
     }
 
