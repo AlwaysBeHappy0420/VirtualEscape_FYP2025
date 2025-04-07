@@ -11,39 +11,38 @@ public class NormalSpike : MechanicsStatic
 
     //this is to know what has collide with the spike, mostly player
     private GameObject Object;
+    private GameObject Corpse;
 
     [SerializeField] private bool NeededToStick = false;
-    
+
+    private void Start()
+    {
+
+        Object = GameObject.FindGameObjectWithTag("Player");
+    }
 
     //this is to detect whether player is on collider
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        Object = collision.gameObject;
         //detect using layer
         if (collision.gameObject.layer == ObjectLayerIndex)
         {
-            StartCoroutine(Wait(GeneralWaitTime));
+            Wait();
         }
+
+
     }
 
-    private void OnCollisionExit2D(UnityEngine.Collision2D collision)
+    private  void Wait()
     {
-            Object = null;
-    }
-
-
-    IEnumerator Wait(float WaitTime)
-    {
-        yield return new WaitForSeconds(WaitTime);
-        Object = DieAndCreateGrabbableObject(Object);
+        Corpse = DieAndCreateGrabbableObject(Object);
 
         //to stick the corpse with the spike
         if (NeededToStick)
         {
-            Object.GetComponent<FixedJoint2D>().enabled = true;
-            Object.GetComponent<FixedJoint2D>().connectedBody = transform.gameObject.GetComponent<Rigidbody2D>();
+            Corpse.GetComponent<FixedJoint2D>().enabled = true;
+            Corpse.GetComponent<FixedJoint2D>().connectedBody = transform.gameObject.GetComponent<Rigidbody2D>();
         }
 
-        yield break;
     }
 }

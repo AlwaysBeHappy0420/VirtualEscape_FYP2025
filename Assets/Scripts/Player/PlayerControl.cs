@@ -59,6 +59,10 @@ public class PlayerControl : MonoBehaviour
         {
             rb.linearVelocityX = 5.0f;
         }
+        if (rb.linearVelocityX < -6.0f)
+        {
+            rb.linearVelocityX = -5.0f;
+        }
 
 
         if (Input.GetKey(KeyCode.R))

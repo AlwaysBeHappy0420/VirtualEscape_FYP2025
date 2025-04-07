@@ -6,7 +6,13 @@ public class SeeSawSpike : MechanicsStatic
 {
     //this is to detect which gameobject is collide with the spike
     private GameObject Object;
+    private GameObject Corpse;
 
+
+    private void Start()
+    {
+        Object = GameObject.FindGameObjectWithTag("Player");
+    }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -14,30 +20,27 @@ public class SeeSawSpike : MechanicsStatic
         //when player hit
         if(collision.gameObject.layer == 6)
         {
-            Object = collision.gameObject;
-            Object = DieAndCreateGrabbableObject(Object, true);
+            Corpse = DieAndCreateGrabbableObject(Object, true);
         }
 
-        if(Object != null)
+        if(Corpse != null)
         //when corpse hit
-        StartCoroutine(CorpseWaiting(GeneralWaitTime));
+        CorpseWaiting();
     }
 
     private void OnCollisionExit2D(Collision2D collision)
     {
-        Object = null;
+        transform.gameObject.GetComponent<Rigidbody2D>().mass = 0.8f;
     }
 
-    IEnumerator CorpseWaiting(float waitTime)
+    private void CorpseWaiting()
     {
-        yield return new WaitForSeconds(waitTime);
 
         //to stick the corpse with the spike
-        Object.gameObject.GetComponent<FixedJoint2D>().enabled = true;
-        Object.gameObject.GetComponent<FixedJoint2D>().connectedBody = transform.gameObject.GetComponent<Rigidbody2D>();
+        Corpse.gameObject.GetComponent<FixedJoint2D>().enabled = true;
+        Corpse.gameObject.GetComponent<FixedJoint2D>().connectedBody = transform.gameObject.GetComponent<Rigidbody2D>();
 
         //letting the spike to become heavier to fall down
         transform.gameObject.GetComponent<Rigidbody2D>().mass = 1.0f;
-        yield break;
     }
 }

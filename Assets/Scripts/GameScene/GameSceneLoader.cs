@@ -8,6 +8,7 @@ public class GameSceneLoader : MonoBehaviour
     void Start()
     {
         CurrentIndex = SceneManager.GetActiveScene().buildIndex;
+        Debug.Log("Current" + CurrentIndex);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

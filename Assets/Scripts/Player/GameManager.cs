@@ -26,8 +26,6 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Debug.Log("Addi" + SceneStatus.AdditionalCorpseCountInScene);
-        Debug.Log("Player" + SceneStatus.PlayerOwnedCorpseCountInScene);
 
         if (!GameIsPaused)
         {
