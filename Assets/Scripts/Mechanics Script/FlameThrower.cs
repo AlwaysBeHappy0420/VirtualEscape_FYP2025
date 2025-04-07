@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
@@ -9,12 +10,6 @@ public class FlameThrower : MechanicsStatic
     //to define which pressure plate is the siwtch
     [SerializeField] private GameObject PressurePlate = null;
     private Pressureplate PressureScript = null;
-
-    private int LayerIndex = 6; //6 is player
-    private int SecondLayerIndex = 7; //7 is Corspe
-
-    //this is to decide how long to disable player script when die;
-    private float WaitTime = 0.0f;
 
     ////this is to know what has collide with the flame
     private GameObject Object;
@@ -34,6 +29,8 @@ public class FlameThrower : MechanicsStatic
         if (PressurePlate == null)
             return;
         PressureScript = PressurePlate.GetComponent<Pressureplate>();
+
+        Object = GameObject.FindGameObjectWithTag("Player");
     }
 
     private void Update()
@@ -87,61 +84,19 @@ public class FlameThrower : MechanicsStatic
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        Object = collision.gameObject;
-        if (Object.layer == LayerIndex)
+        Object = GameObject.FindGameObjectWithTag("Player");
+        if (collision.gameObject.layer == Object.layer)
         {
-            StartCoroutine(PlayerWaiting(WaitTime));
-        }
-
-        if (Object.layer == SecondLayerIndex)
-        {
-            StartCoroutine(CorpseWaiting(WaitTime));
+            DieAndCreateGrabbableObject(Object);
         }
     }
 
     private void OnTriggerStay2D(Collider2D collision)
     {
-        Object = collision.gameObject;
-        if (Object.layer == LayerIndex)
+        if (collision.gameObject.CompareTag("Corpse"))
         {
-            StartCoroutine(PlayerWaiting(WaitTime));
+            Destroy(collision.gameObject);
         }
-
-        if (Object.layer == SecondLayerIndex)
-        {
-            StartCoroutine(CorpseWaiting(WaitTime));
-        }
-    }
-
-    private void OnTriggerExit2D(Collider2D collision)
-    {
-        if (collision.gameObject.layer == LayerIndex)
-            Object = null;
-        if (collision.gameObject.layer == SecondLayerIndex)
-            Object = null;
-
-    }
-
-    IEnumerator PlayerWaiting(float waitTime)
-    {
-        yield return new WaitForSeconds(waitTime);
-        DieAndCreateGrabbableObject(Object);
-        yield break;
-    }
-
-    IEnumerator CorpseWaiting(float waitTime)
-    {
-        yield return new WaitForSeconds(waitTime);
-        if (SceneStatus.AdditionalCorpseCountInScene >= 1)
-        {
-            SceneStatus.DecreaseAdditionalCorspeCount();
-        }
-        else if (SceneStatus.PlayerOwnedCorpseCountInScene >= 1)
-        {
-            SceneStatus.DecreasePlayerOwnedCorspeCount();
-        }
-        Destroy(Object);
-        yield break;
     }
 
     /// <summary>

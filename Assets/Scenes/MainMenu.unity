@@ -227,7 +227,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 12.392733, y: 3.4252472, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1271994461}
   m_Father: {fileID: 965401569}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -782,7 +783,6 @@ RectTransform:
   m_Children:
   - {fileID: 1930164206}
   - {fileID: 232660917}
-  - {fileID: 1271994461}
   - {fileID: 1344364209}
   - {fileID: 1572040534}
   - {fileID: 2110793466}
@@ -967,16 +967,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1271994460}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.080692455, y: 0.29194972, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 965401569}
+  m_Father: {fileID: 232660917}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 240}
+  m_AnchoredPosition: {x: 0, y: 0.000015258789}
   m_SizeDelta: {x: 1230.8608, y: 340.5493}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1271994462
@@ -999,7 +999,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Title
+  m_text: Go Again
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6d3ca3666007e6848883c0030ee64b97, type: 2}
   m_sharedMaterial: {fileID: -6360109504148461351, guid: 6d3ca3666007e6848883c0030ee64b97, type: 2}

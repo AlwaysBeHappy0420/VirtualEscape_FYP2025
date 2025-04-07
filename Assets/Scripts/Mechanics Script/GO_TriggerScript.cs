@@ -45,7 +45,7 @@ public class GO_TriggerScript : MonoBehaviour
 
     private bool IsOverlapped()
     {
-        return Physics2D.OverlapCircle(transform.position, 1.0f, PlayerLayer);
+        return Physics2D.OverlapCircle(transform.position, 0.5f, PlayerLayer);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

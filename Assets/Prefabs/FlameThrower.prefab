@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 6120291274112267932}
   - component: {fileID: 2868358061977793642}
   - component: {fileID: 7329016619089504628}
+  - component: {fileID: 5171400825450840978}
   m_Layer: 0
   m_Name: Box Volume
   m_TagString: Untagged
@@ -190,6 +191,18 @@ MonoBehaviour:
   blendDistance: 2
   weight: 1
   sharedProfile: {fileID: 11400000, guid: c773754b44fdfb5489e0ca4d1b97a961, type: 2}
+--- !u!114 &5171400825450840978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6600557596346243463}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53719c5cb9de5dd49830283bb436820e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &7647166232572916204
 GameObject:
   m_ObjectHideFlags: 0

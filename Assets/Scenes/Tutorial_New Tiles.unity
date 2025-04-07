@@ -3216,7 +3216,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!210 &579430527
 SortingGroup:
   m_ObjectHideFlags: 0
@@ -5300,7 +5300,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -969.58, y: -541.07}
+  m_AnchoredPosition: {x: -972.32, y: -540.17}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1006419196
@@ -5323,7 +5323,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "This will be \nthe coprse\n<<<<<<<"
+  m_text: Death can generate corpse
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6d3ca3666007e6848883c0030ee64b97, type: 2}
   m_sharedMaterial: {fileID: -6360109504148461351, guid: 6d3ca3666007e6848883c0030ee64b97, type: 2}
@@ -5357,8 +5357,8 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_wordSpacing: 0
@@ -92264,7 +92264,7 @@ Tilemap:
       - {fileID: -4485191316407643022, guid: a81a13721aaabb44d8d77cdcf9af3ede, type: 3}
       - {fileID: 6923932584941928557, guid: d52527175f8bca74885d9775533d8cab, type: 3}
       - {fileID: 7382902596709267638, guid: 8a9728119c023504d958550d8182cc43, type: 3}
-      m_AnimationSpeed: 10
+      m_AnimationSpeed: 10.000001
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 57, y: -3, z: 0}
@@ -93569,8 +93569,8 @@ PolygonCollider2D:
       - {x: -116.56227, y: -9.063091}
       - {x: 88.34453, y: -5.529787}
       - {x: 88.1644, y: -12.765942}
-      - {x: 108.88066, y: -12.924322}
-      - {x: 108.27432, y: -2.2890983}
+      - {x: 109.85213, y: -13.077709}
+      - {x: 109.757095, y: -8.066738}
       - {x: 109.79216, y: -4.345536}
       - {x: 114.795746, y: -4.3887777}
       - {x: 114.797134, y: 0.5502517}

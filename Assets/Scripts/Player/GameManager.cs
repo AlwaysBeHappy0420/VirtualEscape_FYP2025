@@ -1,3 +1,4 @@
+using Unity.Cinemachine;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -21,7 +22,6 @@ public class GameManager : MonoBehaviour
     private GameObject[] CorpseInScene;
 
     [SerializeField]private GameObject PlayerPrefab;
-
 
     // Update is called once per frame
     void Update()
@@ -56,21 +56,21 @@ public class GameManager : MonoBehaviour
         {
             CorpseCollecter();
             RefreshTime = TimeWanted;
-            //PlayerDetect(Player);
+            PlayerDetect(Player);
         }
 
 
     }
 
-    //public void PlayerDetect(GameObject Player)
-    //{
-    //    Player = GameObject.FindGameObjectWithTag("Player");
-    //    if (Player == null)
-    //    {
-    //        Instantiate(PlayerPrefab, PlayerStatus.PlayerLastPosition, Quaternion.identity);
-    //        Debug.Log("There is none of the players in scene. Player is auto-generated");
-    //    }
-    //}
+    public void PlayerDetect(GameObject Player)
+    {
+        Player = GameObject.FindGameObjectWithTag("Player");
+        if (Player == null)
+        {
+            Player = Instantiate(PlayerPrefab, PlayerStatus.PlayerLastPosition, Quaternion.identity);
+            Debug.Log("There is none of the players in scene. Player is auto-generated");
+        }
+    }
 
     private void CorpseCollecter()
     {
