@@ -33,10 +33,10 @@ public class NormalSpike : MechanicsStatic
 
     }
 
-    private  void Wait()
+    private void Wait()
     {
         Corpse = DieAndCreateGrabbableObject(Object);
-
+        AlignCorpseWithSpike();
         //to stick the corpse with the spike
         if (NeededToStick)
         {
@@ -44,5 +44,24 @@ public class NormalSpike : MechanicsStatic
             Corpse.GetComponent<FixedJoint2D>().connectedBody = transform.gameObject.GetComponent<Rigidbody2D>();
         }
 
+    }
+
+    private void AlignCorpseWithSpike()
+    {
+        BoxCollider2D col = GetComponent<BoxCollider2D>();
+
+        if (col != null)
+        {
+            if (col.size.x > col.size.y)
+            {
+                // Horizontal spike, rotate corpse
+                Corpse.transform.rotation = Quaternion.Euler(0f, 0f, 90f);
+            }
+            else
+            {
+                // Vertical spike, upright corpse
+                Corpse.transform.rotation = Quaternion.identity;
+            }
+        }
     }
 }
