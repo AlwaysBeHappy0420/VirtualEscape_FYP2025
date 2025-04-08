@@ -92233,7 +92233,7 @@ Tilemap:
       - {fileID: -4485191316407643022, guid: a81a13721aaabb44d8d77cdcf9af3ede, type: 3}
       - {fileID: 6923932584941928557, guid: d52527175f8bca74885d9775533d8cab, type: 3}
       - {fileID: 7382902596709267638, guid: 8a9728119c023504d958550d8182cc43, type: 3}
-      m_AnimationSpeed: 10
+      m_AnimationSpeed: 10.000001
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 50, y: -3, z: 0}
@@ -92613,7 +92613,7 @@ Tilemap:
       - {fileID: -4485191316407643022, guid: a81a13721aaabb44d8d77cdcf9af3ede, type: 3}
       - {fileID: 6923932584941928557, guid: d52527175f8bca74885d9775533d8cab, type: 3}
       - {fileID: 7382902596709267638, guid: 8a9728119c023504d958550d8182cc43, type: 3}
-      m_AnimationSpeed: 10
+      m_AnimationSpeed: 10.000001
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 128, y: -3, z: 0}
@@ -92632,7 +92632,7 @@ Tilemap:
       - {fileID: -4485191316407643022, guid: a81a13721aaabb44d8d77cdcf9af3ede, type: 3}
       - {fileID: 6923932584941928557, guid: d52527175f8bca74885d9775533d8cab, type: 3}
       - {fileID: 7382902596709267638, guid: 8a9728119c023504d958550d8182cc43, type: 3}
-      m_AnimationSpeed: 10
+      m_AnimationSpeed: 10.000001
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 129, y: -3, z: 0}
@@ -92689,7 +92689,7 @@ Tilemap:
       - {fileID: -4485191316407643022, guid: a81a13721aaabb44d8d77cdcf9af3ede, type: 3}
       - {fileID: 6923932584941928557, guid: d52527175f8bca74885d9775533d8cab, type: 3}
       - {fileID: 7382902596709267638, guid: 8a9728119c023504d958550d8182cc43, type: 3}
-      m_AnimationSpeed: 10
+      m_AnimationSpeed: 10.000001
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 132, y: -3, z: 0}
@@ -92765,7 +92765,7 @@ Tilemap:
       - {fileID: -4485191316407643022, guid: a81a13721aaabb44d8d77cdcf9af3ede, type: 3}
       - {fileID: 6923932584941928557, guid: d52527175f8bca74885d9775533d8cab, type: 3}
       - {fileID: 7382902596709267638, guid: 8a9728119c023504d958550d8182cc43, type: 3}
-      m_AnimationSpeed: 10
+      m_AnimationSpeed: 10.000001
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 136, y: -3, z: 0}
@@ -93192,8 +93192,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 56.41, y: 0}
-  m_SizeDelta: {x: 312.81, y: 50}
+  m_AnchoredPosition: {x: 0, y: 0.0000038146973}
+  m_SizeDelta: {x: 533.36, y: 162.52}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1732353168
 MonoBehaviour:
