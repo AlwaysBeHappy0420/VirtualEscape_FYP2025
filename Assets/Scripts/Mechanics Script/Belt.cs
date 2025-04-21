@@ -16,7 +16,7 @@ public class Belt : MonoBehaviour
     public int Direction = 1;
 
     //To adjust the raycast length
-    [SerializeField] private float Length;
+    private float Length;
 
     //to detect only player and corpse
     [SerializeField] private LayerMask Player_CorpseLayer;
@@ -32,11 +32,13 @@ public class Belt : MonoBehaviour
         if (PressurePlate == null)
             return;
         PressureScript = PressurePlate.GetComponent<Pressureplate>();
-        
     }
 
     private void Update()
     {
+
+
+
         if(IsAlwaysMoving)
         {
             hitObjects = Physics2D.RaycastAll(new Vector2(transform.position.x - Length / 2, transform.position.y + 0.75f), Vector2.right, Length, Player_CorpseLayer);
