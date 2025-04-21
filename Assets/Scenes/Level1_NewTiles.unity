@@ -2268,6 +2268,10 @@ PrefabInstance:
       propertyPath: IsAlwaysOpening
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7329016619089504628, guid: 66cf4e99857105b449aaafb54fe7e687, type: 3}
+      propertyPath: weight
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3907,7 +3911,7 @@ Transform:
   m_GameObject: {fileID: 521948514}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.2340055, y: 5.5604796, z: -10}
+  m_LocalPosition: {x: -1.234005, y: 5.5604796, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -50806,7 +50810,7 @@ Tilemap:
       - {fileID: 6805158376228710672, guid: a81a13721aaabb44d8d77cdcf9af3ede, type: 3}
       - {fileID: -5917671237687281879, guid: d52527175f8bca74885d9775533d8cab, type: 3}
       - {fileID: 8600540101833192505, guid: 8a9728119c023504d958550d8182cc43, type: 3}
-      m_AnimationSpeed: 10
+      m_AnimationSpeed: 10.000001
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 8, y: -20, z: 0}
@@ -54761,37 +54765,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c02ae9302bb13d6478df28e6eb8a77ab, type: 3}
---- !u!1 &1366993553
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1366993554}
-  m_Layer: 0
-  m_Name: StatueParticle
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1366993554
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1366993553}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 69.305855, y: -10.655645, z: 0.033437334}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1397892896
 GameObject:
   m_ObjectHideFlags: 0
@@ -59926,4 +59899,3 @@ SceneRoots:
   - {fileID: 1363500686}
   - {fileID: 1036674263}
   - {fileID: 1967736416}
-  - {fileID: 1366993554}
