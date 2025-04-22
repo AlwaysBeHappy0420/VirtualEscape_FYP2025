@@ -3911,7 +3911,7 @@ Transform:
   m_GameObject: {fileID: 521948514}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.80507, y: 5.61223, z: -10}
+  m_LocalPosition: {x: -1.234005, y: 5.5604796, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -50468,7 +50468,7 @@ Tilemap:
       - {fileID: -4485191316407643022, guid: a81a13721aaabb44d8d77cdcf9af3ede, type: 3}
       - {fileID: 6923932584941928557, guid: d52527175f8bca74885d9775533d8cab, type: 3}
       - {fileID: 7382902596709267638, guid: 8a9728119c023504d958550d8182cc43, type: 3}
-      m_AnimationSpeed: 10.000001
+      m_AnimationSpeed: 10
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 14, y: -47, z: 0}
@@ -50563,7 +50563,7 @@ Tilemap:
       - {fileID: -4485191316407643022, guid: a81a13721aaabb44d8d77cdcf9af3ede, type: 3}
       - {fileID: 6923932584941928557, guid: d52527175f8bca74885d9775533d8cab, type: 3}
       - {fileID: 7382902596709267638, guid: 8a9728119c023504d958550d8182cc43, type: 3}
-      m_AnimationSpeed: 10.000001
+      m_AnimationSpeed: 10
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 11, y: -31, z: 0}

@@ -45,8 +45,7 @@ public class NewBelt : MonoBehaviour
     {
         Head = Instantiate(HeadPrefab, transform.position, Quaternion.identity);
         Tail = Instantiate(TailPrefab, transform.position, Quaternion.identity);
-        Tail.transform.position += new Vector3(Content.Length + 2, 0, 0);
-
+        Tail.transform.position = new Vector3(transform.position.x + (1 + Adjustment) * (Content.Length + 1), transform.position.y, transform.position.z);
         Head.transform.SetParent(transform);
         Tail.transform.SetParent(transform);
         
