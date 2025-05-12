@@ -46,6 +46,8 @@ public abstract class MechanicsStatic : MonoBehaviour
         Obj3.transform.SetParent(Corpse.transform);
         Obj3.transform.localScale += NewScale;
 
+        SceneStatus.PlayerDeadCount++;
+
         return Corpse;
     }
 }

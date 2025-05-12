@@ -11,9 +11,12 @@ public class Reaper : MonoBehaviour
     private float speed = 0.1f;
     private GameObject Player;
 
+    private Animator animator;
+
     private void Awake()
     {
         Player = GameObject.FindGameObjectWithTag("Player");
+        animator = GetComponent<Animator>();
         DivideUseTimer = StartTimer;
     }
 
@@ -29,6 +32,16 @@ public class Reaper : MonoBehaviour
         //float Distance = Mathf.Sqrt(Mathf.Pow(Player.transform.position.x - transform.position.x, 2) + Mathf.Pow(Player.transform.position.y - transform.position.y, 2));
 
         Vector3 Direction = Player.transform.position - transform.position;
+
+        if(Direction.x >= 0)
+        {
+            animator.SetBool("GoingRight", true);
+        }
+        else
+        {
+            animator.SetBool("GoingRight", false);
+        }
+
         Vector3 newDirection = Vector3.RotateTowards(transform.position, Direction, 180, 0);
         transform.position += newDirection * speed * Time.deltaTime;
 

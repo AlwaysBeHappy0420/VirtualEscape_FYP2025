@@ -11,6 +11,8 @@ public class SceneStatus : MonoBehaviour
     public static int PlayerOwnedCorpseCountInScene = 0; //red corpse
     public static int PlayerOwnedCorpseLimit = 1;
 
+    public static int PlayerDeadCount = 0;
+
     public static bool CorspeCountCheck()
     {
         if(PlayerOwnedCorpseCountInScene + AdditionalCorpseCountInScene < AdditionalCorpseLimit + PlayerOwnedCorpseLimit)
