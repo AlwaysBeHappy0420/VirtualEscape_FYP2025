@@ -4,14 +4,15 @@ using UnityEngine.UI;
 
 public class Reaper : MonoBehaviour
 {
-    [SerializeField]
-    Image TimeImage;
     public static float StartTimer = 10.0f;
     private float DivideUseTimer; //do not change this
     private float speed = 0.1f;
     private GameObject Player;
 
     private Animator animator;
+
+    [SerializeField]
+    private Slider ReaperTime;
 
     private void Awake()
     {
@@ -23,7 +24,7 @@ public class Reaper : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        TimeImage.fillAmount = StartTimer / DivideUseTimer;
+        ReaperTime.value = StartTimer / DivideUseTimer;
 
         StartTimer -= Time.deltaTime;
         if (StartTimer > 0.0f)
@@ -33,7 +34,7 @@ public class Reaper : MonoBehaviour
 
         Vector3 Direction = Player.transform.position - transform.position;
 
-        if(Direction.x >= 0)
+        if (Direction.x >= 0)
         {
             animator.SetBool("GoingRight", true);
         }
