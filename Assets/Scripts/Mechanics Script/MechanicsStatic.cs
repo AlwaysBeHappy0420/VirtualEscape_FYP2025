@@ -26,6 +26,7 @@ public abstract class MechanicsStatic : MonoBehaviour
 
         //Generate Corpse, using a variable to detect
         GameObject Corpse = Instantiate(CorpsePrefab, DyingPosition, Quaternion.identity);
+       
         //to be free to move and rotate
         Corpse.GetComponent<Rigidbody2D>().freezeRotation = false;
 

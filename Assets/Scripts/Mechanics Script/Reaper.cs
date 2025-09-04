@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 public class Reaper : MonoBehaviour
 {
-    public static float StartTimer = 10.0f;
+    public static float StartTimer = 300.0f;
     private float DivideUseTimer; //do not change this
     private float speed = 0.1f;
     private GameObject Player;
