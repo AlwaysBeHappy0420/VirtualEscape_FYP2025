@@ -7,12 +7,11 @@ public class GameSceneManager : MonoBehaviour
     public StageInfo stageInfo;
     public EventInfo eventInfo;
     public CameraManager cameraManager;
+
+    public SettingsSO settingsSO;
     //temporary
     public List<GameObject> newObjectList = new();
 
-
-    [SerializeField]
-    private bool EventsEnabled = true;
     [SerializeField]
     bool TestCamera = true;
 
@@ -43,5 +42,10 @@ public class GameSceneManager : MonoBehaviour
         {
             eventInfo.ExecuteEvent(events);
         }
+    }
+
+    public void RefreshSceneSetting()
+    {
+        ExecuteEvents();
     }
 }
