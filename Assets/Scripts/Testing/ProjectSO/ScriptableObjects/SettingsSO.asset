@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: SettingsSO
   m_EditorClassIdentifier: 
   HoldJumpEnabled: 0
+  CameraMoveSpeed: 0.75

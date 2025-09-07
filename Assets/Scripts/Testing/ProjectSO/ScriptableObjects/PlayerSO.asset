@@ -16,11 +16,13 @@ MonoBehaviour:
   jumpForce: 7
   holdJumpMaximumScale: 1.2
   holdJumpMinimumScale: 0.9
+  jumpTimesCounts: 2
+  InstantFallForce: 15
   ScaleOverTime: 2
   airTimeNoActionTimeout: 0.5
-  InstantFallForce: 15
   CoyoteTime_Enabled: 1
-  coyoteTime: 0.2
+  DoubleJumpBoost: 1.1
+  coyoteTime: 0.4
   sidePushForce: 0.5
   detectDistance: 1.5
   GravityScale: 2.5

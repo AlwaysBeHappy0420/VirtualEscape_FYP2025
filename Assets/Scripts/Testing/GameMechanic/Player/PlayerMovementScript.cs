@@ -262,8 +262,7 @@ public class PlayerMovementScript : MonoBehaviour
     {
         if (IsFalling)
         {
-            GravityScale *= 2.0f;
-            Physics2D.gravity = new Vector2(0, GravityScale * Gravity);
+            Physics2D.gravity = new Vector2(0, Gravity * CheckForGroundDistance());
             RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.down, detectDistance, GroundLayer);
             if (!hit)
             {
@@ -294,11 +293,35 @@ public class PlayerMovementScript : MonoBehaviour
             if (rightHit) rb.linearVelocityX -= sidePushForce;
         }
 
-
         if (InstantFall)
         {
             rb.linearVelocityY -= InstantFallForce;
         }
+
+    }
+
+    float CheckForGroundDistance()
+    {
+        if (OnGround) return 0.0f;
+
+        float maxDistance = 10.0f;
+        RaycastHit2D hit = Physics2D.Raycast(new Vector2(transform.position.x, transform.position.y - Collider.size.y / 2), Vector2.down, maxDistance, GroundLayer);
+
+        if(hit.collider != null)
+        {
+            float estimatedDistance = 0.0f;
+
+            if(hit.distance <=1)
+            {
+                estimatedDistance = 1.0f;
+            }
+            else
+            {
+                estimatedDistance = hit.distance;
+            }
+            return Mathf.Pow(estimatedDistance, 1.25f);
+        }
+        return 10.0f;
     }
 
     IEnumerator Hold_JumpAction()

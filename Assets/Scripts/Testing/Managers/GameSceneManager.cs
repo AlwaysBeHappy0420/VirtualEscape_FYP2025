@@ -13,7 +13,7 @@ public class GameSceneManager : MonoBehaviour
     public List<GameObject> newObjectList = new();
 
     [SerializeField]
-    bool TestCamera = true;
+    bool CameraFollow = true;
 
     public static GameSceneManager instance;
 
@@ -25,15 +25,17 @@ public class GameSceneManager : MonoBehaviour
 
     private void Update()
     {
-        if(TestCamera)
+        if(Input.GetKeyDown(KeyCode.C) && !cameraManager.MovingInProgress)
         {
-            cameraManager.SetCameraFollowStatus(true, newObjectList[0].transform);
+            
+            CameraFollow = !CameraFollow;
+            cameraManager.SetCameraFollowStatus(CameraFollow, newObjectList, true);
         }
-        else
+
+        if(!cameraManager.MovingInProgress)
         {
-            cameraManager.SetCameraFollowStatus(false);
+            cameraManager.SetCameraFollowStatus(CameraFollow, newObjectList);
         }
-        cameraManager.UpdateCameraStatus(newObjectList);
     }
 
     private void ExecuteEvents()
