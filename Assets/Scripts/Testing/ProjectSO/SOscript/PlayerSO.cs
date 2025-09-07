@@ -14,13 +14,16 @@ public class PlayerSO : ScriptableObject
     public float InstantFallForce = 10.0f;
     public float ScaleOverTime = 2.0f;
     public float airTimeNoActionTimeout = 0.5f;
-    public bool CoyoteTime_Enabled = true;
     public float DoubleJumpBoost = 1.1f;
 
+
     [Header("Optimized Performance")]
+    public bool CoyoteTime_Enabled = true;
     public float coyoteTime = 0.2f;
     public float sidePushForce = 0.5f;
     public float detectDistance = 1.5f;
     public float GravityScale = 7.5f;
+    public float gravityScaleBoost = 1.25f;
+
 
 }
