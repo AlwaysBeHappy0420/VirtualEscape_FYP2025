@@ -219,7 +219,10 @@ public class CameraManager : MonoBehaviour
         {
             elapsedTime += Time.deltaTime;
             float t = elapsedTime / duration;
-
+            if(t >= 1)
+            {
+                t = 1.0f;
+            }
             // Smooth interpolation
             camera.transform.position = Vector3.Lerp(startPos, newPos, t);
 

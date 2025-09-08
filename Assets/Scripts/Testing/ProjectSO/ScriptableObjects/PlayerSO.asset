@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75cd0c1be41f98643af489542deb8cc0, type: 3}
   m_Name: PlayerSO
   m_EditorClassIdentifier: 
-  moveSpeed: 10
+  moveSpeed: 8.5
   jumpForce: 7
   holdJumpMaximumScale: 1.2
   holdJumpMinimumScale: 0.9
@@ -20,9 +20,10 @@ MonoBehaviour:
   InstantFallForce: 15
   ScaleOverTime: 2
   airTimeNoActionTimeout: 0.5
+  DoubleJumpBoost: 0.8
   CoyoteTime_Enabled: 1
-  DoubleJumpBoost: 1.1
-  coyoteTime: 0.4
+  coyoteTime: 0.3
   sidePushForce: 0.5
   detectDistance: 1.5
-  GravityScale: 2.5
+  GravityScale: 5
+  gravityScaleBoost: 0.75

@@ -25,7 +25,7 @@ public class GameSceneManager : MonoBehaviour
 
     private void Update()
     {
-        if(Input.GetKeyDown(KeyCode.C) && !cameraManager.MovingInProgress)
+        if (Input.GetKeyDown(KeyCode.C) && !cameraManager.MovingInProgress && PlayerMovementScript.instance.GetComponent<Rigidbody2D>().linearVelocity == Vector2.zero)
         {
             
             CameraFollow = !CameraFollow;

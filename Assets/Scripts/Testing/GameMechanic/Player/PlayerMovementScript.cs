@@ -10,7 +10,7 @@ public class PlayerMovementScript : MonoBehaviour
     Rigidbody2D rb;
     CapsuleCollider2D Collider;
     public PlayerSO playerStatsReference;
-    private KeyCode NormalHold = KeyCode.W;
+    private KeyCode NormalJump = KeyCode.W;
     private KeyCode Jump = KeyCode.Space;
 
     [HideInInspector]
@@ -82,6 +82,7 @@ public class PlayerMovementScript : MonoBehaviour
         rb.linearVelocityX = Input.GetAxisRaw("Horizontal") * playerStatsReference.moveSpeed;
         ResetGravity();
         InstantFallFunc();
+        
 
         //below should hold only jump action
         if (!DoubleJumpEnabled)
@@ -89,61 +90,61 @@ public class PlayerMovementScript : MonoBehaviour
             if (!OnGround) return;
         }
 
-        if(GameSceneManager.instance.settingsSO.HoldJumpEnabled) HoldJumpFunc();
-        else NormalJumpFunc();
+        //if(GameSceneManager.instance.settingsSO.HoldJumpEnabled) HoldJumpFunc();
+        //else
+        NormalJumpFunc();
 
+        //void HoldJumpFunc()
+        //{
+        //    if (Input.GetKeyDown(Jump))
+        //    {
+        //        HoldingJump = true;
+        //        holdJumpTime = 0.0f;
+        //        if (OnGround) holdJumpScale = playerStatsReference.holdJumpMinimumScale;
+        //        else holdJumpScale = playerStatsReference.holdJumpMaximumScale * playerStatsReference.DoubleJumpBoost;
+        //    }
 
-        void HoldJumpFunc()
-        {
-            if (Input.GetKeyDown(Jump))
-            {
-                HoldingJump = true;
-                holdJumpTime = 0.0f;
-                if (OnGround) holdJumpScale = playerStatsReference.holdJumpMinimumScale;
-                else holdJumpScale = playerStatsReference.holdJumpMaximumScale * playerStatsReference.DoubleJumpBoost;
-            }
+        //    if (HoldingJump)
+        //    {
+        //        holdJumpTime += Time.deltaTime;
+        //        if (holdJumpScale <= playerStatsReference.holdJumpMaximumScale)
+        //        {
+        //            holdJumpScale = holdJumpTime * playerStatsReference.ScaleOverTime;
+        //            if (holdJumpScale <= playerStatsReference.holdJumpMinimumScale)
+        //            {
+        //                holdJumpScale = playerStatsReference.holdJumpMinimumScale;
+        //            }
+        //        }
+        //    }
 
-            if (HoldingJump)
-            {
-                holdJumpTime += Time.deltaTime;
-                if (holdJumpScale <= playerStatsReference.holdJumpMaximumScale)
-                {
-                    holdJumpScale = holdJumpTime * playerStatsReference.ScaleOverTime;
-                    if (holdJumpScale <= playerStatsReference.holdJumpMinimumScale)
-                    {
-                        holdJumpScale = playerStatsReference.holdJumpMinimumScale;
-                    }
-                }
-            }
-
-            if(Input.GetKeyUp(Jump))
-            {
-                jumpAction();
-                HoldingJump = false;
-            }
-        }
+        //    if(Input.GetKeyUp(Jump))
+        //    {
+        //        jumpAction();
+        //        HoldingJump = false;
+        //    }
+        //}
 
         void NormalJumpFunc()
         {
-            if (Input.GetKey(NormalHold))
-            {
-                holdJumpTime += Time.deltaTime;
-                if (holdJumpScale <= playerStatsReference.holdJumpMaximumScale)
-                {
-                    holdJumpScale = holdJumpTime * playerStatsReference.ScaleOverTime;
-                    if (holdJumpScale <= playerStatsReference.holdJumpMinimumScale)
-                    {
-                        holdJumpScale = playerStatsReference.holdJumpMinimumScale;
-                    }
-                }
-            }
-            else
-            {
-                holdJumpTime = 0.0f;
-                if (OnGround) holdJumpScale = playerStatsReference.holdJumpMinimumScale;
-                else holdJumpScale = playerStatsReference.holdJumpMaximumScale * playerStatsReference.DoubleJumpBoost;
-            }
-            if (Input.GetKeyDown(Jump))
+            //if (Input.GetKey(NormalHold))
+            //{
+            //    holdJumpTime += Time.deltaTime;
+            //    if (holdJumpScale <= playerStatsReference.holdJumpMaximumScale)
+            //    {
+            //        holdJumpScale = holdJumpTime * playerStatsReference.ScaleOverTime;
+            //        if (holdJumpScale <= playerStatsReference.holdJumpMinimumScale)
+            //        {
+            //            holdJumpScale = playerStatsReference.holdJumpMinimumScale;
+            //        }
+            //    }
+            //}
+            //else
+            //{
+            //    holdJumpTime = 0.0f;
+            //    if (OnGround) holdJumpScale = playerStatsReference.holdJumpMinimumScale;
+            //    else holdJumpScale = playerStatsReference.holdJumpMaximumScale * playerStatsReference.DoubleJumpBoost;
+            //}
+            if (Input.GetKeyDown(NormalJump))
             {
                 jumpAction();
             }
@@ -154,7 +155,7 @@ public class PlayerMovementScript : MonoBehaviour
             if (jumpTimesCounts > 0)
             {
                 jumpTimesCounts -= 1;
-                rb.linearVelocityY = holdJumpScale * playerStatsReference.jumpForce;
+                rb.linearVelocityY = playerStatsReference.holdJumpMinimumScale * playerStatsReference.jumpForce;
             }
 
         }
@@ -309,10 +310,10 @@ public class PlayerMovementScript : MonoBehaviour
             yield break;
         }
         jumpTimesCounts -= 1;
-        if (GameSceneManager.instance.settingsSO.HoldJumpEnabled)
-            rb.linearVelocityY = currentScale * playerStatsReference.jumpForce;
-        else
-            rb.linearVelocityY = holdJumpScale * playerStatsReference.jumpForce;
+        //if (GameSceneManager.instance.settingsSO.HoldJumpEnabled)
+        //    rb.linearVelocityY = currentScale * playerStatsReference.jumpForce;
+        //else
+        rb.linearVelocityY = playerStatsReference.holdJumpMaximumScale * playerStatsReference.DoubleJumpBoost * playerStatsReference.jumpForce;
 
         JumpActionOnHold = false;
 
@@ -322,7 +323,7 @@ public class PlayerMovementScript : MonoBehaviour
         if (!coyoteJump)
         {
             coyoteJump = true;
-            rb.linearVelocityY = playerStatsReference.holdJumpMaximumScale;
+            rb.linearVelocityY = playerStatsReference.holdJumpMaximumScale * playerStatsReference.DoubleJumpBoost * playerStatsReference.jumpForce;
 
         }
     }
