@@ -20,10 +20,12 @@ MonoBehaviour:
   InstantFallForce: 15
   ScaleOverTime: 2
   airTimeNoActionTimeout: 0.5
-  DoubleJumpBoost: 0.8
+  DoubleJumpBoost: 0.9
   CoyoteTime_Enabled: 1
   coyoteTime: 0.3
   sidePushForce: 0.5
   detectDistance: 1.5
   GravityScale: 5
   gravityScaleBoost: 0.75
+  maximumLinearVelocityY: 6
+  minimumLinearVelocityY: -5

@@ -17,6 +17,7 @@ public class Obs_CheckPoint : Obstacles
     {
         if (PlayerMovementScript.instance.GetIfPlayerTouchingLayer(PlayerMovementScript.instance.ObstacleLayer))
         {
+            if (other.gameObject.name != PlayerMovementScript.instance.PlayerName) return;
             SaveSystem.Save(SceneManager.GetActiveScene().name, gameObject);
         }
     }
