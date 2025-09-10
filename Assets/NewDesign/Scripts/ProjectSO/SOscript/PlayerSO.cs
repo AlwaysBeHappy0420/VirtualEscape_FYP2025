@@ -24,6 +24,8 @@ public class PlayerSO : ScriptableObject
     public float detectDistance = 1.5f;
     public float GravityScale = 7.5f;
     public float gravityScaleBoost = 1.25f;
+    public float maximumLinearVelocityY = 5.0f;
+    public float minimumLinearVelocityY = -5.0f;
 
 
 }

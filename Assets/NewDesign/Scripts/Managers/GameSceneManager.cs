@@ -7,39 +7,97 @@ public class GameSceneManager : MonoBehaviour
     public StageInfo stageInfo;
     public EventInfo eventInfo;
     public CameraManager cameraManager;
-
     public SettingsSO gameSettingsSO;
-    //temporary
+
     [Header("Camera Data")]
-    public List<GameObject> newObjectList = new();
+    public List<GameObject> PlayerGroundList = new();
+    public List<GameObject> CorpseList = new();
+
     [SerializeField] bool CameraFollow = true;
+
+
+    bool SmoothUpdateRequired = false;
 
     public static GameSceneManager instance;
 
     private void Awake()
     {
         instance = this;
+    }
+
+    void Start()
+    {
         ExecuteEvents();
+        PlayerGroundList.Add(GameObject.FindGameObjectWithTag("Player"));
     }
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.C) && !cameraManager.MovingInProgress && PlayerMovementScript.instance.GetComponent<Rigidbody2D>().linearVelocity == Vector2.zero)
+        if (CorpseList.Count > 0)
         {
-            
-            CameraFollow = !CameraFollow;
-            cameraManager.SetCameraFollowStatus(CameraFollow, newObjectList, true);
+            if (CameraFollow || SmoothUpdateRequired)
+            {
+                CameraFollow = false;
+                CameraUpdate(true);
+                SmoothUpdateRequired = false;
+            }
+        }
+            else CameraFollow = true;
+        
+
+        if (!cameraManager.MovingInProgress && !SmoothUpdateRequired) CameraUpdate();
+        
+    }
+
+    private void CameraUpdate(bool SmoothUpdate = false)
+    {
+        List<GameObject> followList = new();
+        followList.AddRange(PlayerGroundList);
+        followList.AddRange(CorpseList);
+        cameraManager.SetCameraFollowStatus(CameraFollow, followList, SmoothUpdate);
+    }
+
+    public void SetCorpseList(GameObject o)
+    {
+        if (!CorpseList.Contains(o))
+        {
+            CorpseList.Add(o);
         }
 
-        if(!cameraManager.MovingInProgress)
+        if (CorpseList.Count <= stageInfo.CorpseLimit) return;
+
+        foreach (GameObject corpse in CorpseList)
         {
-            cameraManager.SetCameraFollowStatus(CameraFollow, newObjectList);
+            CorpseList.Remove(corpse);
+            Destroy(corpse);
+            break;
         }
+    }
+
+    public void SetPlayerGroundList(GameObject gameObject)
+    {
+        if (!PlayerGroundList.Contains(gameObject))
+        {
+            PlayerGroundList.Add(gameObject);
+        }
+
+        if (PlayerGroundList.Count <= 2) return;
+
+        foreach (GameObject @object in PlayerGroundList)
+        {
+            if (!@object.TryGetComponent<PlayerMovementScript>(out PlayerMovementScript component))
+            {
+                PlayerGroundList.Remove(@object);
+                //SmoothUpdateRequired = true;
+                break;
+            }
+        }
+
     }
 
     private void ExecuteEvents()
     {
-        foreach(EventInfo.GameEvent events in eventInfo.EventsList)
+        foreach (EventInfo.GameEvent events in eventInfo.EventsList)
         {
             eventInfo.ExecuteEvent(events);
         }

@@ -2,22 +2,19 @@ using UnityEngine;
 
 public class StageInfo : LevelInfo
 {
-    public Transform CamStartPos;
-    public Transform PlayerStartPos;    
-    public bool EventEnabled { get; private set; }
+    [Header("Stage Infomation")]
+    public Transform PlayerStartPos;
 
-    [Header("Event Booleans")]
-    public bool CorpseMovable;
-    public bool CorpseInteractable;
+    //Events Info
+    [HideInInspector] public int CorpseLimit = 1;
+    [HideInInspector] public bool enableCorpseTimeLimit = false;
+    [HideInInspector] public float CorpseTimeLimit = 0.0f;
+    [HideInInspector] public bool CorpseMovable;
+    [HideInInspector] public bool CorpseInteractable;
+
+
     private void Awake()
     {
-        EventEnabled = true;
-
-        if (CamStartPos == null)
-        {
-            Debug.LogError("No Position Assigned");
-        }
-
         if (PlayerStartPos == null)
         {
             Debug.LogError("No Position Assigned");
