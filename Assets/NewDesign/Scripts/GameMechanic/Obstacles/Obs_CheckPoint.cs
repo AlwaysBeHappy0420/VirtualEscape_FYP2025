@@ -2,7 +2,6 @@ using UnityEditor.SearchService;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-[RequireComponent(typeof(Collider2D))]
 public class Obs_CheckPoint : Obstacles
 {
     protected override void OnCollisionEnter2D(Collision2D other)
@@ -15,10 +14,11 @@ public class Obs_CheckPoint : Obstacles
 
     protected override void OnTriggerEnter2D(Collider2D other)
     {
-        if (PlayerMovementScript.instance.GetIfPlayerTouchingLayer(PlayerMovementScript.instance.ObstacleLayer))
+        switch (other.gameObject.layer)
         {
-            if (other.gameObject.name != PlayerMovementScript.instance.PlayerName) return;
-            SaveSystem.Save(SceneManager.GetActiveScene().name, gameObject);
+            case int layerindex when layerindex == PlayerMovementScript.instance.PlayerLayerIndex:
+                SaveSystem.Save(SceneManager.GetActiveScene().name, gameObject);
+                break;
         }
     }
 

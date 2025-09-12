@@ -20,18 +20,15 @@ public class PlayerMovementScript : MonoBehaviour
 
     [Header("Info Inspector")]
     [SerializeField] float holdJumpScale = 1.0f;
-    [SerializeField] int GroundLayerIndex = 0;
-    [SerializeField] int ObstacleLayerIndex = 0;
-    [SerializeField] int CorpseLayerIndex = 0;
+    public int GroundLayerIndex { get; private set; }
+    public int ObstacleLayerIndex { get; private set; }
+    public int CorpseLayerIndex { get; private set; }
+    public int PlayerLayerIndex { get; private set; }
+
     [SerializeField] float fallingTimeFromPlatform = 0.0f;
     [SerializeField] bool InstantFall = false;
     [SerializeField] int jumpTimesCounts = 1;
     [SerializeField] float GravityScale = 7.5f;
-
-    [Header("Layer Settings")]
-    public LayerMask GroundLayer;
-    public LayerMask ObstacleLayer;
-    public LayerMask CorpseLayer;
 
     [Header("Conditions")]
     [SerializeField] bool OnGround = false;
@@ -61,25 +58,32 @@ public class PlayerMovementScript : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         Collider = GetComponent<CapsuleCollider2D>();
         Physics2D.gravity = new Vector2(0, Gravity);
-        int number = GroundLayer.value;
+        int number = GameSceneManager.instance.GroundLayer.value;
         while (number > 1)
         {
             number /= 2;
             GroundLayerIndex++;
         }
 
-        number = ObstacleLayer.value;
+        number = GameSceneManager.instance.ObstacleLayer.value;
         while (number > 1)
         {
             number /= 2;
             ObstacleLayerIndex++;
         }
 
-        number = CorpseLayer.value;
+        number = GameSceneManager.instance.CorpseLayer.value;
         while (number > 1)
         {
             number /= 2;
             CorpseLayerIndex++;
+        }
+
+        number = GameSceneManager.instance.PlayerLayer.value;
+        while (number > 1)
+        {
+            number /= 2;
+            PlayerLayerIndex++;
         }
     }
 
@@ -88,8 +92,6 @@ public class PlayerMovementScript : MonoBehaviour
         jumpTimesCounts = playerStatsReference.jumpTimesCounts;
         GravityScale = playerStatsReference.GravityScale;
     }
-
-    // Update is called once per frame
     void Update()
     {
         if (PlayerDead)
@@ -211,7 +213,9 @@ public class PlayerMovementScript : MonoBehaviour
 
     void CheckCondition()
     {
-        if (!Collider.IsTouchingLayers(GroundLayer))
+        if (!GetIfPlayerTouchingLayer(GameSceneManager.instance.GroundLayer)
+        && !GetIfPlayerTouchingLayer(GameSceneManager.instance.CorpseLayer)
+        && !GetIfPlayerTouchingLayer(GameSceneManager.instance.ObstacleLayer))
         {
             OnGround = false;
             fallingTimeFromPlatform += Time.deltaTime;
@@ -286,7 +290,7 @@ public class PlayerMovementScript : MonoBehaviour
         if (IsFalling)
         {
             Physics2D.gravity = new Vector2(0, Gravity * CheckForGroundDistance());
-            RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.down, playerStatsReference.detectDistance, GroundLayer);
+            RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.down, playerStatsReference.detectDistance,GameSceneManager.instance.GroundLayer);
             if (!hit)
             {
                 if (!playerStatsReference.CoyoteTime_Enabled) return;
@@ -307,8 +311,8 @@ public class PlayerMovementScript : MonoBehaviour
 
         if (IsJumpingUp)
         {
-            RaycastHit2D leftHit = Physics2D.Raycast(new Vector2(transform.position.x - Collider.size.x / 2, transform.position.y), Vector2.up, playerStatsReference.detectDistance, GroundLayer);
-            RaycastHit2D rightHit = Physics2D.Raycast(new Vector2(transform.position.x + Collider.size.x / 2, transform.position.y), Vector2.up, playerStatsReference.detectDistance, GroundLayer);
+            RaycastHit2D leftHit = Physics2D.Raycast(new Vector2(transform.position.x - Collider.size.x / 2, transform.position.y), Vector2.up, playerStatsReference.detectDistance, GameSceneManager.instance.GroundLayer);
+            RaycastHit2D rightHit = Physics2D.Raycast(new Vector2(transform.position.x + Collider.size.x / 2, transform.position.y), Vector2.up, playerStatsReference.detectDistance, GameSceneManager.instance.GroundLayer);
 
             if (leftHit && rightHit) return;
 
@@ -336,7 +340,7 @@ public class PlayerMovementScript : MonoBehaviour
         if (OnGround) return 1.0f;
 
         float maxDistance = 10.0f;
-        RaycastHit2D hit = Physics2D.Raycast(new Vector2(transform.position.x, transform.position.y - Collider.size.y / 2), Vector2.down, maxDistance, GroundLayer);
+        RaycastHit2D hit = Physics2D.Raycast(new Vector2(transform.position.x, transform.position.y - Collider.size.y / 2), Vector2.down, maxDistance, GameSceneManager.instance.GroundLayer);
 
         if (hit.collider != null)
         {

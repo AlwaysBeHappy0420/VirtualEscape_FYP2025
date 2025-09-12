@@ -15,6 +15,15 @@ public class GameSceneManager : MonoBehaviour
 
     [SerializeField] bool CameraFollow = true;
 
+    [Header("Layer Settings")]
+    public LayerMask GroundLayer;
+    public LayerMask ObstacleLayer;
+    public LayerMask CorpseLayer;
+    public LayerMask PlayerLayer;
+
+    [Header("Achievement Info")]
+    public int achievedBonusStar = 0;
+
 
     bool SmoothUpdateRequired = false;
 

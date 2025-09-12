@@ -1,10 +1,11 @@
 using System.ComponentModel;
 using UnityEngine;
 
+[RequireComponent(typeof(Collider2D))]
 public abstract class Obstacles : MonoBehaviour
 {
-    public bool Activated = false;
-    public bool Destroyable = false;
+    [HideInInspector] public bool Activated = false;
+    [HideInInspector] public bool Destroyable = false;
     protected abstract void OnCollisionEnter2D(Collision2D other);
 
     protected abstract void OnCollisionExit2D(Collision2D other);

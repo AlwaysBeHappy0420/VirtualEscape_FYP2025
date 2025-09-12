@@ -4,8 +4,10 @@ using UnityEngine;
 
 public class Corpse : MonoBehaviour
 {
+    public string CorpseName;
     void OnEnable()
     {
+        CorpseName = gameObject.name;
         if (GameSceneManager.instance.stageInfo.CorpseMovable) MovableEvent();
         if (GameSceneManager.instance.stageInfo.CorpseInteractable) InteractableEvent();
         if (GameSceneManager.instance.stageInfo.enableCorpseTimeLimit) StartCoroutine(TimeLimitEvent(GameSceneManager.instance.stageInfo.CorpseTimeLimit));

@@ -1,14 +1,17 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Collider2D))]
 public class Obs_Spike : Obstacles
 {
+    private Vector2 ContactPointDirection;
     protected override void OnCollisionEnter2D(Collision2D other)
     {
-        if (PlayerMovementScript.instance.GetIfPlayerTouchingLayer(PlayerMovementScript.instance.ObstacleLayer))
+        switch (other.collider.gameObject.layer)
         {
-            if (other.collider.gameObject.name != PlayerMovementScript.instance.PlayerName) return;
-            PlayerMovementScript.instance.SetPlayerStatus(true);
+            case int layerindex when layerindex == PlayerMovementScript.instance.PlayerLayerIndex:
+                PlayerMovementScript.instance.SetPlayerStatus(true);
+                GetComponent<Collider2D>().isTrigger = true;
+                ContactPointDirection = SetLatestContactPointPos(other);
+                break;
         }
     }
 
@@ -18,9 +21,41 @@ public class Obs_Spike : Obstacles
 
     protected override void OnTriggerEnter2D(Collider2D other)
     {
+        other.TryGetComponent<Corpse>(out Corpse corpse);
+        if (corpse == null) return;
+
+        switch (other.gameObject.name)
+        {
+            case string name when name == corpse.CorpseName:
+                if (ContactPointDirection == null) return;
+                corpse.gameObject.GetComponent<Rigidbody2D>().AddTorque(ContactPointDirection.x * 0.75f, ForceMode2D.Impulse);
+                break;
+        }
     }
 
-    protected override void OnTriggerExit2D(Collider2D collision)
+    protected override void OnTriggerExit2D(Collider2D other)
     {
+        other.TryGetComponent<Corpse>(out Corpse corpse);
+        if (corpse == null) return;
+
+        switch (other.gameObject.name)
+        {
+            case string name when name == corpse.CorpseName:
+                GetComponent<Collider2D>().isTrigger = false;
+                break;
+        }
+    }
+
+    private Vector2 SetLatestContactPointPos(Collision2D collision)
+    {
+        foreach (ContactPoint2D contact in collision.contacts)
+        {
+            if (contact.point.x > transform.position.x)
+            {
+                return Vector2.right;
+            }
+            else return Vector2.left;
+        }
+        return Vector2.zero;
     }
 }
