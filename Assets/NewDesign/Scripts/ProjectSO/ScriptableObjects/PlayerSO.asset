@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75cd0c1be41f98643af489542deb8cc0, type: 3}
   m_Name: PlayerSO
   m_EditorClassIdentifier: 
-  moveSpeed: 8.5
+  moveSpeed: 7.5
   jumpForce: 7
   holdJumpMaximumScale: 1.2
   holdJumpMinimumScale: 0.9

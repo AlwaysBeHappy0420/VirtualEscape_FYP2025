@@ -16,13 +16,13 @@ public class Obs_CheckPoint : Obstacles
     {
         switch (other.gameObject.layer)
         {
-            case int layerindex when layerindex == PlayerMovementScript.instance.PlayerLayerIndex:
+            case int layerindex when layerindex == GameSceneManager.instance.PlayerLayerIndex:
                 SaveSystem.Save(SceneManager.GetActiveScene().name, gameObject);
                 break;
         }
     }
 
-    protected override void OnTriggerExit2D(Collider2D collision)
+    protected override void OnTriggerExit2D(Collider2D other)
     {
     }
 }

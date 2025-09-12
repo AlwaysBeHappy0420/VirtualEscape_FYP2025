@@ -20,6 +20,10 @@ public class GameSceneManager : MonoBehaviour
     public LayerMask ObstacleLayer;
     public LayerMask CorpseLayer;
     public LayerMask PlayerLayer;
+    public int GroundLayerIndex { get; private set; }
+    public int ObstacleLayerIndex { get; private set; }
+    public int CorpseLayerIndex { get; private set; }
+    public int PlayerLayerIndex { get; private set; }
 
     [Header("Achievement Info")]
     public int achievedBonusStar = 0;
@@ -32,6 +36,33 @@ public class GameSceneManager : MonoBehaviour
     private void Awake()
     {
         instance = this;
+        int number = GameSceneManager.instance.GroundLayer.value;
+        while (number > 1)
+        {
+            number /= 2;
+            GroundLayerIndex++;
+        }
+
+        number = GameSceneManager.instance.ObstacleLayer.value;
+        while (number > 1)
+        {
+            number /= 2;
+            ObstacleLayerIndex++;
+        }
+
+        number = GameSceneManager.instance.CorpseLayer.value;
+        while (number > 1)
+        {
+            number /= 2;
+            CorpseLayerIndex++;
+        }
+
+        number = GameSceneManager.instance.PlayerLayer.value;
+        while (number > 1)
+        {
+            number /= 2;
+            PlayerLayerIndex++;
+        }
     }
 
     void Start()

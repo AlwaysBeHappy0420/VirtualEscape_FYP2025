@@ -19,7 +19,7 @@ public class Obs_BonusStar : Obstacles
         Destroy(gameObject, 1.0f);
     }
 
-    protected override void OnTriggerExit2D(Collider2D collision)
+    protected override void OnTriggerExit2D(Collider2D other)
     {
 
     }

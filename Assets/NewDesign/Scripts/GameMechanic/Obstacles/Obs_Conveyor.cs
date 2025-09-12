@@ -34,6 +34,7 @@ public class Obs_Conveyor : Obstacles
     {
         RaycastHit2D hit = Physics2D.Raycast(new Vector2(transform.position.x - transform.localScale.x / 2, transform.position.y + transform.localScale.y), ConveyDirection, transform.localScale.x, InteractableLayers);
         if (!hit) return;
+        Activated = true;
         other.collider.gameObject.transform.position = new Vector3(other.collider.gameObject.transform.position.x + ConveySpeed * Time.deltaTime,other.gameObject.transform.position.y,0);
     }
 
@@ -45,13 +46,14 @@ public class Obs_Conveyor : Obstacles
         {
             component.AddForceX(ConveySpeed, ForceMode2D.Impulse);
         }
+        Activated = false;
     }
 
     protected override void OnTriggerEnter2D(Collider2D other)
     {
     }
 
-    protected override void OnTriggerExit2D(Collider2D collision)
+    protected override void OnTriggerExit2D(Collider2D other)
     {
     }
 }

@@ -7,10 +7,11 @@ public class Obs_Spike : Obstacles
     {
         switch (other.collider.gameObject.layer)
         {
-            case int layerindex when layerindex == PlayerMovementScript.instance.PlayerLayerIndex:
+            case int layerindex when layerindex == GameSceneManager.instance.PlayerLayerIndex:
                 PlayerMovementScript.instance.SetPlayerStatus(true);
                 GetComponent<Collider2D>().isTrigger = true;
                 ContactPointDirection = SetLatestContactPointPos(other);
+                Activated = true;
                 break;
         }
     }
@@ -42,6 +43,7 @@ public class Obs_Spike : Obstacles
         {
             case string name when name == corpse.CorpseName:
                 GetComponent<Collider2D>().isTrigger = false;
+                Activated = false;
                 break;
         }
     }

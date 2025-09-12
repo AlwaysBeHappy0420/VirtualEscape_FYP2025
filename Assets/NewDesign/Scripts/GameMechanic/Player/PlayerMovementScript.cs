@@ -20,11 +20,6 @@ public class PlayerMovementScript : MonoBehaviour
 
     [Header("Info Inspector")]
     [SerializeField] float holdJumpScale = 1.0f;
-    public int GroundLayerIndex { get; private set; }
-    public int ObstacleLayerIndex { get; private set; }
-    public int CorpseLayerIndex { get; private set; }
-    public int PlayerLayerIndex { get; private set; }
-
     [SerializeField] float fallingTimeFromPlatform = 0.0f;
     [SerializeField] bool InstantFall = false;
     [SerializeField] int jumpTimesCounts = 1;
@@ -58,33 +53,6 @@ public class PlayerMovementScript : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         Collider = GetComponent<CapsuleCollider2D>();
         Physics2D.gravity = new Vector2(0, Gravity);
-        int number = GameSceneManager.instance.GroundLayer.value;
-        while (number > 1)
-        {
-            number /= 2;
-            GroundLayerIndex++;
-        }
-
-        number = GameSceneManager.instance.ObstacleLayer.value;
-        while (number > 1)
-        {
-            number /= 2;
-            ObstacleLayerIndex++;
-        }
-
-        number = GameSceneManager.instance.CorpseLayer.value;
-        while (number > 1)
-        {
-            number /= 2;
-            CorpseLayerIndex++;
-        }
-
-        number = GameSceneManager.instance.PlayerLayer.value;
-        while (number > 1)
-        {
-            number /= 2;
-            PlayerLayerIndex++;
-        }
     }
 
     private void Start()
@@ -241,13 +209,13 @@ public class PlayerMovementScript : MonoBehaviour
     {
         switch (collision.collider.gameObject.layer)
         {
-            case int n when n == GroundLayerIndex:
+            case int n when n == GameSceneManager.instance.GroundLayerIndex:
                 GroundCheckFunction(n);
                 break;
-            case int n when n == ObstacleLayerIndex:
+            case int n when n == GameSceneManager.instance.ObstacleLayerIndex:
                 GroundCheckFunction(n);
                 break;
-            case int n when n == CorpseLayerIndex:
+            case int n when n == GameSceneManager.instance.CorpseLayerIndex:
                 GroundCheckFunction(n);
                 break;
             default:
