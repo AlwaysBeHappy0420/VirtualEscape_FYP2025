@@ -7,7 +7,7 @@ using UnityEngine;
 public class CameraManager : MonoBehaviour
 {
     public new CinemachineCamera camera;
-    private const float DefaultLensSize = 5.0f;
+    private const float DefaultLensSize = 10.0f;
     //These defualt screen size are based on lens size when 10.
     private float XDefaultScreenSize;
     private float YDefaultScreenSize;
