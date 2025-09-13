@@ -30,7 +30,6 @@ public class PlayerMovementScript : MonoBehaviour
     [SerializeField] bool IsJumpingUp = false;
     [SerializeField] bool IsFalling = false;
     [SerializeField] bool JumpActionOnHold = false;
-    [SerializeField] bool nonGroundCollision = false;
     [SerializeField] bool coyoteJump = false;
 
     [Header("Animations Settings")]
@@ -219,7 +218,6 @@ public class PlayerMovementScript : MonoBehaviour
                 GroundCheckFunction(n);
                 break;
             default:
-                nonGroundCollision = true;
                 Collider.sharedMaterial = slippery;
                 collision.collider.sharedMaterial = playerRough;
                 break;
@@ -234,14 +232,12 @@ public class PlayerMovementScript : MonoBehaviour
                 {
                     Collider.sharedMaterial = slippery;
                     collision.collider.sharedMaterial = playerRough;
-                    nonGroundCollision = true;
                     continue;
                 }
 
                 OnGround = true;
                 Collider.sharedMaterial = slippery;
                 collision.collider.sharedMaterial = rough;
-                nonGroundCollision = false;
                 coyoteJump = false;
                 IsJumpingUp = false;
                 fallingTimeFromPlatform = 0;
