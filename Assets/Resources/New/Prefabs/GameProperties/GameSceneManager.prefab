@@ -1,0 +1,170 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5405641908633570059
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7373526415194889409}
+  m_Layer: 0
+  m_Name: PlayerStart
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7373526415194889409
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5405641908633570059}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -21.4, y: 6.7, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 110880171229370929}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8822602487983596452
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 110880171229370929}
+  - component: {fileID: 6428987184816697608}
+  - component: {fileID: 480146214609650630}
+  - component: {fileID: 2982344298741600131}
+  - component: {fileID: 7247965450993360330}
+  - component: {fileID: 1171131745048407042}
+  m_Layer: 0
+  m_Name: GameSceneManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &110880171229370929
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8822602487983596452}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7373526415194889409}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6428987184816697608
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8822602487983596452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edb2b68d7d06f0c48b9b7e1b5681a310, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  stageInfo: {fileID: 2982344298741600131}
+  eventInfo: {fileID: 480146214609650630}
+  cameraManager: {fileID: 7247965450993360330}
+  gameSettingsSO: {fileID: 11400000, guid: 611b7e2cde75a584385136169298a783, type: 2}
+  PlayerGroundList: []
+  CorpseList: []
+  CameraFollow: 1
+  GroundLayer:
+    serializedVersion: 2
+    m_Bits: 256
+  ObstacleLayer:
+    serializedVersion: 2
+    m_Bits: 512
+  CorpseLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  PlayerLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  rough: {fileID: 6200000, guid: 52e464306f46651418a8476f9ad35d0a, type: 2}
+  slippery: {fileID: 6200000, guid: 94b718bb829fd0043ad9bbce5348fc3d, type: 2}
+  playerRough: {fileID: 6200000, guid: a79a7edd78db1f74caae2d6f081562dc, type: 2}
+  achievedBonusStar: 0
+--- !u!114 &480146214609650630
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8822602487983596452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6755227f85ec0041acb81f1a04ac065, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  EventsList: 
+  enableChangeCorpseLimit: 0
+  enableCorpseTimeLimit: 0
+  newCorpseLimit: 1
+  corpseTimeLimit: 5
+--- !u!114 &2982344298741600131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8822602487983596452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 610a826ce49c5a943a6588dbb45c053f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CurrentLevelInfo:
+    CurrentLevel: 0
+    CurrentStage: 2
+    CurrentLevelName: 
+  PlayerStartPos: {fileID: 7373526415194889409}
+  CorpseLimit: 1
+  enableCorpseTimeLimit: 0
+  CorpseTimeLimit: 0
+  CorpseMovable: 0
+  CorpseInteractable: 0
+--- !u!114 &7247965450993360330
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8822602487983596452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e3ae8cfa6a077b4d934d58237852eae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  camera: {fileID: 0}
+  MovingInProgress: 0
+--- !u!114 &1171131745048407042
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8822602487983596452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce5733d1efc449e43b56b9036b3643c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
