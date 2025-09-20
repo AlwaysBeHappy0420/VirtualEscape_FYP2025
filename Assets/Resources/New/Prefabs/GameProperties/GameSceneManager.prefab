@@ -148,6 +148,7 @@ MonoBehaviour:
   slippery: {fileID: 6200000, guid: 94b718bb829fd0043ad9bbce5348fc3d, type: 2}
   playerRough: {fileID: 6200000, guid: a79a7edd78db1f74caae2d6f081562dc, type: 2}
   achievedBonusStar: 0
+  CorpsePrefab: {fileID: 6162407956153843369, guid: 0e1e80ff8655bf645adc26b3a2af5500, type: 3}
 --- !u!114 &480146214609650630
 MonoBehaviour:
   m_ObjectHideFlags: 0

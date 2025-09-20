@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -32,7 +33,15 @@ public class GameSceneManager : MonoBehaviour
     public int achievedBonusStar = 0;
 
 
+    [Header("Corpse Setting")]
+    [SerializeField] GameObject CorpsePrefab;
     bool SmoothUpdateRequired = false;
+
+
+
+    [Header("Game Events Name")]
+    public const string _playerDeadEventName = "PlayerDead";
+
 
     public static GameSceneManager instance;
 
@@ -73,9 +82,8 @@ public class GameSceneManager : MonoBehaviour
         ExecuteEvents();
         PlayerGroundList.Add(GameObject.FindGameObjectWithTag("Player"));
 
-        
+        GameEventsManager.StartListening(_playerDeadEventName, SpawnCorpse);
     }
-
     private void Update()
     {
         if (CorpseList.Count > 0)
@@ -87,13 +95,12 @@ public class GameSceneManager : MonoBehaviour
                 SmoothUpdateRequired = false;
             }
         }
-            else CameraFollow = true;
-        
+        else CameraFollow = true;
+
 
         if (!cameraManager.MovingInProgress && !SmoothUpdateRequired) CameraUpdate();
-        
-    }
 
+    }
     private void CameraUpdate(bool SmoothUpdate = false)
     {
         List<GameObject> followList = new();
@@ -101,7 +108,6 @@ public class GameSceneManager : MonoBehaviour
         followList.AddRange(CorpseList);
         cameraManager.SetCameraFollowStatus(CameraFollow, followList, SmoothUpdate);
     }
-
     public void SetCorpseList(GameObject o)
     {
         if (!CorpseList.Contains(o))
@@ -118,7 +124,6 @@ public class GameSceneManager : MonoBehaviour
             break;
         }
     }
-
     public void SetPlayerGroundList(GameObject gameObject)
     {
         if (!PlayerGroundList.Contains(gameObject))
@@ -145,6 +150,44 @@ public class GameSceneManager : MonoBehaviour
         foreach (EventInfo.GameEvent events in eventInfo.EventsList)
         {
             eventInfo.ExecuteEvent(events);
+        }
+    }
+
+    private void SpawnCorpse(object o)
+    {
+        StartCoroutine(PlayDeadandRespawnAnimation());
+    }
+
+    IEnumerator PlayDeadandRespawnAnimation()
+    {
+
+        //Set animator to dead to play dead animation
+        yield return new WaitUntil(() => GetAnimationDone());
+
+        GameObject corpse = Instantiate(CorpsePrefab);
+        corpse.transform.position = PlayerMovementScript.instance.transform.position;
+        SetCorpseList(corpse);
+        PreviewRespawnAnimation();
+        //set animator to respawn or play respawn animation
+
+        yield return new WaitUntil(() => GetAnimationDone());
+
+        PreviewDone();
+        corpse.SetActive(true);
+
+        bool GetAnimationDone(/*Animator animator*/)
+        {
+            //check animation if done
+            return true; //for now
+        }
+        void PreviewRespawnAnimation()
+        {
+            PlayerMovementScript.instance.GetComponentInChildren<SpriteRenderer>().enabled = false;
+            PlayerMovementScript.instance.transform.position = SaveSystem.GetData(SceneManager.GetActiveScene().name).SavedPosition;
+        }
+        void PreviewDone()
+        {
+            PlayerMovementScript.instance.GetComponentInChildren<SpriteRenderer>().enabled = true;
         }
     }
 

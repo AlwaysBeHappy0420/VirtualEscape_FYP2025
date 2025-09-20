@@ -32,16 +32,6 @@ public class PlayerMovementScript : MonoBehaviour
     [SerializeField] bool IsRunning = false;
     [SerializeField] bool JumpActionOnHold = false;
     [SerializeField] bool coyoteJump = false;
-
-    [Header("Animations Settings")]
-    [SerializeField] bool animationPlaying = false;
-
-    [Header("Corpse Setting")]
-    [SerializeField] GameObject CorpsePrefab;
-
-    [Header("OptimizePerformance")]
-    [HideInInspector] public bool PlayerDead { get; private set; }
-
     public static PlayerMovementScript instance;
 
     private void Awake()
@@ -61,11 +51,6 @@ public class PlayerMovementScript : MonoBehaviour
     }
     void Update()
     {
-        if (PlayerDead)
-        {
-            if (!animationPlaying) StartCoroutine(PlayDeadandRespawnAnimation());
-            return;
-        }
         CheckCondition();
         PlayerInput();
         AnimatorInput();
@@ -438,59 +423,13 @@ public class PlayerMovementScript : MonoBehaviour
     /// </summary>
     /// <param name="IsDead">true to set player to dead</param>
     /// <param name="KIO">Killed in Obstacles, default is true because player wont die except obstacles </param>
-    public void SetPlayerStatus(bool IsDead, bool KIO = true)
+    public void SetPlayerStatus(bool KIO)
     {
         if (KIO)
         {
-            PlayerDead = IsDead;
+            GameEventsManager.TriggerEvent(GameSceneManager._playerDeadEventName);
         }
-        else
-        {
-            //some mannual kill player events
-        }
-    }
-
-    IEnumerator PlayDeadandRespawnAnimation()
-    {
-        GameObject corpse;
-        animationPlaying = true;
-
-        //Set animator to dead to play dead animation
-
-        yield return new WaitUntil(() => GetAnimationDone());
-
-        corpse = PreviewRespawnAnimation();
-        //set animator to respawn or play respawn animation
-
-        yield return new WaitUntil(() => GetAnimationDone());
-
-        PreviewDone(corpse);
-        SetPlayerStatus(false);
-        animationPlaying = false;
-
-    }
-
-    bool GetAnimationDone(/*Animator animator*/)
-    {
-        //check animation if done
-        return true; //for now
-    }
-
-    GameObject PreviewRespawnAnimation()
-    {
-        GameObject corpse = Instantiate(CorpsePrefab);
-        corpse.transform.position = transform.position;
-        gameObject.GetComponentInChildren<SpriteRenderer>().enabled = false;
-        transform.position = SaveSystem.GetData(SceneManager.GetActiveScene().name).SavedPosition;
-        GameSceneManager.instance.SetCorpseList(corpse);
-        corpse.SetActive(true);
-
-        return corpse;
-    }
-
-    void PreviewDone(GameObject corpse)
-    {
-        gameObject.GetComponentInChildren<SpriteRenderer>().enabled = true;
+        //some mannual kill player events
     }
 
     public bool GetIfPlayerTouchingLayer(LayerMask layer)
