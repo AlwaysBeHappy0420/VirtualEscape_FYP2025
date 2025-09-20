@@ -9,9 +9,11 @@ public class Obs_PressurePlate : Obstacles
         {
             case int n when n == GameSceneManager.instance.PlayerLayerIndex:
                 Activated = true;
+                TriggerInGameEvent();
                 break;
             case int n when n == GameSceneManager.instance.CorpseLayerIndex:
                 Activated = true;
+                TriggerInGameEvent();
                 break;
         }
     }

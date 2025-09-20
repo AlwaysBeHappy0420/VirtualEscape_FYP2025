@@ -12,9 +12,7 @@ public class Obs_Spike : Obstacles
             case int layerindex when layerindex == GameSceneManager.instance.PlayerLayerIndex:
                 Activated = true;
                 PlayerMovementScript.instance.SetPlayerStatus(true,_lockCorpse);
-                break;
-            case int layerindex when layerindex == GameSceneManager.instance.CorpseLayerIndex:
-                Activated = true;
+                TriggerInGameEvent();
                 break;
         }
     }
