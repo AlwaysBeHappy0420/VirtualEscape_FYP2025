@@ -20,7 +20,6 @@ public class ClosedGround : MonoBehaviour
             if (gameObject.GetComponent<Obstacles>().Activated)
             {
                 _closedGround.SetActive(false);
-                Destroy(this);
             }
         }
         else if (func == FunctionSelected.Activate)
@@ -28,7 +27,6 @@ public class ClosedGround : MonoBehaviour
             if (gameObject.GetComponent<Obstacles>().Activated)
             {
                 _closedGround.SetActive(true);
-                Destroy(this);
             }
         }
     }

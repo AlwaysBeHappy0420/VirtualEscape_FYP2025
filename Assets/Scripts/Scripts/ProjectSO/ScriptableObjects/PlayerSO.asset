@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: PlayerSO
   m_EditorClassIdentifier: 
   moveSpeed: 5
-  jumpForce: 7
+  jumpForce: 6
   holdJumpMaximumScale: 1.2
   holdJumpMinimumScale: 0.9
   jumpTimesCounts: 2

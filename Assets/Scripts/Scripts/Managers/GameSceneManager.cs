@@ -72,6 +72,8 @@ public class GameSceneManager : MonoBehaviour
     {
         ExecuteEvents();
         PlayerGroundList.Add(GameObject.FindGameObjectWithTag("Player"));
+
+        
     }
 
     private void Update()

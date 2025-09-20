@@ -16,6 +16,19 @@ public class Obs_PressurePlate : Obstacles
         }
     }
 
+    void OnCollisionStay2D(Collision2D other)
+    {
+        switch (other.collider.gameObject.layer)
+        {
+            case int n when n == GameSceneManager.instance.PlayerLayerIndex:
+                Activated = true;
+                break;
+            case int n when n == GameSceneManager.instance.CorpseLayerIndex:
+                Activated = true;
+                break;
+        }
+    }
+
     protected override void OnCollisionExit2D(Collision2D other)
     {
         switch (other.collider.gameObject.layer)

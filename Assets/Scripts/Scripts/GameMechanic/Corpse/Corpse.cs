@@ -5,18 +5,23 @@ using UnityEngine;
 public class Corpse : MonoBehaviour
 {
     public string CorpseName;
-    public bool _lockDecided = false;
-    public float _timeOutLength = 3.0f;
     void OnEnable()
     {
         CorpseName = gameObject.name;
         if (GameSceneManager.instance.stageInfo.CorpseMovable) MovableEvent();
         else
         {
-            StartCoroutine(SetFixedPoint());
+            GetComponent<Collider2D>().excludeLayers = GameSceneManager.instance.ObstacleLayer;
+            GetComponent<Rigidbody2D>().AddTorque(1, ForceMode2D.Impulse);
+                        
         }
         if (GameSceneManager.instance.stageInfo.CorpseInteractable) InteractableEvent();
         if (GameSceneManager.instance.stageInfo.enableCorpseTimeLimit) StartCoroutine(TimeLimitEvent(GameSceneManager.instance.stageInfo.CorpseTimeLimit));
+    }
+
+    void FreezeRigidBody()
+    {
+        GetComponent<Rigidbody2D>().constraints = RigidbodyConstraints2D.FreezeAll;
     }
 
     void OnDestroy()
@@ -53,26 +58,5 @@ public class Corpse : MonoBehaviour
         }
 
         Destroy(this.gameObject);
-    }
-
-    IEnumerator SetFixedPoint()
-    {
-        float _timeOut = 0.0f;
-        while (!_lockDecided)
-        {
-            _timeOut += Time.deltaTime;
-            yield return null;
-
-            if (_timeOut >= _timeOutLength)
-            {
-                _lockDecided = true;
-            }
-        }
-        yield return new WaitUntil(() => _lockDecided);
-        if (gameObject.TryGetComponent<TargetJoint2D>(out TargetJoint2D component))
-        {
-            Debug.Log("hihi");
-            component.enabled = true;
-        }
     }
 }

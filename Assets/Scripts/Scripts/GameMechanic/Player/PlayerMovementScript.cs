@@ -1,8 +1,5 @@
-using NUnit.Framework;
-using NUnit.Framework.Constraints;
+
 using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -26,6 +23,7 @@ public class PlayerMovementScript : MonoBehaviour
     [SerializeField] int jumpTimesCounts = 1;
     [SerializeField] float GravityScale = 7.5f;
     [SerializeField] float Margin = 0.1f;
+    [SerializeField] float GroundDectectionMargin = 2.05f;
 
     [Header("Conditions")]
     [SerializeField] bool OnGround = false;
@@ -70,6 +68,7 @@ public class PlayerMovementScript : MonoBehaviour
         }
         CheckCondition();
         PlayerInput();
+        AnimatorInput();
         //////
 
         void CheckCondition()
@@ -85,6 +84,8 @@ public class PlayerMovementScript : MonoBehaviour
             if (rb.linearVelocityX <= -Margin || rb.linearVelocityX >= Margin)
             {
                 IsRunning = true;
+                if (rb.linearVelocityX <= -Margin) transform.localScale = new Vector3(-1, 1, 1);
+                else transform.localScale = new Vector3(1, 1, 1);
             }
             else
             {
@@ -212,6 +213,33 @@ public class PlayerMovementScript : MonoBehaviour
 
         void AnimatorInput()
         {
+            animator.SetFloat("_veloY", rb.linearVelocityY);
+            animator.SetBool("IsRunning", IsRunning);
+            animator.SetFloat("_landDistance", CheckForGroundDistance());
+        }
+
+        float CheckForGroundDistance()
+        {
+            if (OnGround) return 0.01f;
+
+            float maxDistance = 10.0f;
+            RaycastHit2D hit = Physics2D.Raycast(new Vector2(transform.position.x, transform.position.y - Collider.size.y / 2), Vector2.down, maxDistance, GameSceneManager.instance.GroundLayer);
+
+            if (hit.collider != null)
+            {
+                float estimatedDistance = 0.0f;
+
+                if (hit.distance <= 1)
+                {
+                    estimatedDistance = 1.0f;
+                }
+                else
+                {
+                    estimatedDistance = hit.distance;
+                }
+                return estimatedDistance;
+            }
+            return maxDistance;
         }
     }
 
@@ -348,7 +376,7 @@ public class PlayerMovementScript : MonoBehaviour
             foreach (ContactPoint2D contact in collision.contacts)
             {
                 Vector2 contactPoint = contact.point;
-                if (contactPoint.y > transform.position.y - Collider.size.y / 2.1f)
+                if (contactPoint.y > transform.position.y - Collider.size.y /GroundDectectionMargin)
                 {
                     continue;
                 }
@@ -384,7 +412,7 @@ public class PlayerMovementScript : MonoBehaviour
             foreach (ContactPoint2D contact in collision.contacts)
             {
                 Vector2 contactPoint = contact.point;
-                if (contactPoint.y > transform.position.y - Collider.size.y / 4f)
+                if (contactPoint.y > transform.position.y - Collider.size.y / GroundDectectionMargin)
                 {
                     continue;
                 }
