@@ -10,6 +10,9 @@ public class GameSceneManager : MonoBehaviour
     public CameraManager cameraManager;
     public SettingsSO gameSettingsSO;
 
+    [Header("Game Info")]
+    public bool PausedAction = false;
+
     [Header("Camera Data")]
     public List<GameObject> PlayerGroundList = new();
     public List<GameObject> CorpseList = new();
@@ -86,6 +89,8 @@ public class GameSceneManager : MonoBehaviour
     }
     private void Update()
     {
+        PlayerMovementScript.instance.enabled = !PausedAction;
+
         if (CorpseList.Count > 0)
         {
             if (CameraFollow || SmoothUpdateRequired)
@@ -152,20 +157,22 @@ public class GameSceneManager : MonoBehaviour
             eventInfo.ExecuteEvent(events);
         }
     }
-
+ 
     private void SpawnCorpse(object o)
     {
-        StartCoroutine(PlayDeadandRespawnAnimation());
+        StartCoroutine(PlayDeadandRespawnAnimation(o));
     }
 
-    IEnumerator PlayDeadandRespawnAnimation()
+    IEnumerator PlayDeadandRespawnAnimation(object o)
     {
-
+        PausedAction = true;
         //Set animator to dead to play dead animation
         yield return new WaitUntil(() => GetAnimationDone());
 
         GameObject corpse = Instantiate(CorpsePrefab);
+        corpse.GetComponent<Corpse>()._instantLock = (bool)o;
         corpse.transform.position = PlayerMovementScript.instance.transform.position;
+        yield return new WaitForEndOfFrame();
         SetCorpseList(corpse);
         PreviewRespawnAnimation();
         //set animator to respawn or play respawn animation
@@ -173,7 +180,10 @@ public class GameSceneManager : MonoBehaviour
         yield return new WaitUntil(() => GetAnimationDone());
 
         PreviewDone();
+        if (corpse == null) yield break;
         corpse.SetActive(true);
+
+        PausedAction = false;
 
         bool GetAnimationDone(/*Animator animator*/)
         {

@@ -42,6 +42,7 @@ public class PlayerMovementScript : MonoBehaviour
         animator = GetComponentInChildren<Animator>();
         Collider = GetComponent<CapsuleCollider2D>();
         Physics2D.gravity = new Vector2(0, Gravity);
+        rb.linearDamping = 0.5f;
     }
 
     private void Start()
@@ -423,11 +424,11 @@ public class PlayerMovementScript : MonoBehaviour
     /// </summary>
     /// <param name="IsDead">true to set player to dead</param>
     /// <param name="KIO">Killed in Obstacles, default is true because player wont die except obstacles </param>
-    public void SetPlayerStatus(bool KIO)
+    public void SetPlayerStatus(bool KIO, bool InstantLock = false)
     {
         if (KIO)
         {
-            GameEventsManager.TriggerEvent(GameSceneManager._playerDeadEventName);
+            GameEventsManager.TriggerEvent(GameSceneManager._playerDeadEventName, InstantLock);
         }
         //some mannual kill player events
     }

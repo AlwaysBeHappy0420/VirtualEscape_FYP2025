@@ -249,7 +249,7 @@ public class CameraManager : MonoBehaviour
     {
         float startSize = camera.Lens.OrthographicSize;
         float elapsedTime = 0f;
-        float duration = 2.5f;
+        float duration = 1.5f;
         while (elapsedTime < duration)
         {
             elapsedTime += Time.deltaTime;

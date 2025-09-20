@@ -5,6 +5,7 @@ using UnityEngine;
 public class Corpse : MonoBehaviour
 {
     public string CorpseName;
+    public bool _instantLock = false;
     void OnEnable()
     {
         CorpseName = gameObject.name;
@@ -13,7 +14,8 @@ public class Corpse : MonoBehaviour
         {
             GetComponent<Collider2D>().excludeLayers = GameSceneManager.instance.ObstacleLayer;
             GetComponent<Rigidbody2D>().AddTorque(1, ForceMode2D.Impulse);
-            Invoke("FreezeRigidBody", 1.5f);
+            if (!_instantLock) Invoke("FreezeRigidBody", 1.5f);
+            else FreezeRigidBody();
         }
         if (GameSceneManager.instance.stageInfo.CorpseInteractable) InteractableEvent();
         if (GameSceneManager.instance.stageInfo.enableCorpseTimeLimit) StartCoroutine(TimeLimitEvent(GameSceneManager.instance.stageInfo.CorpseTimeLimit));
@@ -21,7 +23,7 @@ public class Corpse : MonoBehaviour
 
     void FreezeRigidBody()
     {
-        GetComponent<Rigidbody2D>().constraints = RigidbodyConstraints2D.FreezePositionX;
+            GetComponent<Rigidbody2D>().constraints = RigidbodyConstraints2D.FreezePositionX;
     }
 
     void OnDestroy()
@@ -32,11 +34,6 @@ public class Corpse : MonoBehaviour
 
     void MovableEvent()
     {
-        if (gameObject.TryGetComponent<TargetJoint2D>(out TargetJoint2D component))
-        {
-            component.enabled = false;
-        }
-
         if (gameObject.TryGetComponent<Rigidbody2D>(out Rigidbody2D rb))
         {
             rb.constraints = RigidbodyConstraints2D.None;
