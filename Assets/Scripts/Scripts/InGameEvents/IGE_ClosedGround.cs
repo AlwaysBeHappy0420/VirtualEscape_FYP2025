@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class IGE_ClosedGround : InGameEvents
 {
-    [HideInInspector] public string _currentEventName;
     [HideInInspector] public bool enabledToggleEvent = false;
 
     [SerializeField, ShowIf("enabledToggleEvent")] GameObject _closedGround;
@@ -26,6 +25,7 @@ public class IGE_ClosedGround : InGameEvents
 
     void ToggleOnOff(object o)
     {
-            _closedGround.SetActive(!_closedGround.activeSelf);
+        if(_triggered)
+        _closedGround.SetActive(!_closedGround.activeSelf);
     }
 }

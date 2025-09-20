@@ -129,6 +129,17 @@ public class GameSceneManager : MonoBehaviour
             break;
         }
     }
+
+    public void RemoveCorpse(GameObject obj)
+    {
+        foreach (GameObject corpse in CorpseList)
+        {
+            if(corpse == obj)
+            CorpseList.Remove(obj);
+            Destroy(obj);
+            break;
+        }
+    }
     public void SetPlayerGroundList(GameObject gameObject)
     {
         if (!PlayerGroundList.Contains(gameObject))
@@ -193,6 +204,7 @@ public class GameSceneManager : MonoBehaviour
         void PreviewRespawnAnimation()
         {
             PlayerMovementScript.instance.GetComponentInChildren<SpriteRenderer>().enabled = false;
+            PlayerMovementScript.instance.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
             PlayerMovementScript.instance.transform.position = SaveSystem.GetData(SceneManager.GetActiveScene().name).SavedPosition;
         }
         void PreviewDone()

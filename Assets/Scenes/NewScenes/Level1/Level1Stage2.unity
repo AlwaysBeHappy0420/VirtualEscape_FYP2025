@@ -2259,6 +2259,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2982344298741600131, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
+      propertyPath: CurrentLevelInfo.CurrentLevel
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2982344298741600131, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
+      propertyPath: CurrentLevelInfo.CurrentStage
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7247965450993360330, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
       propertyPath: camera
       value: 
@@ -7470,11 +7478,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6370189883321713850, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -28.04
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6370189883321713850, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.58
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6370189883321713850, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: m_LocalPosition.z
@@ -8661,6 +8669,18 @@ PrefabInstance:
     - target: {fileID: 404331349987769782, guid: baecf3b3a8676454dbfb56ecf056240f, type: 3}
       propertyPath: m_Name
       value: Ground
+      objectReference: {fileID: 0}
+    - target: {fileID: 2965796007335387324, guid: baecf3b3a8676454dbfb56ecf056240f, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 12.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2965796007335387324, guid: baecf3b3a8676454dbfb56ecf056240f, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 4.66
+      objectReference: {fileID: 0}
+    - target: {fileID: 2965796007335387324, guid: baecf3b3a8676454dbfb56ecf056240f, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2965796007335387324, guid: baecf3b3a8676454dbfb56ecf056240f, type: 3}
       propertyPath: m_LocalPosition.x

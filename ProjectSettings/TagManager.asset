@@ -7,6 +7,7 @@ TagManager:
   - Ground
   - Corpse
   - Camera
+  - SlopeGround
   layers:
   - Default
   - TransparentFX

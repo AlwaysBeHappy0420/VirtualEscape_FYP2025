@@ -5,7 +5,7 @@ using NaughtyAttributes;
 
 public class EventInfo : MonoBehaviour
 {
-    public List<GameEvent> EventsList;
+    public List<GameEvent> EventsList = new();
 
     [HideInInspector] public bool enableChangeCorpseLimit = false;
     [HideInInspector] public bool enableCorpseTimeLimit = false;

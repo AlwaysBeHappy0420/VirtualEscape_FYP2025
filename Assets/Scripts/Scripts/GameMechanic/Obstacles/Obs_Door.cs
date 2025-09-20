@@ -4,20 +4,37 @@ using UnityEngine;
 public class Obs_Door : Obstacles
 {
     [SerializeField] bool enableConnection = false;
+    [SerializeField] bool newLayersNeeded = false;
+    [SerializeField, ShowIf("newLayersNeeded")] LayerMask _newLayers;
+    [SerializeField, ShowIf("newLayersNeeded")] LayerMask _reverseNewLayers;
     [SerializeField, ShowIf("enableConnection")] Obs_PressurePlate obs_PressurePlate;
 
     void Update()
     {
         if (!enableConnection) return;
-        if (obs_PressurePlate.Activated)
+        if (!newLayersNeeded)
         {
-            GetComponent<Collider2D>().excludeLayers = GameSceneManager.instance.PlayerLayer;
-            //play open animation with collider attached
+            if (obs_PressurePlate.Activated)
+            {
+                GetComponent<Collider2D>().excludeLayers = GameSceneManager.instance.PlayerLayer;
+                //play open animation with collider attached
+            }
+            else
+            {
+                GetComponent<Collider2D>().excludeLayers = 0;
+            }
         }
         else
         {
-            GetComponent<Collider2D>().excludeLayers = GameSceneManager.instance.ObstacleLayer;
-            //play close animation with collider attached
+            if (obs_PressurePlate.Activated)
+            {
+                GetComponent<Collider2D>().excludeLayers = _newLayers;
+                //play open animation with collider attached
+            }
+            else
+            {
+                GetComponent<Collider2D>().excludeLayers = _reverseNewLayers;
+            }
         }
     }
 

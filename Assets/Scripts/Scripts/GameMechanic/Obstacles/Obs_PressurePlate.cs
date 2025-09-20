@@ -3,16 +3,22 @@ using UnityEngine;
 
 public class Obs_PressurePlate : Obstacles
 {
+    public bool _inverse = false;
+    private void Start()
+    {
+        Activated = _inverse;
+    }
+
     protected override void OnCollisionEnter2D(Collision2D other)
     {
         switch (other.collider.gameObject.layer)
         {
             case int n when n == GameSceneManager.instance.PlayerLayerIndex:
-                Activated = true;
+                Activated = !_inverse;
                 TriggerInGameEvent();
                 break;
             case int n when n == GameSceneManager.instance.CorpseLayerIndex:
-                Activated = true;
+                Activated = !_inverse;
                 TriggerInGameEvent();
                 break;
         }
@@ -23,10 +29,10 @@ public class Obs_PressurePlate : Obstacles
         switch (other.collider.gameObject.layer)
         {
             case int n when n == GameSceneManager.instance.PlayerLayerIndex:
-                Activated = true;
+                Activated = !_inverse;
                 break;
             case int n when n == GameSceneManager.instance.CorpseLayerIndex:
-                Activated = true;
+                Activated = !_inverse;
                 break;
         }
     }
@@ -36,10 +42,10 @@ public class Obs_PressurePlate : Obstacles
         switch (other.collider.gameObject.layer)
         {
             case int n when n == GameSceneManager.instance.PlayerLayerIndex:
-                Activated = false;
+                Activated = _inverse;
                 break;
             case int n when n == GameSceneManager.instance.CorpseLayerIndex:
-                Activated = false;
+                Activated = _inverse;
                 break;
         }
     }

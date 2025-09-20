@@ -1,5 +1,6 @@
 
 using System.Collections;
+using NaughtyAttributes.Test;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -23,7 +24,7 @@ public class PlayerMovementScript : MonoBehaviour
     [SerializeField] int jumpTimesCounts = 1;
     [SerializeField] float GravityScale = 7.5f;
     [SerializeField] float Margin = 0.1f;
-    [SerializeField] float GroundDectectionMargin = 2.05f;
+    [SerializeField] float GroundDetectMargin = 2.05f;
 
     [Header("Conditions")]
     [SerializeField] bool OnGround = false;
@@ -235,28 +236,29 @@ public class PlayerMovementScript : MonoBehaviour
 
         void OptimizePerformance()
         {
+
             if (IsFalling)
-            {
-                rb.gravityScale = CheckForGroundDistance();
-                RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.down, playerStatsReference.detectDistance * 0.1f, GameSceneManager.instance.GroundLayer);
-                if (!hit)
                 {
-                    if (!playerStatsReference.CoyoteTime_Enabled) return;
-                    if (!Input.GetKey(NormalJump)) return;
-
-
-                    if (fallingTimeFromPlatform <= playerStatsReference.coyoteTime)
+                    rb.gravityScale = CheckForGroundDistance();
+                    RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.down, playerStatsReference.detectDistance * 0.1f, GameSceneManager.instance.GroundLayer);
+                    if (!hit)
                     {
-                        Coyote_JumpAction();
-                    }
+                        if (!playerStatsReference.CoyoteTime_Enabled) return;
+                        if (!Input.GetKey(NormalJump)) return;
 
-                    return;
+
+                        if (fallingTimeFromPlatform <= playerStatsReference.coyoteTime)
+                        {
+                            Coyote_JumpAction();
+                        }
+
+                        return;
+                    }
+                    if (Input.GetKey(NormalJump) && !JumpActionOnHold)
+                    {
+                        StartCoroutine(Hold_JumpAction());
+                    }
                 }
-                if (Input.GetKey(NormalJump) && !JumpActionOnHold)
-                {
-                    StartCoroutine(Hold_JumpAction());
-                }
-            }
 
             if (IsJumpingUp)
             {
@@ -359,10 +361,17 @@ public class PlayerMovementScript : MonoBehaviour
 
         void GroundCheckFunction(int layerIndex)
         {
+            RaycastHit2D _slopeHit = Physics2D.Raycast(transform.position, Vector2.down, playerStatsReference.detectDistance * 5, GameSceneManager.instance.GroundLayer);
+            float newGroundDetectMargin = GroundDetectMargin;
+            if (_slopeHit)
+            {
+                if (_slopeHit.collider.CompareTag("SlopeGround")) newGroundDetectMargin = 3f;
+                else newGroundDetectMargin = GroundDetectMargin;
+            }
             foreach (ContactPoint2D contact in collision.contacts)
             {
                 Vector2 contactPoint = contact.point;
-                if (contactPoint.y > transform.position.y - Collider.size.y /GroundDectectionMargin)
+                if (contactPoint.y > transform.position.y - Collider.size.y / newGroundDetectMargin)
                 {
                     continue;
                 }
@@ -395,10 +404,20 @@ public class PlayerMovementScript : MonoBehaviour
 
         void GroundCheckFunction(int layerIndex)
         {
+            RaycastHit2D _slopeHit = Physics2D.Raycast(transform.position, Vector2.down, playerStatsReference.detectDistance * 5, GameSceneManager.instance.GroundLayer);
+            float newGroundDetectMargin = GroundDetectMargin;
+            if (_slopeHit)
+            {
+                if (_slopeHit.collider.gameObject.CompareTag("SlopeGround"))
+                {
+                    newGroundDetectMargin = 3.0f;
+                }
+                else newGroundDetectMargin = GroundDetectMargin;
+            }
             foreach (ContactPoint2D contact in collision.contacts)
             {
                 Vector2 contactPoint = contact.point;
-                if (contactPoint.y > transform.position.y - Collider.size.y / GroundDectectionMargin)
+                if (contactPoint.y > transform.position.y - Collider.size.y / newGroundDetectMargin)
                 {
                     continue;
                 }

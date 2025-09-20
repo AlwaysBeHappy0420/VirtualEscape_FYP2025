@@ -6,6 +6,14 @@ public class Corpse : MonoBehaviour
 {
     public string CorpseName;
     public bool _instantLock = false;
+
+    void Update()
+    {
+        if (transform.position.y <= -20.0f)
+        {
+            GameSceneManager.instance.RemoveCorpse(this.gameObject);
+        }
+    }
     void OnEnable()
     {
         CorpseName = gameObject.name;

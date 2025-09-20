@@ -1451,6 +1451,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClosedGround
   func: 1
+  _currentEventName: 
+  enabledToggleEvent: 0
   _closedGround: {fileID: 388487226}
 --- !u!1 &388487226
 GameObject:
@@ -3067,17 +3069,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1071287307518261012, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1071287307518261012, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1472970261505208899, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: m_Name
       value: Camera
       objectReference: {fileID: 0}
     - target: {fileID: 6370189883321713850, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -15.00996
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6370189883321713850, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.40235
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6370189883321713850, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3824,6 +3834,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Obs_Spike
   Activated: 0
   Destroyable: 0
+  _lockCorpse: 0
 --- !u!66 &1285038400
 CompositeCollider2D:
   m_ObjectHideFlags: 0
@@ -4912,6 +4923,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Obs_Spike
   Activated: 0
   Destroyable: 0
+  _lockCorpse: 0
 --- !u!66 &1613792561
 CompositeCollider2D:
   m_ObjectHideFlags: 0
@@ -5257,6 +5269,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Obs_Spike
   Activated: 0
   Destroyable: 0
+  _lockCorpse: 0
 --- !u!66 &1636334020
 CompositeCollider2D:
   m_ObjectHideFlags: 0
@@ -6347,6 +6360,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Obs_Spike
   Activated: 0
   Destroyable: 0
+  _lockCorpse: 0
 --- !u!66 &1959829041
 CompositeCollider2D:
   m_ObjectHideFlags: 0
@@ -7185,6 +7199,18 @@ PrefabInstance:
     - target: {fileID: 404331349987769782, guid: baecf3b3a8676454dbfb56ecf056240f, type: 3}
       propertyPath: m_Name
       value: Ground
+      objectReference: {fileID: 0}
+    - target: {fileID: 2965796007335387324, guid: baecf3b3a8676454dbfb56ecf056240f, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 12.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2965796007335387324, guid: baecf3b3a8676454dbfb56ecf056240f, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 4.66
+      objectReference: {fileID: 0}
+    - target: {fileID: 2965796007335387324, guid: baecf3b3a8676454dbfb56ecf056240f, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2965796007335387324, guid: baecf3b3a8676454dbfb56ecf056240f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9765,6 +9791,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 480146214609650630, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
       propertyPath: enableChangeCorpseLimit
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2982344298741600131, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
+      propertyPath: CurrentLevelInfo.CurrentLevel
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2982344298741600131, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
+      propertyPath: CurrentLevelInfo.CurrentStage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7247965450993360330, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
