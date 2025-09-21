@@ -16,7 +16,10 @@ public class Obs_Conveyor : Obstacles
 
     float ConveySpeed;
     [SerializeField] bool manualControlSpeed = false;
+    [SerializeField] bool manualControlObject = false;
+    [SerializeField] bool _objectRotating = false;
     [SerializeField, ShowIf("manualControlSpeed")] float ManualConveySpeed = 5.0f;
+    [SerializeField, ShowIf("manualControlObject")] LayerMask newInteractableLayers;
     private Vector2 ConveyDirection;
     void Start()
     {
@@ -33,22 +36,160 @@ public class Obs_Conveyor : Obstacles
 
     void OnCollisionStay2D(Collision2D other)
     {
-        RaycastHit2D hit = Physics2D.Raycast(new Vector2(transform.position.x - transform.localScale.x / 2, transform.position.y + transform.localScale.y), Vector2.right, transform.localScale.x, InteractableLayers);
-        if (!hit) return;
-        Activated = true;
-        other.collider.gameObject.transform.position = new Vector3(other.collider.gameObject.transform.position.x + ConveySpeed * ConveyDirection.x * Time.deltaTime, other.gameObject.transform.position.y, 0);
+        RaycastHit2D hit = Physics2D.Raycast(new Vector2(transform.position.x - transform.localScale.x / 2, transform.position.y + transform.localScale.y),
+        Vector2.right,
+        transform.localScale.x,
+        InteractableLayers);
+        if (hit)
+        {
+            Activated = true;
+            hit.collider.gameObject.transform.position = new
+            Vector3(hit.collider.gameObject.transform.position.x + ConveySpeed * ConveyDirection.x * Time.deltaTime,
+            hit.collider.gameObject.transform.position.y,
+            0);
+        }
+
+        if (!manualControlObject) return;
+        RaycastHit2D newUpperHit = Physics2D.Raycast(new Vector2(transform.position.x - transform.localScale.x / 2f, transform.position.y + transform.localScale.y),
+        Vector2.right,
+        transform.localScale.x,
+        newInteractableLayers);
+        RaycastHit2D newLowerHit = Physics2D.Raycast(new Vector2(transform.position.x - transform.localScale.x / 2f, transform.position.y - transform.localScale.y),
+        Vector2.right,
+        transform.localScale.x,
+        newInteractableLayers);
+
+        if (newUpperHit)
+        {
+            GameObject parentObj = newUpperHit.collider.gameObject.GetComponentInParent<Obs_FlameThrowerBase>().gameObject;
+            parentObj.transform.position = new
+            Vector3(parentObj.transform.position.x + ConveySpeed * ConveyDirection.x * Time.deltaTime,
+            parentObj.transform.position.y,
+            0);
+            if (!_objectRotating) return;
+            if (direction == Direction.RIGHT)
+            {
+                if (newUpperHit.distance >= transform.localScale.x - newUpperHit.collider.gameObject.transform.localScale.x
+                    && newUpperHit.distance <= transform.localScale.x)
+                {
+                    parentObj.transform.localPosition =
+                    new Vector3
+                    (
+                    parentObj.transform.localPosition.x,
+                    parentObj.transform.localPosition.y * -1,
+                    0
+                    );
+
+                    parentObj.transform.localScale =
+                    new Vector3
+                    (
+                        parentObj.transform.localScale.x,
+                        parentObj.transform.localScale.y * -1,
+                        parentObj.transform.localScale.z
+                    );
+                    parentObj.GetComponentInChildren<Rigidbody2D>().gravityScale = -1;
+                }
+            }
+            else
+            {
+                if (newUpperHit.distance <= 0)
+                {
+                    parentObj.transform.localPosition =
+                    new Vector3
+                    (
+                    parentObj.transform.localPosition.x,
+                    parentObj.transform.localPosition.y * -1,
+                    0
+                    );
+
+                    parentObj.transform.localScale =
+                    new Vector3
+                    (
+                        parentObj.transform.localScale.x,
+                        parentObj.transform.localScale.y * -1,
+                        parentObj.transform.localScale.z
+                    );
+                    parentObj.GetComponentInChildren<Rigidbody2D>().gravityScale = -1;
+                }
+            }
+        }
+        else if (newLowerHit)
+        {
+            GameObject parentObj = newLowerHit.collider.gameObject.GetComponentInParent<Obs_FlameThrowerBase>().gameObject;
+
+            parentObj.transform.position =
+            new Vector3
+            (
+                parentObj.transform.position.x - ConveySpeed * ConveyDirection.x * Time.deltaTime,
+                parentObj.transform.position.y,
+                0
+            );
+
+            if (!_objectRotating) return;
+            if (direction == Direction.RIGHT)
+            {
+                if (newLowerHit.distance <= 0)
+                {
+                    parentObj.transform.localPosition =
+                    new Vector3
+                    (
+                    parentObj.transform.localPosition.x,
+                    parentObj.transform.localPosition.y * -1,
+                    0
+                    );
+
+                    parentObj.transform.localScale =
+                    new Vector3
+                    (
+                        parentObj.transform.localScale.x,
+                        parentObj.transform.localScale.y * -1,
+                        parentObj.transform.localScale.z
+                    );
+                    parentObj.GetComponentInChildren<Rigidbody2D>().gravityScale = 1;
+                }
+            }
+            else
+            {
+                if (newLowerHit.distance >= transform.localScale.x - newLowerHit.collider.gameObject.transform.localScale.x
+                && newLowerHit.distance <= transform.localScale.x)
+                {
+                    parentObj.transform.localPosition =
+                    new Vector3
+                    (
+                    parentObj.transform.localPosition.x,
+                    parentObj.transform.localPosition.y * -1,
+                    0
+                    );
+
+                    parentObj.transform.localScale =
+                    new Vector3
+                    (
+                        parentObj.transform.localScale.x,
+                        parentObj.transform.localScale.y * -1,
+                        parentObj.transform.localScale.z
+                    );
+                    parentObj.GetComponentInChildren<Rigidbody2D>().gravityScale = 1;
+                }
+            }
+        }
     }
 
     protected override void OnCollisionExit2D(Collision2D other)
     {
-        RaycastHit2D hit = Physics2D.Raycast(new Vector2(transform.position.x - transform.localScale.x / 2, transform.position.y + transform.localScale.y), Vector2.right, transform.localScale.x, InteractableLayers);
-        if (!hit) return;
-        if (other.gameObject.TryGetComponent<Rigidbody2D>(out Rigidbody2D component))
+        RaycastHit2D hit = Physics2D.Raycast(new Vector2(transform.position.x - transform.localScale.x / 2, transform.position.y + transform.localScale.y),
+        Vector2.right,
+        transform.localScale.x * 1.05f,
+        InteractableLayers);
+        if (hit)
         {
-            component.AddForceX(ConveySpeed * ConveyDirection.x, ForceMode2D.Impulse);
+            if (hit.collider.gameObject.TryGetComponent<Rigidbody2D>(out Rigidbody2D component))
+            {
+                component.AddForceX(ConveySpeed * ConveyDirection.x, ForceMode2D.Impulse);
+            }
+            Activated = false;
         }
-        Activated = false;
     }
+    
 
     protected override void OnTriggerEnter2D(Collider2D other)
     {
