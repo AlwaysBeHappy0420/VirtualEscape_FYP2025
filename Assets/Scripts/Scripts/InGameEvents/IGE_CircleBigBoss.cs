@@ -1,26 +1,36 @@
 using System.Collections;
 using System.Collections.Generic;
+using NaughtyAttributes;
 using UnityEngine;
 
 public class IGE_CircleBigBoss : InGameEvents
 {
-    [SerializeField] GameObject CircleBigBossPrefab;
-    [SerializeField] float _gapToSpawnBoss = 5.0f;
-    [SerializeField] float _timeOutLimit = 10.0f;
+    [HideInInspector] public bool enableCircleBoss = false;
+    [SerializeField,ShowIf("enableCircleBoss")] GameObject CircleBigBossPrefab;
+    [SerializeField,ShowIf("enableCircleBoss")] float _gapToSpawnBoss = 5.0f;
+    [SerializeField,ShowIf("enableCircleBoss")] float _timeOutLimit = 10.0f;
     private GameObject _currentBigBoss;
     private float _currentBigBoss_PosY;
 
-
-
-    void Start()
+    void OnValidate()
     {
         if (func == FunctionSelected.SpawnCircleBoss)
         {
             _currentEventName = SpawnCircleBossEventName;
-            GameEventsManager.StartListening(_currentEventName, SpawnBoss);
-            _currentBigBoss = Instantiate(CircleBigBossPrefab, transform);
-            StartCoroutine(SpawnNewBossChecker());
+            enableCircleBoss = true;
         }
+        else
+        {
+            _currentEventName = null;
+            enableCircleBoss = false;
+        }
+    }
+
+    void Start()
+    {
+        GameEventsManager.StartListening(_currentEventName, SpawnBoss);
+        _currentBigBoss = Instantiate(CircleBigBossPrefab, transform);
+        StartCoroutine(SpawnNewBossChecker());
     }
 
     void SpawnBoss(object o)

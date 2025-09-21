@@ -11,7 +11,7 @@ public class Corpse : MonoBehaviour
     {
         if (transform.position.y <= -20.0f)
         {
-            GameSceneManager.instance.RemoveCorpse(this.gameObject);
+            GameSceneManager.instance.RemoveCorpseFromList(this.gameObject);
         }
     }
     void OnEnable()

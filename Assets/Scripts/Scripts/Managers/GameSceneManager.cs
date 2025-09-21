@@ -82,6 +82,7 @@ public class GameSceneManager : MonoBehaviour
 
     void Start()
     {
+        SaveSystem.Save(SceneManager.GetActiveScene().name, stageInfo.PlayerStartPos.gameObject);
         ExecuteEvents();
         PlayerGroundList.Add(GameObject.FindGameObjectWithTag("Player"));
 
@@ -113,32 +114,21 @@ public class GameSceneManager : MonoBehaviour
         followList.AddRange(CorpseList);
         cameraManager.SetCameraFollowStatus(CameraFollow, followList, SmoothUpdate);
     }
-    public void SetCorpseList(GameObject o)
+    public void SetCorpseList(GameObject Corpse)
     {
-        if (!CorpseList.Contains(o))
-        {
-            CorpseList.Add(o);
-        }
 
+        if (!CorpseList.Contains(Corpse))
+        {
+            CorpseList.Add(Corpse);
+        }
         if (CorpseList.Count <= stageInfo.CorpseLimit) return;
-
-        foreach (GameObject corpse in CorpseList)
-        {
-            CorpseList.Remove(corpse);
-            Destroy(corpse);
-            break;
-        }
+        RemoveCorpseFromList(CorpseList[0]);
     }
 
-    public void RemoveCorpse(GameObject obj)
+    public void RemoveCorpseFromList(GameObject obj)
     {
-        foreach (GameObject corpse in CorpseList)
-        {
-            if(corpse == obj)
-            CorpseList.Remove(obj);
-            Destroy(obj);
-            break;
-        }
+        CorpseList.Remove(obj);
+        Destroy(obj);
     }
     public void SetPlayerGroundList(GameObject gameObject)
     {

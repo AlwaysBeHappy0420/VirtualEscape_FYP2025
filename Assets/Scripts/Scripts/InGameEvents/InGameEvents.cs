@@ -1,15 +1,93 @@
+using NaughtyAttributes;
 using UnityEngine;
 
-public abstract class InGameEvents : MonoBehaviour
+public class InGameEvents : MonoBehaviour
 {
     [HideInInspector] public string _currentEventName;
     public FunctionSelected func;
     [HideInInspector] public bool _triggered = true;
+    [HideInInspector] public bool enableToggleClosedGround = false;
+    [HideInInspector] public bool enableToggleFlameController = false;
+
+    [Header("ToggleOnOff Closed Ground Setting")]
+    [SerializeField, ShowIf("enableToggleClosedGround")] GameObject _closedGround;
+
+    [Header("FlameController Settings")]
+    [SerializeField, ShowIf("enableToggleFlameController")] GameObject OpenedObject;
+    [SerializeField, ShowIf("enableToggleFlameController")] bool _activeStatus = false;
+
+
     protected const string ToggleClosedGroundEventName = "ToggleClosedGround";
     protected const string SpawnCircleBossEventName = "SpawnCircleBoss";
+    protected const string FlameControllerEventName = "FlameController";
+    protected const string RemoveAllCorpsesEventName = "RemoveAllCorpse";
+
     public enum FunctionSelected
     {
         ToggleOnOffStatus,
-        SpawnCircleBoss
+        SpawnCircleBoss,
+        FlameController,
+        RemoveAllCorpses,
+    }
+
+    void OnValidate()
+    {
+        if (func == FunctionSelected.RemoveAllCorpses)
+        {
+            _currentEventName = RemoveAllCorpsesEventName;
+            enableToggleClosedGround = false;
+            enableToggleFlameController = false;
+        }
+        else if (func == FunctionSelected.FlameController)
+        {
+            _currentEventName = FlameControllerEventName;
+            enableToggleClosedGround = false;
+            enableToggleFlameController = true;
+        }
+        else if (func == FunctionSelected.ToggleOnOffStatus)
+        {
+            _currentEventName = ToggleClosedGroundEventName;
+            enableToggleClosedGround = true;
+            enableToggleFlameController = false;
+        }
+    }
+    void Start()
+    {
+        if (func == FunctionSelected.RemoveAllCorpses) GameEventsManager.StartListening(_currentEventName, RemoveAllCorpses);
+        else if (func == FunctionSelected.FlameController)  GameEventsManager.StartListening(_currentEventName, ToggleFlameController);
+        else if (func == FunctionSelected.ToggleOnOffStatus)  GameEventsManager.StartListening(_currentEventName, ToggleClosedGroundOnOff);
+        
+    }
+
+    void OnDestroy()
+    {
+        if (func == FunctionSelected.RemoveAllCorpses) GameEventsManager.StopListening(_currentEventName, RemoveAllCorpses);
+        else if (func == FunctionSelected.FlameController)  GameEventsManager.StopListening(_currentEventName, ToggleFlameController);
+        else if (func == FunctionSelected.ToggleOnOffStatus)  GameEventsManager.StopListening(_currentEventName, ToggleClosedGroundOnOff);
+    }
+
+    private void RemoveAllCorpses(object o)
+    {
+        while (GameSceneManager.instance.CorpseList.Count > 0)
+        {
+            GameSceneManager.instance.RemoveCorpseFromList(GameSceneManager.instance.CorpseList[0]);
+        }
+        Destroy(this);
+    }
+
+    private void ToggleFlameController(object o)
+    {
+        Obs_Flame[] _flames = OpenedObject.GetComponentsInChildren<Obs_Flame>(true);
+        foreach (var obj in _flames)
+        {
+            obj.gameObject.SetActive(_activeStatus);
+            obj.gameObject.GetComponentInParent<Obs_FlameThrowerBase>().StopAllCoroutines();
+
+        }
+    }
+    void ToggleClosedGroundOnOff(object o)
+    {
+        if (_triggered)
+            _closedGround.SetActive(!_closedGround.activeSelf);
     }
 }

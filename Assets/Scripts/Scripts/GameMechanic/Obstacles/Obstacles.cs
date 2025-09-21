@@ -18,8 +18,7 @@ public abstract class Obstacles : MonoBehaviour
     protected void TriggerInGameEvent()
     {
         if (!gameObject.TryGetComponent<InGameEvents>(out InGameEvents component)) return;
-
-        if (component is IGE_ClosedGround) GameEventsManager.TriggerEvent((component as IGE_ClosedGround)._currentEventName);
+        GameEventsManager.TriggerEvent(component._currentEventName);
     }
     
 }

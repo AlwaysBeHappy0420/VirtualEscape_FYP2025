@@ -8,6 +8,7 @@ TagManager:
   - Corpse
   - Camera
   - SlopeGround
+  - Flame
   layers:
   - Default
   - TransparentFX

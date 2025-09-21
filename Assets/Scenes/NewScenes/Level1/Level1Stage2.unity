@@ -1199,6 +1199,11 @@ Transform:
   - {fileID: 1101066949}
   m_Father: {fileID: 1158253898}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &278366385 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4633440344909431453, guid: e9effcededd2bf448be9ac9467952f24, type: 3}
+  m_PrefabInstance: {fileID: 1352596652}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &281206832
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2271,6 +2276,14 @@ PrefabInstance:
       propertyPath: camera
       value: 
       objectReference: {fileID: 1735023118}
+    - target: {fileID: 7373526415194889409, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -27.13
+      objectReference: {fileID: 0}
+    - target: {fileID: 7373526415194889409, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 8.27
+      objectReference: {fileID: 0}
     - target: {fileID: 8822602487983596452, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
       propertyPath: m_Name
       value: GameSceneManager
@@ -6969,13 +6982,35 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4633440344909431453, guid: e9effcededd2bf448be9ac9467952f24, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1352596661}
   m_SourcePrefab: {fileID: 100100000, guid: e9effcededd2bf448be9ac9467952f24, type: 3}
 --- !u!4 &1352596653 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3535709519024260118, guid: e9effcededd2bf448be9ac9467952f24, type: 3}
   m_PrefabInstance: {fileID: 1352596652}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1352596661
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 278366385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af0a1f167dc15e443b370f1a0a6233c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InGameEvents
+  _currentEventName: RemoveAllCorpse
+  func: 3
+  _triggered: 1
+  enableToggleClosedGround: 0
+  enableToggleFlameController: 0
+  _closedGround: {fileID: 0}
+  OpenedObject: {fileID: 0}
 --- !u!1 &1369472547
 GameObject:
   m_ObjectHideFlags: 0
@@ -7266,7 +7301,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e3fc9c491f07fc48b3c19ee2bfa20ac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Obs_PressurePlate
---- !u!114 &1463230549
+--- !u!114 &1463230544
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -7275,13 +7310,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 644604679}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 87c77cea0596e5840a8690ebe9b54159, type: 3}
+  m_Script: {fileID: 11500000, guid: af0a1f167dc15e443b370f1a0a6233c6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::IGE_ClosedGround
-  func: 0
+  m_EditorClassIdentifier: Assembly-CSharp::InGameEvents
   _currentEventName: ToggleClosedGround
-  enabledToggleEvent: 1
+  func: 0
+  _triggered: 1
+  enableToggleClosedGround: 1
+  enableToggleFlameController: 0
   _closedGround: {fileID: 1158253897}
+  OpenedObject: {fileID: 0}
 --- !u!61 &1465474957 stripped
 BoxCollider2D:
   m_CorrespondingSourceObject: {fileID: 2914397959168061295, guid: ad891190f9c1af945ab6c3520b3e275e, type: 3}
@@ -9425,7 +9463,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 125760054499625380, guid: bfb757ff4a28a954b8068c62fccf2da6, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1463230549}
+      addedObject: {fileID: 1463230544}
   m_SourcePrefab: {fileID: 100100000, guid: bfb757ff4a28a954b8068c62fccf2da6, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

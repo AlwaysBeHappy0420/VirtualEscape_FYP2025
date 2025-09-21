@@ -988,6 +988,14 @@ PrefabInstance:
       propertyPath: camera
       value: 
       objectReference: {fileID: 46023169}
+    - target: {fileID: 7373526415194889409, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -15.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 7373526415194889409, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.26
+      objectReference: {fileID: 0}
     - target: {fileID: 8822602487983596452, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
       propertyPath: m_Name
       value: GameSceneManager

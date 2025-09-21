@@ -18,6 +18,7 @@ public class Obs_CheckPoint : Obstacles
         {
             case int layerindex when layerindex == GameSceneManager.instance.PlayerLayerIndex:
                 SaveSystem.Save(SceneManager.GetActiveScene().name, gameObject);
+                TriggerInGameEvent();
                 Activated = true;
                 break;
         }
