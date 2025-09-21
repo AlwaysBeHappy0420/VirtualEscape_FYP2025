@@ -346,6 +346,7 @@ public class PlayerMovementScript : MonoBehaviour
     
     void OnCollisionEnter2D(Collision2D collision)
     {
+
         switch (collision.collider.gameObject.layer)
         {
             case int n when n == GameSceneManager.instance.GroundLayerIndex:
@@ -361,6 +362,7 @@ public class PlayerMovementScript : MonoBehaviour
 
         void GroundCheckFunction(int layerIndex)
         {
+
             RaycastHit2D _slopeHit = Physics2D.Raycast(transform.position, Vector2.down, playerStatsReference.detectDistance * 5, GameSceneManager.instance.GroundLayer);
             float newGroundDetectMargin = GroundDetectMargin;
             if (_slopeHit)
@@ -430,7 +432,6 @@ public class PlayerMovementScript : MonoBehaviour
             }
         }
     }
-
     public void RefreshPlayerSetting()
     {
         jumpTimesCounts = playerStatsReference.jumpTimesCounts;

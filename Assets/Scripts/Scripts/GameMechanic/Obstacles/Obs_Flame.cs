@@ -15,15 +15,15 @@ public class Obs_Flame : Obstacles
     protected override void OnTriggerEnter2D(Collider2D other)
     {
         switch (other.gameObject.layer)
-            {
-                case int n when n == GameSceneManager.instance.PlayerLayerIndex:
-                    PlayerMovementScript.instance.SetPlayerStatus(true);
-                    break;
-                case int n when n == GameSceneManager.instance.CorpseLayerIndex:
-                    //play animation?
-                    Destroy(other.gameObject);
-                    break;
-            }
+        {
+            case int n when n == GameSceneManager.instance.PlayerLayerIndex:
+                PlayerMovementScript.instance.SetPlayerStatus(true);
+                break;
+            case int n when n == GameSceneManager.instance.CorpseLayerIndex:
+                //play animation?
+                Destroy(other.gameObject);
+                break;
+        }
     }
 
     protected override void OnTriggerExit2D(Collider2D other)

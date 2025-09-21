@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3799474477464696498}
   - component: {fileID: 2121540550745061874}
   - component: {fileID: 1219600133740073173}
-  m_Layer: 9
+  m_Layer: 8
   m_Name: Obs_ConveyorBelt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -156,5 +156,11 @@ MonoBehaviour:
   InteractableLayers:
     serializedVersion: 2
     m_Bits: 192
+  multipleObjects: 0
   manualControlSpeed: 0
+  manualControlObject: 0
+  _objectRotating: 0
   ManualConveySpeed: 5
+  newInteractableLayers:
+    serializedVersion: 2
+    m_Bits: 0

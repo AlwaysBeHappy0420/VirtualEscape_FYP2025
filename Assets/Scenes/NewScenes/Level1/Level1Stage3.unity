@@ -2238,11 +2238,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec4fd7953f1d1c54c85e69d3d294f755, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IGE_CircleBigBoss
-  _currentEventName: 
+  _currentEventName: SpawnCircleBoss
   func: 1
   _triggered: 1
-  CircleBigBossPrefab: {fileID: 99100809939130537, guid: 7ba47731c81ea3a49a5bbb93fa8cff9a, type: 3}
-  _gapToSpawnBoss: 4
+  enableToggleClosedGround: 0
+  enableToggleFlameController: 0
+  _closedGround: {fileID: 0}
+  OpenedObject: {fileID: 0}
+  _activeStatus: 0
+  _converyorAsWell: 0
+  enableSpawning: 1
+  _objectPrefab: {fileID: 99100809939130537, guid: 7ba47731c81ea3a49a5bbb93fa8cff9a, type: 3}
+  enableMultipleObjects: 0
+  _gapToSpawn: 5
   _timeOutLimit: 10
 --- !u!1 &2081267478
 GameObject:

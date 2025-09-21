@@ -14,10 +14,11 @@ public class Obs_Conveyor : Obstacles
     [SerializeField] Direction direction;
     [SerializeField] LayerMask InteractableLayers;
 
-    float ConveySpeed;
+    [HideInInspector]public float ConveySpeed;
+    [SerializeField] bool multipleObjects = false;
     [SerializeField] bool manualControlSpeed = false;
-    [SerializeField] bool manualControlObject = false;
-    [SerializeField] bool _objectRotating = false;
+    [SerializeField, HideIf("multipleObjects")] bool manualControlObject = false;
+    [SerializeField,HideIf("multipleObjects")] bool _objectRotating = false;
     [SerializeField, ShowIf("manualControlSpeed")] float ManualConveySpeed = 5.0f;
     [SerializeField, ShowIf("manualControlObject")] LayerMask newInteractableLayers;
     private Vector2 ConveyDirection;
@@ -36,20 +37,42 @@ public class Obs_Conveyor : Obstacles
 
     void OnCollisionStay2D(Collision2D other)
     {
-        RaycastHit2D hit = Physics2D.Raycast(new Vector2(transform.position.x - transform.localScale.x / 2, transform.position.y + transform.localScale.y),
-        Vector2.right,
-        transform.localScale.x,
-        InteractableLayers);
-        if (hit)
+        if (!manualControlObject)
         {
-            Activated = true;
-            hit.collider.gameObject.transform.position = new
-            Vector3(hit.collider.gameObject.transform.position.x + ConveySpeed * ConveyDirection.x * Time.deltaTime,
-            hit.collider.gameObject.transform.position.y,
-            0);
-        }
+            if (!multipleObjects)
+            {
+                RaycastHit2D hit = Physics2D.Raycast
+                (
+                new Vector2(transform.position.x - transform.localScale.x / 2, transform.position.y + transform.localScale.y),
+                Vector2.right,
+                transform.localScale.x,
+                InteractableLayers
+                );
 
-        if (!manualControlObject) return;
+                if (hit)
+                {
+                    Activated = true;
+                    hit.collider.gameObject.transform.position = new
+                    Vector3(hit.collider.gameObject.transform.position.x + ConveySpeed * ConveyDirection.x * Time.deltaTime,
+                    hit.collider.gameObject.transform.position.y,
+                    0);
+                }
+            }
+            else
+            {
+                if (other.gameObject.layer == GameSceneManager.instance.PlayerLayerIndex||other.gameObject.layer == GameSceneManager.instance.CorpseLayerIndex)
+                {
+                    other.collider.gameObject.transform.position =
+                    new Vector3
+                    (
+                    other.collider.gameObject.transform.position.x + ConveySpeed * ConveyDirection.x * Time.deltaTime,
+                    other.collider.gameObject.transform.position.y,
+                    0
+                    );
+                }
+            }
+            return;
+        }
         RaycastHit2D newUpperHit = Physics2D.Raycast(new Vector2(transform.position.x - transform.localScale.x / 2f, transform.position.y + transform.localScale.y),
         Vector2.right,
         transform.localScale.x,
@@ -176,18 +199,6 @@ public class Obs_Conveyor : Obstacles
 
     protected override void OnCollisionExit2D(Collision2D other)
     {
-        RaycastHit2D hit = Physics2D.Raycast(new Vector2(transform.position.x - transform.localScale.x / 2, transform.position.y + transform.localScale.y),
-        Vector2.right,
-        transform.localScale.x * 1.05f,
-        InteractableLayers);
-        if (hit)
-        {
-            if (hit.collider.gameObject.TryGetComponent<Rigidbody2D>(out Rigidbody2D component))
-            {
-                component.AddForceX(ConveySpeed * ConveyDirection.x, ForceMode2D.Impulse);
-            }
-            Activated = false;
-        }
     }
     
 

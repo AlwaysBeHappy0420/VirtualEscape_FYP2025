@@ -9,6 +9,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 8870079764457401383}
     m_Modifications:
     - target: {fileID: 3251888792728449412, guid: c2248aa50898b6b419eec60b88204c99, type: 3}
+      propertyPath: StartActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3251888792728449412, guid: c2248aa50898b6b419eec60b88204c99, type: 3}
+      propertyPath: enableAutomation
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3251888792728449412, guid: c2248aa50898b6b419eec60b88204c99, type: 3}
       propertyPath: enableConnection
       value: 0
       objectReference: {fileID: 0}
@@ -107,10 +115,15 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 7
 --- !u!4 &5203883706558409374 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5637803333390711857, guid: c2248aa50898b6b419eec60b88204c99, type: 3}
+  m_PrefabInstance: {fileID: 435275668454856367}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7268412278282532244 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7121596869993653051, guid: c2248aa50898b6b419eec60b88204c99, type: 3}
   m_PrefabInstance: {fileID: 435275668454856367}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5411406060484170478
@@ -125,6 +138,10 @@ PrefabInstance:
       propertyPath: _objectRotating
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1219600133740073173, guid: 45d6067397581f743a24437b6b82499d, type: 3}
+      propertyPath: _objectToRotate
+      value: 
+      objectReference: {fileID: 7268412278282532244}
     - target: {fileID: 1219600133740073173, guid: 45d6067397581f743a24437b6b82499d, type: 3}
       propertyPath: ManualConveySpeed
       value: 3
@@ -191,7 +208,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6724823897820110786, guid: 45d6067397581f743a24437b6b82499d, type: 3}
       propertyPath: m_Name
-      value: Obs_ConveyorBelt Variant
+      value: Obs_ConveyorBeltwithRotatingFlameThrower
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

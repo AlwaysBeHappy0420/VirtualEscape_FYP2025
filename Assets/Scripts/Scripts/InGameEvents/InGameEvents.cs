@@ -15,17 +15,18 @@ public class InGameEvents : MonoBehaviour
     [Header("FlameController Settings")]
     [SerializeField, ShowIf("enableToggleFlameController")] GameObject OpenedObject;
     [SerializeField, ShowIf("enableToggleFlameController")] bool _activeStatus = false;
+    [SerializeField, ShowIf("enableToggleFlameController")] bool _converyorAsWell = false;
 
 
     protected const string ToggleClosedGroundEventName = "ToggleClosedGround";
-    protected const string SpawnCircleBossEventName = "SpawnCircleBoss";
+    protected const string SpawnObjectEventName = "SpawnCircleBoss";
     protected const string FlameControllerEventName = "FlameController";
     protected const string RemoveAllCorpsesEventName = "RemoveAllCorpse";
 
     public enum FunctionSelected
     {
         ToggleOnOffStatus,
-        SpawnCircleBoss,
+        SpawnObject,
         FlameController,
         RemoveAllCorpses,
     }
@@ -82,7 +83,16 @@ public class InGameEvents : MonoBehaviour
         {
             obj.gameObject.SetActive(_activeStatus);
             obj.gameObject.GetComponentInParent<Obs_FlameThrowerBase>().StopAllCoroutines();
+        }
+        if (_converyorAsWell)
+        {
+            Obs_Conveyor[] conveyors = OpenedObject.GetComponentsInChildren<Obs_Conveyor>(true);
 
+            foreach (var obj in conveyors)
+            {
+                obj.ConveySpeed = 0.0f;
+                obj.enabled = false;
+            }
         }
     }
     void ToggleClosedGroundOnOff(object o)
