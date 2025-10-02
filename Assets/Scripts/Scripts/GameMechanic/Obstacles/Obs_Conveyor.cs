@@ -14,21 +14,52 @@ public class Obs_Conveyor : Obstacles
     [SerializeField] Direction direction;
     [SerializeField] LayerMask InteractableLayers;
 
-    [HideInInspector]public float ConveySpeed;
+    [HideInInspector] public float ConveySpeed;
     [SerializeField] bool multipleObjects = false;
     [SerializeField] bool manualControlSpeed = false;
+    [SerializeField] bool enableConnection = false;
     [SerializeField, HideIf("multipleObjects")] bool manualControlObject = false;
-    [SerializeField,HideIf("multipleObjects")] bool _objectRotating = false;
+    [SerializeField, HideIf("multipleObjects")] bool _objectRotating = false;
     [SerializeField, ShowIf("manualControlSpeed")] float ManualConveySpeed = 5.0f;
     [SerializeField, ShowIf("manualControlObject")] LayerMask newInteractableLayers;
+    [SerializeField, ShowIf("enableConnection")] Obs_PressurePlate obs_PressurePlate;
     private Vector2 ConveyDirection;
-    void Start()
+    protected override void Start()
     {
-        if (direction == Direction.LEFT) ConveyDirection = Vector2.left;
-        else if (direction == Direction.RIGHT) ConveyDirection = Vector2.right;
+        base.Start();
+        if (direction == Direction.LEFT)
+        {
+            ConveyDirection = Vector2.left;
+        }
+        else if (direction == Direction.RIGHT)
+        {
+            ConveyDirection = Vector2.right;
+        }
+        if (!manualControlSpeed) ConveySpeed = PlayerMovementScript.instance.playerStatsReference.moveSpeed + 1.0f;
+        else ConveySpeed = ManualConveySpeed;
+    }
+
+    public void ChangeConveyorBeltDirection(bool Changed)
+    {
+        if (Changed)
+        {
+            if (direction == Direction.LEFT) ConveyDirection = Vector2.right;
+            else ConveyDirection = Vector2.left;
+        }
+        else
+        {
+            if (direction == Direction.LEFT) ConveyDirection = Vector2.left;
+            else ConveyDirection = Vector2.right;
+        }
 
         if (!manualControlSpeed) ConveySpeed = PlayerMovementScript.instance.playerStatsReference.moveSpeed + 1.0f;
         else ConveySpeed = ManualConveySpeed;
+    }
+    void Update()
+    {
+        if (!enableConnection) return;
+        ChangeConveyorBeltDirection(obs_PressurePlate.Activated);
+
     }
 
     protected override void OnCollisionEnter2D(Collision2D other)
@@ -43,8 +74,8 @@ public class Obs_Conveyor : Obstacles
             {
                 RaycastHit2D hit = Physics2D.Raycast
                 (
-                new Vector2(transform.position.x - transform.localScale.x / 2, transform.position.y + transform.localScale.y),
-                Vector2.right,
+                new Vector2(transform.position.x - transform.localScale.x / 2, transform.localScale.y + transform.position.y),
+                transform.right,
                 transform.localScale.x,
                 InteractableLayers
                 );
@@ -60,7 +91,7 @@ public class Obs_Conveyor : Obstacles
             }
             else
             {
-                if (other.gameObject.layer == GameSceneManager.instance.PlayerLayerIndex||other.gameObject.layer == GameSceneManager.instance.CorpseLayerIndex)
+                if (other.gameObject.layer == GameSceneManager.instance.PlayerLayerIndex || other.gameObject.layer == GameSceneManager.instance.CorpseLayerIndex)
                 {
                     other.collider.gameObject.transform.position =
                     new Vector3
@@ -74,11 +105,11 @@ public class Obs_Conveyor : Obstacles
             return;
         }
         RaycastHit2D newUpperHit = Physics2D.Raycast(new Vector2(transform.position.x - transform.localScale.x / 2f, transform.position.y + transform.localScale.y),
-        Vector2.right,
+        transform.right,
         transform.localScale.x,
         newInteractableLayers);
         RaycastHit2D newLowerHit = Physics2D.Raycast(new Vector2(transform.position.x - transform.localScale.x / 2f, transform.position.y - transform.localScale.y),
-        Vector2.right,
+        transform.right,
         transform.localScale.x,
         newInteractableLayers);
 
@@ -200,7 +231,7 @@ public class Obs_Conveyor : Obstacles
     protected override void OnCollisionExit2D(Collision2D other)
     {
     }
-    
+
 
     protected override void OnTriggerEnter2D(Collider2D other)
     {
@@ -209,4 +240,5 @@ public class Obs_Conveyor : Obstacles
     protected override void OnTriggerExit2D(Collider2D other)
     {
     }
+
 }

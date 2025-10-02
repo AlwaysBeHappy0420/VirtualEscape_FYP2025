@@ -29,6 +29,11 @@ public class Obs_FlameThrowerBase : MonoBehaviour
 
     void Start()
     {
+        if (GameSceneManager.instance.eventInfo.enableChangeGravityDirection)
+        {
+            gameObject.AddComponent<IGE_MovingEvent>();
+        }
+
         _flame.gameObject.SetActive(StartActive);
         if (enableAutomation)
         {

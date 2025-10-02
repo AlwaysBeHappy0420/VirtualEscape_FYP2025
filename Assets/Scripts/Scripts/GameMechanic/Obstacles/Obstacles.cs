@@ -15,6 +15,14 @@ public abstract class Obstacles : MonoBehaviour
 
     protected abstract void OnTriggerExit2D(Collider2D other);
 
+    protected virtual void Start()
+    {
+        if (GameSceneManager.instance.eventInfo.enableChangeGravityDirection)
+        {
+            gameObject.AddComponent<IGE_MovingEvent>();
+        }
+    }
+
     protected void TriggerInGameEvent()
     {
         if (!gameObject.TryGetComponent<InGameEvents>(out InGameEvents component)) return;

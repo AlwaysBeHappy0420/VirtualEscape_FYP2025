@@ -4,7 +4,7 @@ using UnityEngine;
 public class Obs_PressurePlate : Obstacles
 {
     public bool _inverse = false;
-    private void Start()
+    protected override void Start()
     {
         Activated = _inverse;
     }

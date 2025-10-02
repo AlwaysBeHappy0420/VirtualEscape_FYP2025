@@ -9,6 +9,9 @@ public class Obs_Door : Obstacles
     [SerializeField, ShowIf("newLayersNeeded")] LayerMask _reverseNewLayers;
     [SerializeField, ShowIf("enableConnection")] Obs_PressurePlate obs_PressurePlate;
 
+    protected override void Start()
+    {
+    }
     void Update()
     {
         if (!enableConnection) return;

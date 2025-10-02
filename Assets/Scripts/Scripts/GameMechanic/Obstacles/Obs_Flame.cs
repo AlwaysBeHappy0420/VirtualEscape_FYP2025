@@ -4,6 +4,9 @@ using UnityEngine;
 
 public class Obs_Flame : Obstacles
 {
+    protected override void Start()
+    {
+    }
     protected override void OnCollisionEnter2D(Collision2D other)
     {
     }

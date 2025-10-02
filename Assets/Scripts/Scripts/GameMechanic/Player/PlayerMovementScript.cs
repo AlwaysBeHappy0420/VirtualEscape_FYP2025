@@ -97,7 +97,12 @@ public class PlayerMovementScript : MonoBehaviour
 
         void PlayerInput()
         {
-
+            if (GameSceneManager.instance.eventInfo.enableChangeGravityDirection)
+            {
+                rb.linearVelocityX = Input.GetAxisRaw("Horizontal") * playerStatsReference.moveSpeed;
+                rb.linearVelocityY = Input.GetAxisRaw("Vertical") * playerStatsReference.moveSpeed;
+                return;
+            }
             rb.linearVelocityX = Input.GetAxisRaw("Horizontal") * playerStatsReference.moveSpeed;
             ResetGravity();
             InstantFallFunc();
