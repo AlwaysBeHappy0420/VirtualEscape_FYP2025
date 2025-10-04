@@ -129,6 +129,7 @@ MonoBehaviour:
   eventInfo: {fileID: 480146214609650630}
   cameraManager: {fileID: 7247965450993360330}
   gameSettingsSO: {fileID: 11400000, guid: 611b7e2cde75a584385136169298a783, type: 2}
+  PausedAction: 0
   PlayerGroundList: []
   CorpseList: []
   CameraFollow: 1
@@ -144,6 +145,9 @@ MonoBehaviour:
   PlayerLayer:
     serializedVersion: 2
     m_Bits: 64
+  SpikeLayer:
+    serializedVersion: 2
+    m_Bits: 1024
   rough: {fileID: 6200000, guid: 52e464306f46651418a8476f9ad35d0a, type: 2}
   slippery: {fileID: 6200000, guid: 94b718bb829fd0043ad9bbce5348fc3d, type: 2}
   playerRough: {fileID: 6200000, guid: a79a7edd78db1f74caae2d6f081562dc, type: 2}
@@ -164,7 +168,9 @@ MonoBehaviour:
   EventsList: 
   enableChangeCorpseLimit: 0
   enableCorpseTimeLimit: 0
+  enableChangeGravityDirection: 0
   newCorpseLimit: 1
+  newGravityDirection: 0
   corpseTimeLimit: 5
 --- !u!114 &2982344298741600131
 MonoBehaviour:

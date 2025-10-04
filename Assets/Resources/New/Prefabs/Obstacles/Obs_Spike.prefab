@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4178560377413775851}
   - component: {fileID: 4353943904746250358}
   - component: {fileID: 1592474601760369271}
-  m_Layer: 9
+  m_Layer: 10
   m_Name: Obs_Spike
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -152,4 +152,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Activated: 0
   Destroyable: 0
-  _instantLockCorpse: 0
+  _lockCorpse: 0

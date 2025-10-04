@@ -20,7 +20,7 @@ public class Corpse : MonoBehaviour
         if (GameSceneManager.instance.stageInfo.CorpseMovable) MovableEvent();
         else
         {
-            GetComponent<Collider2D>().excludeLayers = GameSceneManager.instance.ObstacleLayer;
+            GetComponent<Collider2D>().excludeLayers = GameSceneManager.instance.SpikeLayer;
             GetComponent<Rigidbody2D>().AddTorque(1, ForceMode2D.Impulse);
             if (!_instantLock) Invoke("FreezeRigidBody", 1.5f);
             else FreezeRigidBody();

@@ -10,7 +10,7 @@ public class IGE_CircleBigBoss : InGameEvents
     [SerializeField, ShowIf("enableSpawning")] bool enableMultipleObjects = false;
     [SerializeField, ShowIf("enableSpawning")] float _gapToSpawn = 5.0f;
     [SerializeField, ShowIf("enableSpawning")] float _timeOutLimit = 10.0f;
-    private GameObject _currentObject;
+    public GameObject _currentObject;
     private float _currentObjY;
 
     void OnValidate()
@@ -30,17 +30,29 @@ public class IGE_CircleBigBoss : InGameEvents
     void Start()
     {
         GameEventsManager.StartListening(_currentEventName, SpawnObject);
-        _currentObject = Instantiate(_objectPrefab, transform);
+        //GameEventsManager.TriggerEvent(_currentEventName);
+        //StartCoroutine(SpawnObjectChecker());
+    }
+
+    void OnEnable()
+    {
         StartCoroutine(SpawnObjectChecker());
+    }
+
+    void OnDisable()
+    {
+        Destroy(_currentObject);
     }
 
     void SpawnObject(object o)
     {
         _currentObject = Instantiate(_objectPrefab, transform);
+        _currentObject.transform.SetParent(null);
     }
 
     IEnumerator SpawnObjectChecker()
     {
+        SpawnObject(null);
         float _timeOut = 0.0f;
         while (_triggered)
         {
@@ -56,8 +68,7 @@ public class IGE_CircleBigBoss : InGameEvents
                         _timeOut = 0.0f;
                     }
                 }
-
-                if (_currentObject == null)
+                else
                 {
                     yield return Wait(_gapToSpawn);
                     GameEventsManager.TriggerEvent(_currentEventName);
@@ -72,7 +83,7 @@ public class IGE_CircleBigBoss : InGameEvents
                     _timeOut = 0.0f;
                 }
             }
-            yield return new WaitForEndOfFrame();
+            yield return null;
         }
     }
 

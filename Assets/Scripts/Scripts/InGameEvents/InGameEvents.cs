@@ -11,6 +11,7 @@ public class InGameEvents : MonoBehaviour
 
     [Header("ToggleOnOff Closed Ground Setting")]
     [SerializeField, ShowIf("enableToggleClosedGround")] GameObject _closedGround;
+    [SerializeField, ShowIf("enableToggleClosedGround")] bool DestroyIt = false;
 
     [Header("FlameController Settings")]
     [SerializeField, ShowIf("enableToggleFlameController")] GameObject OpenedObject;
@@ -97,7 +98,26 @@ public class InGameEvents : MonoBehaviour
     }
     void ToggleClosedGroundOnOff(object o)
     {
-        if (_triggered)
-            _closedGround.SetActive(!_closedGround.activeSelf);
+        if (_closedGround == null)
+        {
+            Destroy(this);
+            return;
+        }
+        if (!DestroyIt)
+            {
+                if (_triggered)
+                    _closedGround.SetActive(!_closedGround.activeSelf);
+            }
+            else
+            {
+
+                if (!_triggered) return;
+
+                if (_closedGround.TryGetComponent<IGE_CircleBigBoss>(out IGE_CircleBigBoss component))
+                {
+                    Destroy(component._currentObject);
+                }
+                Destroy(_closedGround);
+            }
     }
 }

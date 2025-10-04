@@ -48,7 +48,6 @@ public class PlayerMovementScript : MonoBehaviour
 
     private void Start()
     {
-        jumpTimesCounts = playerStatsReference.jumpTimesCounts;
         GravityScale = playerStatsReference.GravityScale;
     }
     void Update()
@@ -60,9 +59,22 @@ public class PlayerMovementScript : MonoBehaviour
 
         void CheckCondition()
         {
+            // if (Physics2D.Raycast(transform.position, Vector2.down, Collider.size.y / 2 + 0.01f, GameSceneManager.instance.GroundLayerIndex) ||
+            // Physics2D.Raycast(transform.position, Vector2.down, Collider.size.y / 2 + 0.01f, GameSceneManager.instance.CorpseLayerIndex) ||
+            // Physics2D.Raycast(transform.position, Vector2.down, Collider.size.y / 2 + 0.01f, GameSceneManager.instance.ObstacleLayerIndex))
+            // {
+            //     OnGround = true;
+            //     coyoteJump = false;
+            //     fallingTimeFromPlatform = 0;
+            //     if (!DoubleJumpEnabled) jumpTimesCounts = 1;
+            //     else jumpTimesCounts = 2;
+            //     //fix your camera smooth then set this setplayer ground list again by Lee 10/Sept/2025
+            //     //GameSceneManager.instance.SetPlayerGroundList(collision.collider.gameObject);
+
+            // }
             if (!GetIfPlayerTouchingLayer(GameSceneManager.instance.GroundLayer)
-            && !GetIfPlayerTouchingLayer(GameSceneManager.instance.CorpseLayer)
-            && !GetIfPlayerTouchingLayer(GameSceneManager.instance.ObstacleLayer))
+                && !GetIfPlayerTouchingLayer(GameSceneManager.instance.CorpseLayer)
+                && !GetIfPlayerTouchingLayer(GameSceneManager.instance.ObstacleLayer))
             {
                 OnGround = false;
                 fallingTimeFromPlatform += Time.deltaTime;
@@ -243,27 +255,27 @@ public class PlayerMovementScript : MonoBehaviour
         {
 
             if (IsFalling)
+            {
+                rb.gravityScale = CheckForGroundDistance();
+                RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.down, playerStatsReference.detectDistance * 0.1f, GameSceneManager.instance.GroundLayer);
+                if (!hit)
                 {
-                    rb.gravityScale = CheckForGroundDistance();
-                    RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.down, playerStatsReference.detectDistance * 0.1f, GameSceneManager.instance.GroundLayer);
-                    if (!hit)
+                    if (!playerStatsReference.CoyoteTime_Enabled) return;
+                    if (!Input.GetKey(NormalJump)) return;
+
+
+                    if (fallingTimeFromPlatform <= playerStatsReference.coyoteTime)
                     {
-                        if (!playerStatsReference.CoyoteTime_Enabled) return;
-                        if (!Input.GetKey(NormalJump)) return;
-
-
-                        if (fallingTimeFromPlatform <= playerStatsReference.coyoteTime)
-                        {
-                            Coyote_JumpAction();
-                        }
-
-                        return;
+                        Coyote_JumpAction();
                     }
-                    if (Input.GetKey(NormalJump) && !JumpActionOnHold)
-                    {
-                        StartCoroutine(Hold_JumpAction());
-                    }
+
+                    return;
                 }
+                if (Input.GetKey(NormalJump) && !JumpActionOnHold)
+                {
+                    StartCoroutine(Hold_JumpAction());
+                }
+            }
 
             if (IsJumpingUp)
             {
@@ -348,7 +360,7 @@ public class PlayerMovementScript : MonoBehaviour
 
         }
     }
-    
+
     void OnCollisionEnter2D(Collision2D collision)
     {
 
@@ -461,5 +473,10 @@ public class PlayerMovementScript : MonoBehaviour
     public bool GetIfPlayerTouchingLayer(LayerMask layer)
     {
         return Collider.IsTouchingLayers(layer);
+    }
+
+    void OnDrawGizmos()
+    {
+        Debug.DrawRay(transform.position,Vector2.down, Color.red);
     }
 }
