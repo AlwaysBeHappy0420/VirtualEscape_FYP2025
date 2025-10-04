@@ -8,6 +8,8 @@ public class IGE_CircleBigBoss : InGameEvents
     [HideInInspector] public bool enableSpawning = false;
     [SerializeField, ShowIf("enableSpawning")] GameObject _objectPrefab;
     [SerializeField, ShowIf("enableSpawning")] bool enableMultipleObjects = false;
+    [SerializeField, ShowIf("enableSpawning")] bool enableFirstSpawn = true;
+    [SerializeField, ShowIf("enableSpawning")] bool dontDestroyObject = true;
     [SerializeField, ShowIf("enableSpawning")] float _gapToSpawn = 5.0f;
     [SerializeField, ShowIf("enableSpawning")] float _timeOutLimit = 10.0f;
     public GameObject _currentObject;
@@ -41,7 +43,7 @@ public class IGE_CircleBigBoss : InGameEvents
 
     void OnDisable()
     {
-        Destroy(_currentObject);
+        if(!dontDestroyObject)Destroy(_currentObject);
     }
 
     void SpawnObject(object o)
@@ -52,7 +54,11 @@ public class IGE_CircleBigBoss : InGameEvents
 
     IEnumerator SpawnObjectChecker()
     {
-        SpawnObject(null);
+        if (enableFirstSpawn)
+        {
+            if(_currentObject == null)
+            SpawnObject(null);
+        }
         float _timeOut = 0.0f;
         while (_triggered)
         {

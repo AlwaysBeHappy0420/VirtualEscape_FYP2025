@@ -133,11 +133,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6602167856990838475, guid: 60720627d12149545a3b2f9643106b07, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -15.53
+      value: -13.99
       objectReference: {fileID: 0}
     - target: {fileID: 6602167856990838475, guid: 60720627d12149545a3b2f9643106b07, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.31
+      value: 0.87
       objectReference: {fileID: 0}
     - target: {fileID: 6602167856990838475, guid: 60720627d12149545a3b2f9643106b07, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1750,7 +1750,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3459318293806137033, guid: 45d6067397581f743a24437b6b82499d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.43
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 3459318293806137033, guid: 45d6067397581f743a24437b6b82499d, type: 3}
       propertyPath: m_LocalPosition.y
@@ -7057,7 +7057,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3459318293806137033, guid: 45d6067397581f743a24437b6b82499d, type: 3}
       propertyPath: m_LocalScale.x
-      value: 8.2275095
+      value: 8.72116
       objectReference: {fileID: 0}
     - target: {fileID: 3459318293806137033, guid: 45d6067397581f743a24437b6b82499d, type: 3}
       propertyPath: m_LocalScale.y
@@ -7065,7 +7065,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3459318293806137033, guid: 45d6067397581f743a24437b6b82499d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -8.38
+      value: -8.47
       objectReference: {fileID: 0}
     - target: {fileID: 3459318293806137033, guid: 45d6067397581f743a24437b6b82499d, type: 3}
       propertyPath: m_LocalPosition.y
@@ -7203,6 +7203,7 @@ MonoBehaviour:
   enableToggleClosedGround: 1
   enableToggleFlameController: 0
   _closedGround: {fileID: 721289965}
+  DestroyIt: 0
   OpenedObject: {fileID: 0}
   _activeStatus: 0
   _converyorAsWell: 0
@@ -7224,6 +7225,7 @@ MonoBehaviour:
   enableToggleClosedGround: 1
   enableToggleFlameController: 0
   _closedGround: {fileID: 1361781719}
+  DestroyIt: 0
   OpenedObject: {fileID: 0}
   _activeStatus: 0
   _converyorAsWell: 0
@@ -8026,14 +8028,18 @@ MonoBehaviour:
   enableToggleClosedGround: 0
   enableToggleFlameController: 0
   _closedGround: {fileID: 0}
+  DestroyIt: 0
   OpenedObject: {fileID: 0}
   _activeStatus: 0
   _converyorAsWell: 0
   enableSpawning: 1
   _objectPrefab: {fileID: 593962926568848292, guid: a1500eb6755645f4c89968b0a7661b08, type: 3}
-  enableMultipleObjects: 1
-  _gapToSpawn: 3
+  enableMultipleObjects: 0
+  enableFirstSpawn: 1
+  dontDestroyObject: 1
+  _gapToSpawn: 5
   _timeOutLimit: 8
+  _currentObject: {fileID: 0}
 --- !u!1001 &2047255921
 PrefabInstance:
   m_ObjectHideFlags: 0
