@@ -11,6 +11,8 @@ public class GameSceneManager : MonoBehaviour
     public SettingsSO gameSettingsSO;
 
     [Header("Game Info")]
+    public bool GameStarted = false;
+    public bool GamePaused = false;
     public bool PausedAction = false;
 
     [Header("Camera Data")]
@@ -42,11 +44,8 @@ public class GameSceneManager : MonoBehaviour
     bool SmoothUpdateRequired = false;
 
 
-
     [Header("Game Events Name")]
     public const string _playerDeadEventName = "PlayerDead";
-
-
     public static GameSceneManager instance;
 
     private void Awake()
@@ -91,6 +90,8 @@ public class GameSceneManager : MonoBehaviour
     }
     private void Update()
     {
+        if (!GameStarted) return;
+        if (GamePaused) return;
         PlayerMovementScript.instance.enabled = !PausedAction;
 
         if (CorpseList.Count > 0)

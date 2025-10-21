@@ -1,0 +1,239 @@
+fileFormatVersion: 2
+guid: 13ede04d29cc94741bb709fe8d1f3be2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7567667463969753817
+    second: deco_0
+  - first:
+      213: -5485482186839263946
+    second: deco_1
+  - first:
+      213: -226474587388606735
+    second: deco_2
+  - first:
+      213: 2699819199210460450
+    second: deco_3
+  - first:
+      213: -6956232412470105342
+    second: deco_4
+  - first:
+      213: -8915229910982457068
+    second: deco_5
+  - first:
+      213: -610831215484108246
+    second: deco_6
+  - first:
+      213: -3707337709383864825
+    second: deco_7
+  - first:
+      213: -2867926194491759627
+    second: deco_8
+  - first:
+      213: 6310075732596040423
+    second: deco_9
+  - first:
+      213: 1287334107775463294
+    second: deco_10
+  - first:
+      213: 5034870625993195818
+    second: deco_11
+  - first:
+      213: -4208441367614402886
+    second: deco_12
+  - first:
+      213: -94377074752069212
+    second: deco_13
+  - first:
+      213: 8507551577113847453
+    second: deco_14
+  - first:
+      213: -314994709069516546
+    second: deco_15
+  - first:
+      213: -6642977869375479418
+    second: deco_16
+  - first:
+      213: -2400851548451668624
+    second: deco_17
+  - first:
+      213: 3009776414243907210
+    second: deco_18
+  - first:
+      213: -8666240637142408277
+    second: deco_19
+  - first:
+      213: -2440323561347109998
+    second: deco_20
+  - first:
+      213: -4496370261644269256
+    second: deco_21
+  - first:
+      213: -786883341488322325
+    second: deco_22
+  - first:
+      213: -5997677928069367173
+    second: deco_23
+  - first:
+      213: 5908264996646716967
+    second: deco_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: deco_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 96
+        height: 95
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 681e715e2d66fc3a0800000000000000
+      internalID: -6642977869375479418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8f210c83fa4462543beff7e384993dfe
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      deco_0: 7567667463969753817
+      deco_1: -5485482186839263946
+      deco_10: 1287334107775463294
+      deco_11: 5034870625993195818
+      deco_12: -4208441367614402886
+      deco_13: -94377074752069212
+      deco_14: 8507551577113847453
+      deco_15: -314994709069516546
+      deco_16: -6642977869375479418
+      deco_17: -2400851548451668624
+      deco_18: 3009776414243907210
+      deco_19: -8666240637142408277
+      deco_2: -226474587388606735
+      deco_20: -2440323561347109998
+      deco_21: -4496370261644269256
+      deco_22: -786883341488322325
+      deco_23: -5997677928069367173
+      deco_24: 5908264996646716967
+      deco_3: 2699819199210460450
+      deco_4: -6956232412470105342
+      deco_5: -8915229910982457068
+      deco_6: -610831215484108246
+      deco_7: -3707337709383864825
+      deco_8: -2867926194491759627
+      deco_9: 6310075732596040423
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

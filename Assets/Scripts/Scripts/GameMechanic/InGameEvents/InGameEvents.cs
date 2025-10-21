@@ -5,6 +5,7 @@ public class InGameEvents : MonoBehaviour
 {
     [HideInInspector] public string _currentEventName;
     public FunctionSelected func;
+    public string newName = null;
     [HideInInspector] public bool _triggered = true;
     [HideInInspector] public bool enableToggleClosedGround = false;
     [HideInInspector] public bool enableToggleFlameController = false;
@@ -12,6 +13,8 @@ public class InGameEvents : MonoBehaviour
     [Header("ToggleOnOff Closed Ground Setting")]
     [SerializeField, ShowIf("enableToggleClosedGround")] GameObject _closedGround;
     [SerializeField, ShowIf("enableToggleClosedGround")] bool DestroyIt = false;
+    [SerializeField, ShowIf("enableToggleClosedGround")] bool DestroyThis = false;
+
 
     [Header("FlameController Settings")]
     [SerializeField, ShowIf("enableToggleFlameController")] GameObject OpenedObject;
@@ -19,10 +22,10 @@ public class InGameEvents : MonoBehaviour
     [SerializeField, ShowIf("enableToggleFlameController")] bool _converyorAsWell = false;
 
 
-    protected const string ToggleClosedGroundEventName = "ToggleClosedGround";
-    protected const string SpawnObjectEventName = "SpawnCircleBoss";
-    protected const string FlameControllerEventName = "FlameController";
-    protected const string RemoveAllCorpsesEventName = "RemoveAllCorpse";
+    protected string ToggleClosedGroundEventName = "ToggleClosedGround";
+    protected string SpawnObjectEventName = "SpawnCircleBoss";
+    protected string FlameControllerEventName = "FlameController";
+    protected string RemoveAllCorpsesEventName = "RemoveAllCorpse";
 
     public enum FunctionSelected
     {
@@ -55,10 +58,20 @@ public class InGameEvents : MonoBehaviour
     }
     void Start()
     {
-        if (func == FunctionSelected.RemoveAllCorpses) GameEventsManager.StartListening(_currentEventName, RemoveAllCorpses);
-        else if (func == FunctionSelected.FlameController)  GameEventsManager.StartListening(_currentEventName, ToggleFlameController);
-        else if (func == FunctionSelected.ToggleOnOffStatus)  GameEventsManager.StartListening(_currentEventName, ToggleClosedGroundOnOff);
-        
+
+
+        if (newName != null)
+        {
+            if (func == FunctionSelected.RemoveAllCorpses) GameEventsManager.StartListening(newName, RemoveAllCorpses);
+            else if (func == FunctionSelected.FlameController) GameEventsManager.StartListening(newName, ToggleFlameController);
+            else if (func == FunctionSelected.ToggleOnOffStatus) GameEventsManager.StartListening(newName, ToggleClosedGroundOnOff);
+        }
+        else
+        {
+            if (func == FunctionSelected.RemoveAllCorpses) GameEventsManager.StartListening(_currentEventName, RemoveAllCorpses);
+            else if (func == FunctionSelected.FlameController) GameEventsManager.StartListening(_currentEventName, ToggleFlameController);
+            else if (func == FunctionSelected.ToggleOnOffStatus) GameEventsManager.StartListening(_currentEventName, ToggleClosedGroundOnOff);
+        }
     }
 
     void OnDestroy()
@@ -104,20 +117,25 @@ public class InGameEvents : MonoBehaviour
             return;
         }
         if (!DestroyIt)
-            {
-                if (_triggered)
-                    _closedGround.SetActive(!_closedGround.activeSelf);
-            }
-            else
-            {
+        {
+            if (_triggered)
+                _closedGround.SetActive(!_closedGround.activeSelf);
+        }
+        else
+        {
 
-                if (!_triggered) return;
+            if (!_triggered) return;
 
-                if (_closedGround.TryGetComponent<IGE_CircleBigBoss>(out IGE_CircleBigBoss component))
-                {
-                    Destroy(component._currentObject);
-                }
-                Destroy(_closedGround);
+            if (_closedGround.TryGetComponent<IGE_CircleBigBoss>(out IGE_CircleBigBoss component))
+            {
+                Destroy(component._currentObject);
             }
+            Destroy(_closedGround);
+        }
+
+        if (DestroyThis)
+        {
+            Destroy(this);
+        }
     }
 }

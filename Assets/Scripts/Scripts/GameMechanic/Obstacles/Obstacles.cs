@@ -26,7 +26,13 @@ public abstract class Obstacles : MonoBehaviour
     protected void TriggerInGameEvent()
     {
         if (!gameObject.TryGetComponent<InGameEvents>(out InGameEvents component)) return;
-        GameEventsManager.TriggerEvent(component._currentEventName);
+        foreach (InGameEvents IGEcomponent in gameObject.GetComponents<InGameEvents>())
+        {
+            if (IGEcomponent.newName != null) GameEventsManager.TriggerEvent(IGEcomponent.newName);
+            else GameEventsManager.TriggerEvent(IGEcomponent._currentEventName);
+            
+        }
+
     }
     
 }

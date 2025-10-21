@@ -9,8 +9,7 @@ TagManager:
   - Camera
   - SlopeGround
   - Flame
-  - RandomStart
-  - RandomEnd
+  - MainCanvas
   layers:
   - Default
   - TransparentFX

@@ -3,15 +3,35 @@ using UnityEngine.SceneManagement;
 
 public class InputManager : MonoBehaviour
 {
+    private GameObject CurrentShownGameObject;
     void Update()
     {
-        if (Input.GetKey(KeyCode.R))
+        if (!GameSceneManager.instance.GameStarted) return;
+
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            GameSceneManager.instance.GamePaused = !GameSceneManager.instance.GamePaused;
+            if (GameSceneManager.instance.GamePaused)
+            {
+                CurrentShownGameObject = Instantiate(Resources.Load<GameObject>("New/Prefabs/UIs/PauseWindow"), GameObject.FindGameObjectWithTag("MainCanvas").transform);
+                return;
+            }
+
+            if (CurrentShownGameObject != null)
+            {
+                Destroy(CurrentShownGameObject);
+            }
+        }
+
+        
+
+        if (Input.GetKeyDown(KeyCode.R))
         {
             PlayerMovementScript.instance.RefreshPlayerSetting();
             GameSceneManager.instance.RefreshSceneSetting();
             Debug.Log("All settings have been refreshed");
         }
-        if (Input.GetKey(KeyCode.Q))
+        if (Input.GetKeyDown(KeyCode.Q))
         {
             PlayerMovementScript.instance.transform.position = SaveSystem.GetData(SceneManager.GetActiveScene().name).SavedPosition;
             foreach (GameObject corpse in GameSceneManager.instance.CorpseList)

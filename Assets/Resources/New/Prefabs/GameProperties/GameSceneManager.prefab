@@ -89,6 +89,7 @@ GameObject:
   - component: {fileID: 2982344298741600131}
   - component: {fileID: 7247965450993360330}
   - component: {fileID: 1171131745048407042}
+  - component: {fileID: 203289178386467632}
   m_Layer: 0
   m_Name: GameSceneManager
   m_TagString: Untagged
@@ -129,6 +130,7 @@ MonoBehaviour:
   eventInfo: {fileID: 480146214609650630}
   cameraManager: {fileID: 7247965450993360330}
   gameSettingsSO: {fileID: 11400000, guid: 611b7e2cde75a584385136169298a783, type: 2}
+  GameStarted: 0
   PausedAction: 0
   PlayerGroundList: []
   CorpseList: []
@@ -220,3 +222,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce5733d1efc449e43b56b9036b3643c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &203289178386467632
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8822602487983596452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975fc8f7b618fcf40b306b877039a65e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameDirector
+  Sequences:
+  - {fileID: 11400000, guid: 2cc323bf2f6a37d468eba9a8f6b0b280, type: 2}

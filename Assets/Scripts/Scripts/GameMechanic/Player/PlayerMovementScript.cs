@@ -52,6 +52,8 @@ public class PlayerMovementScript : MonoBehaviour
     }
     void Update()
     {
+        if (!GameSceneManager.instance.GameStarted) return;
+        if (GameSceneManager.instance.GamePaused) return;
         CheckCondition();
         PlayerInput();
         AnimatorInput();
