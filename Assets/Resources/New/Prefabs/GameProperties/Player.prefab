@@ -182,8 +182,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 0.5, y: 1}
+  m_Offset: {x: 0, y: -0.1}
+  m_Size: {x: 0.25, y: 0.75}
   m_Direction: 0
 --- !u!50 &3652727045409346046
 Rigidbody2D:
@@ -233,11 +233,10 @@ MonoBehaviour:
   jumpTimesCounts: 1
   GravityScale: 2.5
   Margin: 0.5
+  GroundDetectMargin: 2.05
   OnGround: 0
   IsJumpingUp: 0
   IsFalling: 0
   IsRunning: 0
   JumpActionOnHold: 0
   coyoteJump: 0
-  animationPlaying: 0
-  CorpsePrefab: {fileID: 6162407956153843369, guid: 0e1e80ff8655bf645adc26b3a2af5500, type: 3}

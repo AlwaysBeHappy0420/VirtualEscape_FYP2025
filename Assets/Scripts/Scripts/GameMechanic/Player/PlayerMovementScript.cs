@@ -476,9 +476,4 @@ public class PlayerMovementScript : MonoBehaviour
     {
         return Collider.IsTouchingLayers(layer);
     }
-
-    void OnDrawGizmos()
-    {
-        Debug.DrawRay(transform.position,Vector2.down, Color.red);
-    }
 }

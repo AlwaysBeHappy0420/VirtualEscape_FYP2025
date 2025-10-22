@@ -70,7 +70,6 @@ public class IGE_CircleBigBoss : InGameEvents
                     _currentObjY = _currentObject.transform.position.y;
                     if (_currentObjY <= -20 || _timeOut >= _timeOutLimit)
                     {
-                        Destroy(_currentObject);
                         _timeOut = 0.0f;
                     }
                 }

@@ -5,8 +5,8 @@ public class Obs_Door : Obstacles
 {
     [SerializeField] bool enableConnection = false;
     [SerializeField] bool newLayersNeeded = false;
-    [SerializeField, ShowIf("newLayersNeeded")] LayerMask _newLayers;
-    [SerializeField, ShowIf("newLayersNeeded")] LayerMask _reverseNewLayers;
+    [SerializeField, ShowIf("newLayersNeeded")] LayerMask _newActivatedLayers;
+    [SerializeField, ShowIf("newLayersNeeded")] LayerMask _newPassableLayers;
     [SerializeField, ShowIf("enableConnection")] Obs_PressurePlate obs_PressurePlate;
 
     protected override void Start()
@@ -31,12 +31,12 @@ public class Obs_Door : Obstacles
         {
             if (obs_PressurePlate.Activated)
             {
-                GetComponent<Collider2D>().excludeLayers = _newLayers;
+                GetComponent<Collider2D>().excludeLayers = _newActivatedLayers;
                 //play open animation with collider attached
             }
             else
             {
-                GetComponent<Collider2D>().excludeLayers = _reverseNewLayers;
+                GetComponent<Collider2D>().excludeLayers = _newPassableLayers;
             }
         }
     }
