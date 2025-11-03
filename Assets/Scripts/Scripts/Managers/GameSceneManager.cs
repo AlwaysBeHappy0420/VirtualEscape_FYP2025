@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -178,11 +179,8 @@ public class GameSceneManager : MonoBehaviour
         yield return new WaitForEndOfFrame();
         SetCorpseList(corpse);
         PreviewRespawnAnimation();
-        //set animator to respawn or play respawn animation
 
-        yield return new WaitUntil(() => GetAnimationDone());
-
-        PreviewDone();
+        yield return PreviewDone();
         if (corpse == null) yield break;
         corpse.SetActive(true);
 
@@ -196,13 +194,26 @@ public class GameSceneManager : MonoBehaviour
         void PreviewRespawnAnimation()
         {
             PlayerMovementScript.instance.GetComponentInChildren<SpriteRenderer>().enabled = false;
+            PlayerMovementScript.instance.GetComponentInChildren<Rigidbody2D>().simulated = false;
             PlayerMovementScript.instance.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
             PlayerMovementScript.instance.transform.position = SaveSystem.GetData(SceneManager.GetActiveScene().name).SavedPosition;
         }
-        void PreviewDone()
+        IEnumerator PreviewDone()
         {
+            GameObject portal = Instantiate(Resources.Load<GameObject>("New/Prefabs/Animations/RespawnPortal"), PlayerMovementScript.instance.transform);
+            portal.transform.SetParent(null);
+            Animator animator = portal.GetComponentInChildren<Animator>();
+
+            yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).normalizedTime > 0.95f);
             PlayerMovementScript.instance.GetComponentInChildren<SpriteRenderer>().enabled = true;
+            PlayerMovementScript.instance.GetComponentInChildren<Rigidbody2D>().simulated = true;
+            yield return new WaitForSeconds(0.5f);
+            animator.SetTrigger("Stop");
+            yield return new WaitForSeconds(0.5f);
+            Destroy(portal);
         }
+    
+
     }
 
     public void RefreshSceneSetting()

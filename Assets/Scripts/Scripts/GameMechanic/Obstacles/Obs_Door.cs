@@ -3,17 +3,37 @@ using UnityEngine;
 
 public class Obs_Door : Obstacles
 {
+    [SerializeField] Sprite OpenedDoor;
+    [SerializeField] Sprite ClosedDoor;
+    SpriteRenderer spriteRenderer;
+    Animator animator;
     [SerializeField] bool enableConnection = false;
     [SerializeField] bool newLayersNeeded = false;
     [SerializeField, ShowIf("newLayersNeeded")] LayerMask _newActivatedLayers;
     [SerializeField, ShowIf("newLayersNeeded")] LayerMask _newPassableLayers;
     [SerializeField, ShowIf("enableConnection")] Obs_PressurePlate obs_PressurePlate;
 
+    void Awake()
+    {
+        animator = GetComponent<Animator>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+    }
     protected override void Start()
     {
+        
     }
     void Update()
     {
+        if (Input.GetKeyDown(KeyCode.O))
+        {
+            animator.SetBool("Open", true);
+                            spriteRenderer.sprite = OpenedDoor;
+        }
+        if(Input.GetKeyDown(KeyCode.C))
+        {
+            animator.SetBool("Open", false);
+                            spriteRenderer.sprite = ClosedDoor;
+        }
         if (!enableConnection) return;
         if (!newLayersNeeded)
         {
@@ -21,10 +41,15 @@ public class Obs_Door : Obstacles
             {
                 GetComponent<Collider2D>().excludeLayers = GameSceneManager.instance.PlayerLayer;
                 //play open animation with collider attached
+                animator.SetBool("Open", true);
+                spriteRenderer.sprite = OpenedDoor;
+
             }
             else
             {
                 GetComponent<Collider2D>().excludeLayers = 0;
+                animator.SetBool("Open", false);
+                spriteRenderer.sprite = ClosedDoor;
             }
         }
         else

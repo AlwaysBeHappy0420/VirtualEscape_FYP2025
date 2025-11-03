@@ -171,6 +171,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Obs_Spike
   Activated: 0
   Destroyable: 0
+  Saw: 1
+  spikeParent: 0
+  spriteList: []
   _lockCorpse: 0
 --- !u!114 &-3222501405842928709
 MonoBehaviour:

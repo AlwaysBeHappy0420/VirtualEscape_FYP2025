@@ -24,7 +24,6 @@ public class PlayerMovementScript : MonoBehaviour
     [SerializeField] int jumpTimesCounts = 1;
     [SerializeField] float GravityScale = 7.5f;
     [SerializeField] float Margin = 0.1f;
-    [SerializeField] float GroundDetectMargin = 2.05f;
 
     [Header("Conditions")]
     [SerializeField] bool OnGround = false;
@@ -369,42 +368,26 @@ public class PlayerMovementScript : MonoBehaviour
         switch (collision.collider.gameObject.layer)
         {
             case int n when n == GameSceneManager.instance.GroundLayerIndex:
-                GroundCheckFunction(n);
+                GroundCheckFunction();
                 break;
             case int n when n == GameSceneManager.instance.ObstacleLayerIndex:
-                GroundCheckFunction(n);
+                GroundCheckFunction();
                 break;
             case int n when n == GameSceneManager.instance.CorpseLayerIndex:
-                GroundCheckFunction(n);
+                GroundCheckFunction();
                 break;
         }
 
-        void GroundCheckFunction(int layerIndex)
+        void GroundCheckFunction()
         {
+            OnGround = true;
+            coyoteJump = false;
+            fallingTimeFromPlatform = 0;
+            if (!DoubleJumpEnabled) jumpTimesCounts = 1;
+            else jumpTimesCounts = 2;
+            //fix your camera smooth then set this setplayer ground list again by Lee 10/Sept/2025
+            //GameSceneMaager.instance.SetPlayerGroundList(collision.collider.gameObject);
 
-            RaycastHit2D _slopeHit = Physics2D.Raycast(transform.position, Vector2.down, playerStatsReference.detectDistance * 5, GameSceneManager.instance.GroundLayer);
-            float newGroundDetectMargin = GroundDetectMargin;
-            if (_slopeHit)
-            {
-                if (_slopeHit.collider.CompareTag("SlopeGround")) newGroundDetectMargin = 3f;
-                else newGroundDetectMargin = GroundDetectMargin;
-            }
-            foreach (ContactPoint2D contact in collision.contacts)
-            {
-                Vector2 contactPoint = contact.point;
-                if (contactPoint.y > transform.position.y - Collider.size.y / newGroundDetectMargin)
-                {
-                    continue;
-                }
-
-                OnGround = true;
-                coyoteJump = false;
-                fallingTimeFromPlatform = 0;
-                if (!DoubleJumpEnabled) jumpTimesCounts = 1;
-                else jumpTimesCounts = 2;
-                //fix your camera smooth then set this setplayer ground list again by Lee 10/Sept/2025
-                //GameSceneManager.instance.SetPlayerGroundList(collision.collider.gameObject);
-            }
         }
     }
 
@@ -413,42 +396,23 @@ public class PlayerMovementScript : MonoBehaviour
         switch (collision.collider.gameObject.layer)
         {
             case int n when n == GameSceneManager.instance.GroundLayerIndex:
-                GroundCheckFunction(n);
+                GroundCheckFunction();
                 break;
             case int n when n == GameSceneManager.instance.ObstacleLayerIndex:
-                GroundCheckFunction(n);
+                GroundCheckFunction();
                 break;
             case int n when n == GameSceneManager.instance.CorpseLayerIndex:
-                GroundCheckFunction(n);
+                GroundCheckFunction();
                 break;
         }
 
-        void GroundCheckFunction(int layerIndex)
+        void GroundCheckFunction()
         {
-            RaycastHit2D _slopeHit = Physics2D.Raycast(transform.position, Vector2.down, playerStatsReference.detectDistance * 5, GameSceneManager.instance.GroundLayer);
-            float newGroundDetectMargin = GroundDetectMargin;
-            if (_slopeHit)
-            {
-                if (_slopeHit.collider.gameObject.CompareTag("SlopeGround"))
-                {
-                    newGroundDetectMargin = 3.0f;
-                }
-                else newGroundDetectMargin = GroundDetectMargin;
-            }
-            foreach (ContactPoint2D contact in collision.contacts)
-            {
-                Vector2 contactPoint = contact.point;
-                if (contactPoint.y > transform.position.y - Collider.size.y / newGroundDetectMargin)
-                {
-                    continue;
-                }
-
                 OnGround = true;
                 if (!DoubleJumpEnabled) jumpTimesCounts = 1;
                 else jumpTimesCounts = 2;
                 //fix your camera smooth then set this setplayer ground list again by Lee 10/Sept/2025
                 //GameSceneManager.instance.SetPlayerGroundList(collision.collider.gameObject);
-            }
         }
     }
     public void RefreshPlayerSetting()
