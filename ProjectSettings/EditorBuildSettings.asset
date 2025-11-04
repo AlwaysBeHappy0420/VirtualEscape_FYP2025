@@ -6,14 +6,11 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/OldScenes/MainMenu.unity
-    guid: 445845a2eb384c34f8b19c67a59b909f
+    path: Assets/Scenes/NewScenes/UI_Scenes/LoadingScene.unity
+    guid: cbcefb57cef03814e88b9f7545032414
   - enabled: 1
-    path: Assets/Scenes/OldScenes/Tutorial_New Tiles.unity
-    guid: deb11bcc9ea24d8448627eb7f1dad4a6
-  - enabled: 1
-    path: Assets/Scenes/OldScenes/Level1_NewTiles.unity
-    guid: 30d816442aeab1b4893e18bc596e6372
+    path: Assets/Scenes/NewScenes/Level1/Level1Stage1.unity
+    guid: 2cf5b9e08de538c42bc6de7658042012
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

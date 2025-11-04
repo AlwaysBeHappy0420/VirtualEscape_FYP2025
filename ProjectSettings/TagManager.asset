@@ -10,6 +10,7 @@ TagManager:
   - SlopeGround
   - Flame
   - MainCanvas
+  - BigBoss
   layers:
   - Default
   - TransparentFX

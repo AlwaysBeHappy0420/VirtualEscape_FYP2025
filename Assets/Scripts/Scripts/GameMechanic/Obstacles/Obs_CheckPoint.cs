@@ -17,8 +17,9 @@ public class Obs_CheckPoint : Obstacles
         spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
-    private void Update() 
+    private void Update()
     {
+        if (SaveSystem.GetData(SceneManager.GetActiveScene().name) == null) return;
         if(SaveSystem.GetData(SceneManager.GetActiveScene().name).SavedPosition != RespawnPoint.transform.position)
         {
             animator.SetBool("Work", false);

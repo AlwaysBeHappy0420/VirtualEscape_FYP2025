@@ -13,7 +13,7 @@ public class InputManager : MonoBehaviour
             GameSceneManager.instance.GamePaused = !GameSceneManager.instance.GamePaused;
             if (GameSceneManager.instance.GamePaused)
             {
-                CurrentShownGameObject = Instantiate(Resources.Load<GameObject>("New/Prefabs/UIs/PauseWindow"), GameObject.FindGameObjectWithTag("MainCanvas").transform);
+                CurrentShownGameObject = Instantiate(Resources.Load<GameObject>("New/Prefabs/UI_Prefabs/PauseWindow"), GameObject.FindGameObjectWithTag("MainCanvas").transform);
                 return;
             }
 

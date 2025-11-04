@@ -28,7 +28,11 @@ public static class SaveSystem
 
     public static SaveData GetData(string SaveKey)
     {
-        return savedDataDictionary[SaveKey];
+        if(savedDataDictionary[SaveKey] != null)
+        {
+            return savedDataDictionary[SaveKey];
+        }
+        return null;
     }
 
 }
