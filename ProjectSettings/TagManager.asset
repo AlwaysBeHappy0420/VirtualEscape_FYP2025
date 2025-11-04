@@ -45,11 +45,14 @@ TagManager:
   - 
   - 
   m_SortingLayers:
-  - name: BackGround2
-    uniqueID: 369587081
+  - name: Background3
+    uniqueID: 1337613289
     locked: 0
   - name: BackGround
     uniqueID: 2443500549
+    locked: 0
+  - name: BackGround2
+    uniqueID: 369587081
     locked: 0
   - name: Default
     uniqueID: 0
