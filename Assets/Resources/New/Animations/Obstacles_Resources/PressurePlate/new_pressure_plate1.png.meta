@@ -1,13 +1,10 @@
 fileFormatVersion: 2
-guid: 89bbd0dd932e342499c31d3b7ab8cfd3
+guid: fe66cb344beecb743b2ec7859e483655
 TextureImporter:
   internalIDToNameTable:
   - first:
       213: -4145418535246149106
     second: new_pressure_plate1_0
-  - first:
-      213: 5772402913768277572
-    second: new_pressure_plate1_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -54,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -108,8 +105,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 28
-        height: 5
+        width: 32
+        height: 6
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -120,28 +117,6 @@ TextureImporter:
       bones: []
       spriteID: e0a45593ec38876c0800000000000000
       internalID: -4145418535246149106
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: new_pressure_plate1_1
-      rect:
-        serializedVersion: 2
-        x: 26
-        y: 0
-        width: 6
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4468697ddd1bb1050800000000000000
-      internalID: 5772402913768277572
       vertices: []
       indices: 
       edges: []
@@ -161,7 +136,6 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       new_pressure_plate1_0: -4145418535246149106
-      new_pressure_plate1_1: 5772402913768277572
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

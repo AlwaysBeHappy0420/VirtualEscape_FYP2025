@@ -1,5 +1,6 @@
 using NaughtyAttributes;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 public class InGameEvents : MonoBehaviour
 {
@@ -14,6 +15,8 @@ public class InGameEvents : MonoBehaviour
     [SerializeField, ShowIf("enableToggleClosedGround")] GameObject _closedGround;
     [SerializeField, ShowIf("enableToggleClosedGround")] bool DestroyIt = false;
     [SerializeField, ShowIf("enableToggleClosedGround")] bool DestroyThis = false;
+    private AnimatedTile AnimatedClosingTile;
+    private AnimatedTile AnimatedOpeningTile;
 
 
     [Header("FlameController Settings")]
@@ -58,8 +61,8 @@ public class InGameEvents : MonoBehaviour
     }
     void Start()
     {
-
-
+        AnimatedClosingTile = Resources.Load<AnimatedTile>("New/TileSprite/Ruletiles/ClosingAnimatedTiles");
+        AnimatedOpeningTile = Resources.Load<AnimatedTile>("New/TileSprite/Ruletiles/OpeningAnimatedTile");
         if (newName != null)
         {
             if (func == FunctionSelected.RemoveAllCorpses) GameEventsManager.StartListening(newName, RemoveAllCorpses);
@@ -115,14 +118,8 @@ public class InGameEvents : MonoBehaviour
             Destroy(this);
             return;
         }
-        if (!DestroyIt)
+        if (DestroyIt)
         {
-            if (_triggered)
-                _closedGround.SetActive(!_closedGround.activeSelf);
-        }
-        else
-        {
-
             if (!_triggered) return;
 
             if (_closedGround.TryGetComponent<IGE_CircleBigBoss>(out IGE_CircleBigBoss component))
@@ -132,9 +129,30 @@ public class InGameEvents : MonoBehaviour
             Destroy(_closedGround);
         }
 
+        if (_closedGround.GetComponentInChildren<TilemapCollider2D>().enabled) TriggerAnimatedClosingTileMap();
+        else TriggerAnimatedOpeningTileMap();
+
         if (DestroyThis)
         {
             Destroy(this);
         }
+    }
+
+    void TriggerAnimatedClosingTileMap()
+    {
+        Tilemap tilemap = _closedGround.GetComponentInChildren<Tilemap>();
+        tilemap.SwapTile(AnimatedOpeningTile, AnimatedClosingTile);
+
+        tilemap.gameObject.GetComponent<TilemapCollider2D>().enabled = false;
+                tilemap.RefreshAllTiles();
+    }
+
+    void TriggerAnimatedOpeningTileMap()
+    {
+        Tilemap tilemap = _closedGround.GetComponentInChildren<Tilemap>();
+        tilemap.SwapTile(AnimatedClosingTile, AnimatedOpeningTile);
+
+        tilemap.gameObject.GetComponent<TilemapCollider2D>().enabled = true; ;
+                tilemap.RefreshAllTiles();
     }
 }

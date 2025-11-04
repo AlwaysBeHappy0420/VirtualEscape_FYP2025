@@ -4,6 +4,9 @@ using UnityEngine;
 public class Obs_PressurePlate : Obstacles
 {
     public bool _inverse = false;
+
+    [SerializeField] Sprite ActivatedSprite;
+    [SerializeField] Sprite Normal;
     protected override void Start()
     {
         Activated = _inverse;
@@ -22,6 +25,10 @@ public class Obs_PressurePlate : Obstacles
                 TriggerInGameEvent();
                 break;
         }
+        
+        if (Activated) GetComponent<SpriteRenderer>().sprite = ActivatedSprite;
+        else GetComponent<SpriteRenderer>().sprite = Normal;
+        
     }
 
     void OnCollisionStay2D(Collision2D other)
@@ -35,6 +42,9 @@ public class Obs_PressurePlate : Obstacles
                 Activated = !_inverse;
                 break;
         }
+        
+        if (Activated) GetComponent<SpriteRenderer>().sprite = ActivatedSprite;
+        else GetComponent<SpriteRenderer>().sprite = Normal;
     }
 
     protected override void OnCollisionExit2D(Collision2D other)
@@ -48,6 +58,9 @@ public class Obs_PressurePlate : Obstacles
                 Activated = _inverse;
                 break;
         }
+        
+        if (Activated) GetComponent<SpriteRenderer>().sprite = ActivatedSprite;
+        else GetComponent<SpriteRenderer>().sprite = Normal;
     }
 
     protected override void OnTriggerEnter2D(Collider2D other)
