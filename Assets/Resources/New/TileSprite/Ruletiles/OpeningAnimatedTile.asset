@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: OpeningAnimatedTile
   m_EditorClassIdentifier: Unity.2D.Tilemap.Extras::UnityEngine.Tilemaps.AnimatedTile
   m_AnimatedSprites:
-  - {fileID: 5416930991547900207, guid: b5d8f49594c90f948a0bad9e19f9a6ec, type: 3}
-  - {fileID: 4242819305001639321, guid: d55893a9fcd28bb458af432630871491, type: 3}
-  - {fileID: -8922626720516273293, guid: 1f9208e0b651c6b459082c018a95c694, type: 3}
   - {fileID: -3646998869753395622, guid: fc648275239dc7a4697319b15f3a65c0, type: 3}
+  - {fileID: -8922626720516273293, guid: 1f9208e0b651c6b459082c018a95c694, type: 3}
+  - {fileID: 4242819305001639321, guid: d55893a9fcd28bb458af432630871491, type: 3}
+  - {fileID: 5416930991547900207, guid: b5d8f49594c90f948a0bad9e19f9a6ec, type: 3}
   m_MinSpeed: 4
   m_MaxSpeed: 4
   m_AnimationStartTime: 0
