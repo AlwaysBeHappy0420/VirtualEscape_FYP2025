@@ -598,6 +598,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6333013332934841663, guid: 0f51c75c7b4ce9941bdc8f9c7d24e4bf, type: 3}
+      propertyPath: enableConnection
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6333013332934841663, guid: 0f51c75c7b4ce9941bdc8f9c7d24e4bf, type: 3}
       propertyPath: _newLayers.m_Bits
       value: 1
       objectReference: {fileID: 0}
@@ -2356,6 +2360,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6333013332934841663, guid: 0f51c75c7b4ce9941bdc8f9c7d24e4bf, type: 3}
       propertyPath: newLayersNeeded
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6333013332934841663, guid: 0f51c75c7b4ce9941bdc8f9c7d24e4bf, type: 3}
+      propertyPath: enableConnection
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6333013332934841663, guid: 0f51c75c7b4ce9941bdc8f9c7d24e4bf, type: 3}

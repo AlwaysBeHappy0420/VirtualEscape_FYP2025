@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using NaughtyAttributes;
 using NaughtyAttributes.Test;
 using Unity.Collections;
@@ -5,35 +6,62 @@ using UnityEngine;
 
 public class Obs_Conveyor : Obstacles
 {
-    private enum Direction
+    public enum Direction
     {
         LEFT,
         RIGHT
     }
 
-    [SerializeField] Direction direction;
-    [SerializeField] LayerMask InteractableLayers;
+    private enum func
+    {
+        RevertBeltDirection,
+        ActivateBelt
+    }
 
+    public bool Working = true;
+    public int BeltLength = 1;
+    private Animator animator;
+
+    [SerializeField] GameObject RightHead;
+    [SerializeField] GameObject Content;
+    public Direction direction;
     [HideInInspector] public float ConveySpeed;
-    [SerializeField] bool multipleObjects = false;
     [SerializeField] bool manualControlSpeed = false;
     [SerializeField] bool enableConnection = false;
-    [SerializeField, HideIf("multipleObjects")] bool manualControlObject = false;
-    [SerializeField, HideIf("multipleObjects")] bool _objectRotating = false;
     [SerializeField, ShowIf("manualControlSpeed")] float ManualConveySpeed = 5.0f;
-    [SerializeField, ShowIf("manualControlObject")] LayerMask newInteractableLayers;
     [SerializeField, ShowIf("enableConnection")] Obs_PressurePlate obs_PressurePlate;
+    [SerializeField,ShowIf("enableConnection")] func Purpose = func.RevertBeltDirection;
+    
     private Vector2 ConveyDirection;
+
+    void OnValidate()
+    {
+        RightHead.transform.localPosition = new Vector3(BeltLength + 1, 0, 0);
+    }
+    void Awake()
+    {
+        animator = GetComponent<Animator>();
+    }
     protected override void Start()
     {
         base.Start();
+        for (int i = 1; i <= BeltLength; i++)
+        {
+            GameObject belt = Instantiate(Resources.Load<GameObject>("New/Prefabs/Obstacles/BeltBody"), Content.transform);
+            belt.transform.localPosition = new Vector3(i, 0, 0);
+        }
+        
         if (direction == Direction.LEFT)
         {
             ConveyDirection = Vector2.left;
+            animator.SetBool("Forward", true);
+            animator.SetBool("Backward", false);
         }
         else if (direction == Direction.RIGHT)
         {
             ConveyDirection = Vector2.right;
+            animator.SetBool("Backward", true);
+            animator.SetBool("Forward", false);
         }
         if (!manualControlSpeed) ConveySpeed = PlayerMovementScript.instance.playerStatsReference.moveSpeed + 1.0f;
         else ConveySpeed = ManualConveySpeed;
@@ -58,8 +86,47 @@ public class Obs_Conveyor : Obstacles
     void Update()
     {
         if (!enableConnection) return;
-        ChangeConveyorBeltDirection(obs_PressurePlate.Activated);
+        if (obs_PressurePlate == null)
+        {
+            Debug.LogError("No PressurePlate Attached");
+            return;
+        }
+        if (Purpose == func.RevertBeltDirection)
+        {
+            ChangeConveyorBeltDirection(obs_PressurePlate.Activated);
+        }
+        else if (Purpose == func.ActivateBelt)
+        {
+            ActivateBelt(obs_PressurePlate.Activated);
+        }
 
+    }
+    
+    private void ActivateBelt(bool Activated)
+    {
+        if (!Activated)
+        {
+            Working = false;
+            ConveySpeed = 0;
+            animator.SetBool("Forward", false);
+            animator.SetBool("Backward", false);
+            return;
+        }
+
+        Working = true;
+        if (!manualControlSpeed) ConveySpeed = PlayerMovementScript.instance.playerStatsReference.moveSpeed + 1.0f;
+        else ConveySpeed = ManualConveySpeed;
+        
+        if (direction == Direction.LEFT)
+        {
+            animator.SetBool("Forward", true);
+            animator.SetBool("Backward", false);
+        }
+        else if (direction == Direction.RIGHT)
+        {
+            animator.SetBool("Backward", true);
+            animator.SetBool("Forward", false);
+        }
     }
 
     protected override void OnCollisionEnter2D(Collision2D other)
@@ -68,163 +135,15 @@ public class Obs_Conveyor : Obstacles
 
     void OnCollisionStay2D(Collision2D other)
     {
-        if (!manualControlObject)
+        if (other.gameObject.layer == GameSceneManager.instance.PlayerLayerIndex || other.gameObject.layer == GameSceneManager.instance.CorpseLayerIndex)
         {
-            if (!multipleObjects)
-            {
-                RaycastHit2D hit = Physics2D.Raycast
-                (
-                new Vector2(transform.position.x - transform.localScale.x / 2, transform.localScale.y + transform.position.y),
-                transform.right,
-                transform.localScale.x,
-                InteractableLayers
-                );
-
-                if (hit)
-                {
-                    Activated = true;
-                    hit.collider.gameObject.transform.position = new
-                    Vector3(hit.collider.gameObject.transform.position.x + ConveySpeed * ConveyDirection.x * Time.deltaTime,
-                    hit.collider.gameObject.transform.position.y,
-                    0);
-                }
-            }
-            else
-            {
-                if (other.gameObject.layer == GameSceneManager.instance.PlayerLayerIndex || other.gameObject.layer == GameSceneManager.instance.CorpseLayerIndex)
-                {
-                    other.collider.gameObject.transform.position =
-                    new Vector3
-                    (
-                    other.collider.gameObject.transform.position.x + ConveySpeed * ConveyDirection.x * Time.deltaTime,
-                    other.collider.gameObject.transform.position.y,
-                    0
-                    );
-                }
-            }
-            return;
-        }
-        RaycastHit2D newUpperHit = Physics2D.Raycast(new Vector2(transform.position.x - transform.localScale.x / 2f, transform.position.y + transform.localScale.y),
-        transform.right,
-        transform.localScale.x,
-        newInteractableLayers);
-        RaycastHit2D newLowerHit = Physics2D.Raycast(new Vector2(transform.position.x - transform.localScale.x / 2f, transform.position.y - transform.localScale.y),
-        transform.right,
-        transform.localScale.x,
-        newInteractableLayers);
-
-        if (newUpperHit)
-        {
-            GameObject parentObj = newUpperHit.collider.gameObject.GetComponentInParent<Obs_FlameThrowerBase>().gameObject;
-            parentObj.transform.position = new
-            Vector3(parentObj.transform.position.x + ConveySpeed * ConveyDirection.x * Time.deltaTime,
-            parentObj.transform.position.y,
-            0);
-            if (!_objectRotating) return;
-            if (direction == Direction.RIGHT)
-            {
-                if (newUpperHit.distance >= transform.localScale.x - newUpperHit.collider.gameObject.transform.localScale.x
-                    && newUpperHit.distance <= transform.localScale.x)
-                {
-                    parentObj.transform.localPosition =
-                    new Vector3
-                    (
-                    parentObj.transform.localPosition.x,
-                    parentObj.transform.localPosition.y * -1,
-                    0
-                    );
-
-                    parentObj.transform.localScale =
-                    new Vector3
-                    (
-                        parentObj.transform.localScale.x,
-                        parentObj.transform.localScale.y * -1,
-                        parentObj.transform.localScale.z
-                    );
-                    parentObj.GetComponentInChildren<Rigidbody2D>().gravityScale = -1;
-                }
-            }
-            else
-            {
-                if (newUpperHit.distance <= 0)
-                {
-                    parentObj.transform.localPosition =
-                    new Vector3
-                    (
-                    parentObj.transform.localPosition.x,
-                    parentObj.transform.localPosition.y * -1,
-                    0
-                    );
-
-                    parentObj.transform.localScale =
-                    new Vector3
-                    (
-                        parentObj.transform.localScale.x,
-                        parentObj.transform.localScale.y * -1,
-                        parentObj.transform.localScale.z
-                    );
-                    parentObj.GetComponentInChildren<Rigidbody2D>().gravityScale = -1;
-                }
-            }
-        }
-        else if (newLowerHit)
-        {
-            GameObject parentObj = newLowerHit.collider.gameObject.GetComponentInParent<Obs_FlameThrowerBase>().gameObject;
-
-            parentObj.transform.position =
+            other.collider.gameObject.transform.position =
             new Vector3
             (
-                parentObj.transform.position.x - ConveySpeed * ConveyDirection.x * Time.deltaTime,
-                parentObj.transform.position.y,
-                0
+            other.collider.gameObject.transform.position.x + ConveySpeed * ConveyDirection.x * Time.deltaTime,
+            other.collider.gameObject.transform.position.y,
+            0
             );
-
-            if (!_objectRotating) return;
-            if (direction == Direction.RIGHT)
-            {
-                if (newLowerHit.distance <= 0)
-                {
-                    parentObj.transform.localPosition =
-                    new Vector3
-                    (
-                    parentObj.transform.localPosition.x,
-                    parentObj.transform.localPosition.y * -1,
-                    0
-                    );
-
-                    parentObj.transform.localScale =
-                    new Vector3
-                    (
-                        parentObj.transform.localScale.x,
-                        parentObj.transform.localScale.y * -1,
-                        parentObj.transform.localScale.z
-                    );
-                    parentObj.GetComponentInChildren<Rigidbody2D>().gravityScale = 1;
-                }
-            }
-            else
-            {
-                if (newLowerHit.distance >= transform.localScale.x - newLowerHit.collider.gameObject.transform.localScale.x
-                && newLowerHit.distance <= transform.localScale.x)
-                {
-                    parentObj.transform.localPosition =
-                    new Vector3
-                    (
-                    parentObj.transform.localPosition.x,
-                    parentObj.transform.localPosition.y * -1,
-                    0
-                    );
-
-                    parentObj.transform.localScale =
-                    new Vector3
-                    (
-                        parentObj.transform.localScale.x,
-                        parentObj.transform.localScale.y * -1,
-                        parentObj.transform.localScale.z
-                    );
-                    parentObj.GetComponentInChildren<Rigidbody2D>().gravityScale = 1;
-                }
-            }
         }
     }
 

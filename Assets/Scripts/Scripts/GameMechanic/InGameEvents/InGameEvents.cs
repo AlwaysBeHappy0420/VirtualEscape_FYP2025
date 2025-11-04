@@ -96,7 +96,6 @@ public class InGameEvents : MonoBehaviour
         foreach (var obj in _flames)
         {
             obj.gameObject.SetActive(_activeStatus);
-            obj.gameObject.GetComponentInParent<Obs_FlameThrowerBase>().StopAllCoroutines();
         }
         if (_converyorAsWell)
         {

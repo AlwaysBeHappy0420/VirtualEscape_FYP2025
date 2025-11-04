@@ -5,6 +5,11 @@ using UnityEngine.PlayerLoop;
 
 public class Obs_FlameThrowerBase : MonoBehaviour
 {
+    public int flameLength = 1;
+
+    [SerializeField] GameObject UpperBase;
+    [SerializeField] GameObject LowerBase;
+    [SerializeField] GameObject FlameHolder;
     [SerializeField] bool StartActive = true;
     [SerializeField] bool enableConnection = false;
     [SerializeField] bool enableAutomation = false;
@@ -18,6 +23,10 @@ public class Obs_FlameThrowerBase : MonoBehaviour
     [SerializeField, ShowIf("enableConnection")] Obs_PressurePlate obs_PressurePlate;
 
 
+    void OnValidate()
+    {
+        UpperBase.transform.localPosition = new Vector3(0, flameLength + 1, 0);
+    }
     void Awake()
     {
         _flame = GetComponentInChildren<Obs_Flame>();
@@ -29,6 +38,11 @@ public class Obs_FlameThrowerBase : MonoBehaviour
 
     void Start()
     {
+        for(int i = 1;i<=flameLength; i++)
+        {
+            GameObject flame = Instantiate(Resources.Load<GameObject>("New/Prefabs/Obstacles/Flame"), FlameHolder.transform);
+            flame.transform.localPosition = new Vector3(0, i - 1, 0);
+        }
         if (GameSceneManager.instance.eventInfo.enableChangeGravityDirection)
         {
             gameObject.AddComponent<IGE_MovingEvent>();

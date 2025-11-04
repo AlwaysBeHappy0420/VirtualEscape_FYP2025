@@ -13237,11 +13237,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1071287307518261012, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.88764286
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1071287307518261012, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.7285652
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1472970261505208899, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: m_Name
@@ -13250,6 +13250,10 @@ PrefabInstance:
     - target: {fileID: 4625663513672125017, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: m_RenderPostProcessing
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5942173026812421182, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
+      propertyPath: orthographic size
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6370189883321713850, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: m_LocalPosition.x
@@ -13290,6 +13294,10 @@ PrefabInstance:
     - target: {fileID: 6370189883321713850, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7933475979965906947, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
+      propertyPath: Lens.OrthographicSize
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -16637,7 +16645,7 @@ Transform:
   m_GameObject: {fileID: 1193865134}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalPosition: {x: 0.1, y: 0.05, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -72298,11 +72306,11 @@ PrefabInstance:
       objectReference: {fileID: 1014420863}
     - target: {fileID: 7373526415194889409, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -15.44
+      value: -16.05
       objectReference: {fileID: 0}
     - target: {fileID: 7373526415194889409, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.68
+      value: -2.75
       objectReference: {fileID: 0}
     - target: {fileID: 8822602487983596452, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
       propertyPath: m_Name
