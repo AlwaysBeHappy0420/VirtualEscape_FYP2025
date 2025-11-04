@@ -170,27 +170,18 @@ public class GameSceneManager : MonoBehaviour
     IEnumerator PlayDeadandRespawnAnimation(object o)
     {
         PausedAction = true;
-        //Set animator to dead to play dead animation
-        yield return new WaitUntil(() => GetAnimationDone());
-
         GameObject corpse = Instantiate(CorpsePrefab);
         corpse.GetComponent<Corpse>()._instantLock = (bool)o;
+        corpse.SetActive(true);
         corpse.transform.position = PlayerMovementScript.instance.transform.position;
         yield return new WaitForEndOfFrame();
         SetCorpseList(corpse);
         PreviewRespawnAnimation();
 
         yield return PreviewDone();
-        if (corpse == null) yield break;
-        corpse.SetActive(true);
+
 
         PausedAction = false;
-
-        bool GetAnimationDone(/*Animator animator*/)
-        {
-            //check animation if done
-            return true; //for now
-        }
         void PreviewRespawnAnimation()
         {
             PlayerMovementScript.instance.GetComponentInChildren<SpriteRenderer>().enabled = false;
