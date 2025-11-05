@@ -9,6 +9,7 @@ public class WalkInCutScene : Sequence
     GameObject WalkInDestination;
     public override void Execute()
     {
+        finished = false;
         GameSceneManager.instance.StartCoroutine(PlayWalkInCutScene());
     }
 
@@ -27,6 +28,7 @@ public class WalkInCutScene : Sequence
         }
 
         Player.GetComponentInChildren<Animator>().SetBool("WalkIn", false);
+        yield return new WaitForSeconds(3.0f);
         GameSceneManager.instance.GamePaused = false;
         finished = true;
     }

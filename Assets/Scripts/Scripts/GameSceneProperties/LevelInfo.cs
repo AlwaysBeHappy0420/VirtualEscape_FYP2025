@@ -1,5 +1,6 @@
 using JetBrains.Annotations;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class LevelInfo : MonoBehaviour
 {
@@ -11,6 +12,7 @@ public class LevelInfo : MonoBehaviour
         public Level CurrentLevel;
         public Stage CurrentStage;
         public string CurrentLevelName;
+        public string NextLevelName;
     }
 
     public enum Level
@@ -28,24 +30,39 @@ public class LevelInfo : MonoBehaviour
         Stage3
     }
 
-    public void LoadNextLevel()
+    void Start()
+    {
+        LoadLevelInfo();
+    }
+
+    void LoadNextLevel()
+    {
+        SceneManager.LoadScene(CurrentLevelInfo.NextLevelName);
+    }
+
+    public void LoadLevelInfo()
     {
         if(CurrentLevelInfo.CurrentLevel == Level.Tutorial)
         {
             CurrentLevelInfo.CurrentLevel = Level.Level1;
             CurrentLevelInfo.CurrentStage = Stage.Stage1;
-            CurrentLevelInfo.CurrentLevelName = CurrentLevelInfo.CurrentLevel.ToString() + "_" + CurrentLevelInfo.CurrentStage.ToString();
+            CurrentLevelInfo.CurrentLevelName = "Tutorial";
+            CurrentLevelInfo.NextLevelName = CurrentLevelInfo.CurrentLevel.ToString() + CurrentLevelInfo.CurrentStage.ToString();
             return;
         }
 
         if (CurrentLevelInfo.CurrentStage != Stage.Stage3)
         {
+            CurrentLevelInfo.CurrentLevelName = CurrentLevelInfo.CurrentLevel.ToString() + CurrentLevelInfo.CurrentStage.ToString();
             CurrentLevelInfo.CurrentStage++;
+            CurrentLevelInfo.NextLevelName = CurrentLevelInfo.CurrentLevel.ToString() + CurrentLevelInfo.CurrentStage.ToString();
         }
         else
         {
+            CurrentLevelInfo.CurrentLevelName = CurrentLevelInfo.CurrentLevel.ToString() + CurrentLevelInfo.CurrentStage.ToString();
             CurrentLevelInfo.CurrentLevel++;
-            CurrentLevelInfo.CurrentStage = 0;
+            CurrentLevelInfo.CurrentStage = Stage.Stage1;
+            CurrentLevelInfo.NextLevelName = CurrentLevelInfo.CurrentLevel.ToString() + CurrentLevelInfo.CurrentStage.ToString();
         }
 
         if(CurrentLevelInfo.CurrentLevel == Level.Level3 && CurrentLevelInfo.CurrentStage == Stage.Stage3)
@@ -53,7 +70,5 @@ public class LevelInfo : MonoBehaviour
             Debug.LogError("You have been in the last stage. You Should not use this function");
             return;
         }
-
-        CurrentLevelInfo.CurrentLevelName = CurrentLevelInfo.CurrentLevel.ToString() + "_" + CurrentLevelInfo.CurrentStage.ToString();
     }
 }

@@ -21,6 +21,7 @@ public class WalkOutTrigger : TriggerEvent
 
     public override void Execute()
     {
+        finished = false;
         GameSceneManager.instance.StartCoroutine(PlayWalkOutCutScene());
     }
     private IEnumerator PlayWalkOutCutScene()

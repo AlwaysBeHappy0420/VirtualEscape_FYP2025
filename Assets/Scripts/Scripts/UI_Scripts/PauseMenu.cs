@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class PauseMenu : MonoBehaviour
@@ -14,6 +15,7 @@ public class PauseMenu : MonoBehaviour
         Cursor.visible = true;
         Resume.onClick.AddListener(() => ResumeGame());
         Settings.onClick.AddListener(() => AddSettingsWindow());
+        MainMenu.onClick.AddListener(() => SceneManager.LoadScene("MainMenu"));
         
     }
 
@@ -26,6 +28,7 @@ public class PauseMenu : MonoBehaviour
     {
         Destroy(this.gameObject, 1.0f);
         GameEventsManager.TriggerEvent("ResumeGame");
+        GameSceneManager.instance.GamePaused = false;
     }
 
 }

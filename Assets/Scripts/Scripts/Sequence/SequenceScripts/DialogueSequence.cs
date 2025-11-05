@@ -23,9 +23,10 @@ public class DialogueSequence : Sequence
 
     public override void Execute()
     {
+        finished = false;
         GameSceneManager.instance.GamePaused = true;
         currentContent = 0;
-        dialogueObject = Instantiate(Resources.Load<GameObject>("New/Prefabs/UIs/DialogueWindow"), GameObject.FindGameObjectWithTag("MainCanvas").transform);
+        dialogueObject = Instantiate(Resources.Load<GameObject>("New/Prefabs/UI_Prefabs/DialogueWindow"), GameObject.FindGameObjectWithTag("MainCanvas").transform);
         dialogueWindow = dialogueObject.GetComponent<DialogueWindow>();
 
         dialogueWindow.DisplayButton.onClick.AddListener(() => NextDialogue());

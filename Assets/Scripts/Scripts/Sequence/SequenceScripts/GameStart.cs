@@ -5,6 +5,7 @@ public class GameStart : Sequence
 {
     public override void Execute()
     {
+        finished = false;
         GameSceneManager.instance.GameStarted = true;
         finished = true;
     }

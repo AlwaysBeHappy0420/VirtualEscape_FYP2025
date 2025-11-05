@@ -54,6 +54,7 @@ public class IGE_CircleBigBoss : InGameEvents
 
     IEnumerator SpawnObjectChecker()
     {
+        yield return new WaitUntil(() => GameSceneManager.instance.GameStarted);
         if (enableFirstSpawn)
         {
             if(_currentObject == null)
