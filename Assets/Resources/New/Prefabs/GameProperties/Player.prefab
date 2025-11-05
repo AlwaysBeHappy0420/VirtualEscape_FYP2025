@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7385636139276207294}
   m_Layer: 6
   m_Name: PlayerSprite
-  m_TagString: Player
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -233,7 +233,6 @@ MonoBehaviour:
   jumpTimesCounts: 1
   GravityScale: 2.5
   Margin: 0.5
-  GroundDetectMargin: 2.05
   OnGround: 0
   IsJumpingUp: 0
   IsFalling: 0

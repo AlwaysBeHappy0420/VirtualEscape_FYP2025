@@ -11,6 +11,9 @@ TagManager:
   - Flame
   - MainCanvas
   - BigBoss
+  - WalkInDestination
+  - WalkOutDestination
+  - TriggerObject
   layers:
   - Default
   - TransparentFX

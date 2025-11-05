@@ -52,7 +52,13 @@ public class PlayerMovementScript : MonoBehaviour
     void Update()
     {
         if (!GameSceneManager.instance.GameStarted) return;
-        if (GameSceneManager.instance.GamePaused) return;
+
+        if (GameSceneManager.instance.GamePaused)
+        {
+            IsRunning = false;
+            AnimatorInput();
+            return;
+        }
         CheckCondition();
         PlayerInput();
         AnimatorInput();

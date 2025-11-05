@@ -24,6 +24,7 @@ public class Obs_CheckPoint : Obstacles
         {
             animator.SetBool("Work", false);
             spriteRenderer.sprite = ClosedSprite;
+            Activated = false;
         }
     }
     protected override void OnCollisionEnter2D(Collision2D other)

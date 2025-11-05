@@ -9,6 +9,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b99234fd008456b4c8c31e1cb6b5d535, type: 3}
-  m_Name: GameStart
-  m_EditorClassIdentifier: Assembly-CSharp::GameStart
+  m_Script: {fileID: 11500000, guid: 6d122647d77c90e43b002181a3892d85, type: 3}
+  m_Name: WalkOutTrigger
+  m_EditorClassIdentifier: Assembly-CSharp::WalkOutTrigger
+  _conditionMet: 0
+  finished: 0
