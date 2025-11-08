@@ -15,6 +15,9 @@ TagManager:
   - WalkOutDestination
   - TriggerObject
   - Cinematic
+  - SequenceTarget
+  - SequenceActor
+  - SequenceSecondActor
   layers:
   - Default
   - TransparentFX

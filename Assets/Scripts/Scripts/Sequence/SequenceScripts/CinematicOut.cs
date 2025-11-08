@@ -22,6 +22,7 @@ public class CinematicOut : Sequence
             yield return null;
         }
         finished = true;
+        Destroy(cinematic.gameObject);
     }
 
     public override bool Finished()

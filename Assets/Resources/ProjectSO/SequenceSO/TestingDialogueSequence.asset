@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
   OneManShow: 0
   dialogues:
-  - sprite: {fileID: 2810376105887157858, guid: d3390679c4a1a094fb15529b70465775, type: 3}
+  - sprite: {fileID: 21300000, guid: e3b9482a9ec47784d91b453e64716ea7, type: 3}
     Position: 1
     name: Lee
     content: Hello
@@ -22,7 +22,7 @@ MonoBehaviour:
     Position: 2
     name: NoN
     content: Hello there too
-  - sprite: {fileID: -1388770516, guid: d3390679c4a1a094fb15529b70465775, type: 3}
+  - sprite: {fileID: 21300000, guid: 64f068dfc8bdf8f49b099ad9d9891d97, type: 3}
     Position: 1
     name: NoN
     content: Hello there too

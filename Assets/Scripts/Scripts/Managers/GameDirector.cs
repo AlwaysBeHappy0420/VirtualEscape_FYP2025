@@ -44,7 +44,6 @@ public class GameDirector : MonoBehaviour
         foreach(Sequence sequence in Sequences)
         {
             sequence.Execute();
-
             yield return new WaitUntil(() => sequence.Finished());
         }
     }
