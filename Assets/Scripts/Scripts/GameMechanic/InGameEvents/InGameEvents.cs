@@ -10,11 +10,13 @@ public class InGameEvents : MonoBehaviour
     [HideInInspector] public bool _triggered = true;
     [HideInInspector] public bool enableToggleClosedGround = false;
     [HideInInspector] public bool enableToggleFlameController = false;
+    
 
     [Header("ToggleOnOff Closed Ground Setting")]
     [SerializeField, ShowIf("enableToggleClosedGround")] GameObject _closedGround;
     [SerializeField, ShowIf("enableToggleClosedGround")] bool DestroyIt = false;
     [SerializeField, ShowIf("enableToggleClosedGround")] bool DestroyThis = false;
+    private bool _closedGroundActiveStatus = false;
     private AnimatedTile AnimatedClosingTile;
     private AnimatedTile AnimatedOpeningTile;
 
@@ -113,13 +115,9 @@ public class InGameEvents : MonoBehaviour
     }
     void ToggleClosedGroundOnOff(object o)
     {
-        if (_closedGround == null)
-        {
-            Destroy(this);
-            return;
-        }
+        if (_closedGround == null) return;
         
-        if (_closedGround.GetComponentInChildren<TilemapCollider2D>() == null) return;
+
         if (DestroyIt)
         {
             if (!_triggered) return;
@@ -128,18 +126,26 @@ public class InGameEvents : MonoBehaviour
             {
                 Destroy(component._currentObject);
             }
+
             Destroy(_closedGround);
         }
 
 
-        if (_closedGround.GetComponentInChildren<TilemapCollider2D>().enabled) 
-            TriggerAnimatedClosingTileMap();
+        
+        if (_closedGround.GetComponentInChildren<TilemapCollider2D>() == null)
+        {
+            _closedGroundActiveStatus = !_closedGroundActiveStatus;
+            _closedGround.SetActive(_closedGroundActiveStatus);
+            return;
+        }
+        if (_closedGround.GetComponentInChildren<TilemapCollider2D>().enabled) TriggerAnimatedClosingTileMap();
         else TriggerAnimatedOpeningTileMap();
-
+        
         if (DestroyThis)
         {
             Destroy(this);
         }
+
     }
 
     void TriggerAnimatedClosingTileMap()

@@ -329,6 +329,10 @@ MonoBehaviour:
   enableConnection: 0
   enableAutomation: 0
   _flame: {fileID: 8300008772501705742}
+  ActivatedBaseSprite: {fileID: -683754414, guid: a131473f4d3cbfe4b8cbe3360d7f20eb, type: 3}
+  DisabledBaseSprite: {fileID: 967079144, guid: a131473f4d3cbfe4b8cbe3360d7f20eb, type: 3}
+  ActivatedUpperSprite: {fileID: -2207961694362139085, guid: a131473f4d3cbfe4b8cbe3360d7f20eb, type: 3}
+  DisabledUpperSprite: {fileID: 1288084231, guid: a131473f4d3cbfe4b8cbe3360d7f20eb, type: 3}
   _gapTime: 2
   _existTime: 5
   obs_PressurePlate: {fileID: 0}

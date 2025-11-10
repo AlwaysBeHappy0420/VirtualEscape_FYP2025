@@ -15,6 +15,11 @@ public class Obs_FlameThrowerBase : MonoBehaviour
     [SerializeField] bool enableAutomation = false;
     [SerializeField] Obs_Flame _flame;
 
+    [SerializeField] Sprite ActivatedBaseSprite;
+    [SerializeField] Sprite DisabledBaseSprite;
+    [SerializeField] Sprite ActivatedUpperSprite;
+    [SerializeField] Sprite DisabledUpperSprite;
+
     [Header("Automation Info")]
     [SerializeField, ShowIf("enableAutomation")] float _gapTime = 3.0f;
     [SerializeField, ShowIf("enableAutomation")] float _existTime = 3.0f;
@@ -81,6 +86,17 @@ public class Obs_FlameThrowerBase : MonoBehaviour
             if (enableConnection && obs_PressurePlate.Activated)
             {
                 _flame.gameObject.SetActive(false);
+                foreach (SpriteRenderer renderer in GetComponentsInChildren<SpriteRenderer>())
+                {
+                    if (renderer.gameObject.name == "BaseSprite")
+                    {
+                        renderer.sprite = DisabledBaseSprite;
+                    }
+                    else
+                    {
+                        renderer.sprite = DisabledUpperSprite;
+                    }
+                }
                 _currentTime = 0.0f;
             }
             else
@@ -92,6 +108,17 @@ public class Obs_FlameThrowerBase : MonoBehaviour
                     if (_currentTime >= _existTime)
                     {
                         _flame.gameObject.SetActive(false);
+                        foreach (SpriteRenderer renderer in GetComponentsInChildren<SpriteRenderer>())
+                        {
+                            if (renderer.gameObject.name == "BaseSprite")
+                            {
+                                renderer.sprite = DisabledBaseSprite;
+                            }
+                            else
+                            {
+                                renderer.sprite = DisabledUpperSprite;
+                            }
+                        }
                         _currentTime = 0.0f;
                     }
                 }
@@ -101,6 +128,17 @@ public class Obs_FlameThrowerBase : MonoBehaviour
                     if (_currentTime >= _gapTime)
                     {
                         _flame.gameObject.SetActive(true);
+                        foreach (SpriteRenderer renderer in GetComponentsInChildren<SpriteRenderer>())
+                        {
+                            if (renderer.gameObject.name == "BaseSprite")
+                            {
+                                renderer.sprite = ActivatedBaseSprite;
+                            }
+                            else
+                            {
+                                renderer.sprite = ActivatedUpperSprite;
+                            }
+                        }
                         _currentTime = 0.0f;
                     }
                 }
