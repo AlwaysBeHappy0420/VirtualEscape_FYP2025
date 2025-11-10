@@ -118,6 +118,8 @@ public class InGameEvents : MonoBehaviour
             Destroy(this);
             return;
         }
+        
+        if (_closedGround.GetComponentInChildren<TilemapCollider2D>() == null) return;
         if (DestroyIt)
         {
             if (!_triggered) return;
@@ -128,6 +130,7 @@ public class InGameEvents : MonoBehaviour
             }
             Destroy(_closedGround);
         }
+
 
         if (_closedGround.GetComponentInChildren<TilemapCollider2D>().enabled) 
             TriggerAnimatedClosingTileMap();
