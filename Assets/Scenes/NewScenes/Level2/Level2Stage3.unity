@@ -16948,6 +16948,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: ca2a9fc7ad298ef47ad09046160c767c, type: 2}
     - target: {fileID: 5999724467071267517, guid: f0e8719db1e15b84bbf895d6a3edb765, type: 3}
+      propertyPath: m_TileSpriteArray.Array.data[4].m_Data
+      value: 
+      objectReference: {fileID: 5257685430410767673, guid: 217f39300220fce42a658ab0e122e321, type: 3}
+    - target: {fileID: 5999724467071267517, guid: f0e8719db1e15b84bbf895d6a3edb765, type: 3}
       propertyPath: m_TileSpriteArray.Array.data[5].m_Data
       value: 
       objectReference: {fileID: -1594235637, guid: d3390679c4a1a094fb15529b70465775, type: 3}
@@ -16966,7 +16970,7 @@ PrefabInstance:
     - target: {fileID: 5999724467071267517, guid: f0e8719db1e15b84bbf895d6a3edb765, type: 3}
       propertyPath: m_TileSpriteArray.Array.data[9].m_Data
       value: 
-      objectReference: {fileID: 310386320, guid: d3390679c4a1a094fb15529b70465775, type: 3}
+      objectReference: {fileID: -7629980275818198316, guid: b86a0c8120ebae04a8eef679bf8d1d0e, type: 3}
     - target: {fileID: 5999724467071267517, guid: f0e8719db1e15b84bbf895d6a3edb765, type: 3}
       propertyPath: m_TileColorArray.Array.data[0].m_Data.a
       value: 1
@@ -17468,6 +17472,10 @@ PrefabInstance:
       value: 311
       objectReference: {fileID: 0}
     - target: {fileID: 5999724467071267517, guid: f0e8719db1e15b84bbf895d6a3edb765, type: 3}
+      propertyPath: m_TileSpriteArray.Array.data[4].m_RefCount
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5999724467071267517, guid: f0e8719db1e15b84bbf895d6a3edb765, type: 3}
       propertyPath: m_TileSpriteArray.Array.data[5].m_RefCount
       value: 1
       objectReference: {fileID: 0}
@@ -17485,7 +17493,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5999724467071267517, guid: f0e8719db1e15b84bbf895d6a3edb765, type: 3}
       propertyPath: m_TileSpriteArray.Array.data[9].m_RefCount
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5999724467071267517, guid: f0e8719db1e15b84bbf895d6a3edb765, type: 3}
       propertyPath: m_Tiles.Array.data[100].second.m_TileIndex
@@ -20401,7 +20409,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5999724467071267517, guid: f0e8719db1e15b84bbf895d6a3edb765, type: 3}
       propertyPath: m_Tiles.Array.data[155].second.m_TileSpriteIndex
-      value: 9
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 5999724467071267517, guid: f0e8719db1e15b84bbf895d6a3edb765, type: 3}
       propertyPath: m_Tiles.Array.data[156].second.m_TileSpriteIndex
