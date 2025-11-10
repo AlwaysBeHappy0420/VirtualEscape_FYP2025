@@ -17544,6 +17544,10 @@ PrefabInstance:
       propertyPath: CurrentLevelInfo.CurrentLevel
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2982344298741600131, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
+      propertyPath: CurrentLevelInfo.CurrentStage
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 4176941139728559848, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 18.97
