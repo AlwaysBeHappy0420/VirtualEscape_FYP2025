@@ -728,8 +728,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 468645745}
   - {fileID: 534291458}
+  - {fileID: 468645745}
   - {fileID: 2101143315}
   - {fileID: 1379401583}
   - {fileID: 806705299}
@@ -1522,20 +1522,20 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 203289178386467632, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
       propertyPath: Sequences.Array.size
-      value: 4
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 203289178386467632, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
       propertyPath: 'Sequences.Array.data[0]'
       value: 
-      objectReference: {fileID: 11400000, guid: c130fb0f260d96f4f9b846aeffddec7c, type: 2}
+      objectReference: {fileID: 11400000, guid: ebd8d7b9a4a5c6144a399c763072aedf, type: 2}
     - target: {fileID: 203289178386467632, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
       propertyPath: 'Sequences.Array.data[1]'
       value: 
-      objectReference: {fileID: 11400000, guid: ebd8d7b9a4a5c6144a399c763072aedf, type: 2}
+      objectReference: {fileID: 11400000, guid: 2cc323bf2f6a37d468eba9a8f6b0b280, type: 2}
     - target: {fileID: 203289178386467632, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
       propertyPath: 'Sequences.Array.data[2]'
       value: 
-      objectReference: {fileID: 11400000, guid: 5a48cf8ebb4fa914e914a08668b93396, type: 2}
+      objectReference: {fileID: 11400000, guid: 2cc323bf2f6a37d468eba9a8f6b0b280, type: 2}
     - target: {fileID: 203289178386467632, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
       propertyPath: 'Sequences.Array.data[3]'
       value: 
@@ -1963,11 +1963,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3251888792728449412, guid: c2248aa50898b6b419eec60b88204c99, type: 3}
       propertyPath: _gapTime
-      value: 2
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 3251888792728449412, guid: c2248aa50898b6b419eec60b88204c99, type: 3}
       propertyPath: _existTime
-      value: 4
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3251888792728449412, guid: c2248aa50898b6b419eec60b88204c99, type: 3}
       propertyPath: flameLength
@@ -76734,11 +76734,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3251888792728449412, guid: c2248aa50898b6b419eec60b88204c99, type: 3}
       propertyPath: _gapTime
-      value: 2
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 3251888792728449412, guid: c2248aa50898b6b419eec60b88204c99, type: 3}
       propertyPath: _existTime
-      value: 4
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3251888792728449412, guid: c2248aa50898b6b419eec60b88204c99, type: 3}
       propertyPath: flameLength
@@ -76811,11 +76811,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3251888792728449412, guid: c2248aa50898b6b419eec60b88204c99, type: 3}
       propertyPath: _gapTime
-      value: 2
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 3251888792728449412, guid: c2248aa50898b6b419eec60b88204c99, type: 3}
       propertyPath: _existTime
-      value: 4
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3251888792728449412, guid: c2248aa50898b6b419eec60b88204c99, type: 3}
       propertyPath: flameLength
@@ -77364,7 +77364,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1071287307518261012, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -8.413551
+      value: -8.796757
       objectReference: {fileID: 0}
     - target: {fileID: 1071287307518261012, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: m_LocalPosition.y
