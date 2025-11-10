@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: ae57319d24c6d9243a83734cd30ecb6b
+guid: 73438464c0866bc4eac2f40dab139748
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4668972585096796444
-    second: basic_tile_corner_bot-left_0
+      213: -3996544137307194852
+    second: basic_tile_corner_bot-left 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,7 +100,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: basic_tile_corner_bot-left_0
+      name: basic_tile_corner_bot-left 1_0
       rect:
         serializedVersion: 2
         x: 0
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c195bb034d58bc040800000000000000
-      internalID: 4668972585096796444
+      spriteID: c1a72ae184c6988c0800000000000000
+      internalID: -3996544137307194852
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      basic_tile_corner_bot-left_0: 4668972585096796444
+      basic_tile_corner_bot-left 1_0: -3996544137307194852
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

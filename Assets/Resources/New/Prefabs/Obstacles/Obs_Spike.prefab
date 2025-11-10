@@ -152,6 +152,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Activated: 0
   Destroyable: 0
+  Saw: 0
+  spikeParent: 0
   spriteList:
   - {fileID: 8382717070696663976, guid: 825441f094accec4ca1140356f515057, type: 3}
   - {fileID: -2244080383998043531, guid: 825441f094accec4ca1140356f515057, type: 3}

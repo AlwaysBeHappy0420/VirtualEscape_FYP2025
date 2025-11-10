@@ -67,7 +67,7 @@ public class LevelInfo : MonoBehaviour
 
         if(CurrentLevelInfo.CurrentLevel == Level.Level3 && CurrentLevelInfo.CurrentStage == Stage.Stage3)
         {
-            Debug.LogError("You have been in the last stage. You Should not use this function");
+            Debug.Log("You have been in the last stage.");
             return;
         }
     }
