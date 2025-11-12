@@ -1,10 +1,10 @@
 using UnityEditor.SearchService;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 
 public class Obs_CheckPoint : Obstacles
 {
-    [SerializeField] GameObject RespawnPoint;
     [SerializeField] Sprite ClosedSprite;
     [SerializeField] Sprite OpenedSprite;
 
@@ -20,11 +20,12 @@ public class Obs_CheckPoint : Obstacles
     private void Update()
     {
         if (SaveSystem.GetData(SceneManager.GetActiveScene().name) == null) return;
-        if(SaveSystem.GetData(SceneManager.GetActiveScene().name).SavedPosition != RespawnPoint.transform.position)
+        if(SaveSystem.GetData(SceneManager.GetActiveScene().name).SavedPosition != transform.position)
         {
             animator.SetBool("Work", false);
             spriteRenderer.sprite = ClosedSprite;
             Activated = false;
+            GetComponentInChildren<Light2D>().enabled = false;
         }
     }
     protected override void OnCollisionEnter2D(Collision2D other)
@@ -40,11 +41,12 @@ public class Obs_CheckPoint : Obstacles
         switch (other.gameObject.layer)
         {
             case int layerindex when layerindex == GameSceneManager.instance.PlayerLayerIndex:
-                SaveSystem.Save(SceneManager.GetActiveScene().name, RespawnPoint);
+                SaveSystem.Save(SceneManager.GetActiveScene().name, this.gameObject);
                 TriggerInGameEvent();
                 animator.SetBool("Work",true);
                 spriteRenderer.sprite = OpenedSprite;
                 Activated = true;
+                GetComponentInChildren<Light2D>().enabled = true;
                 break;
         }
     }

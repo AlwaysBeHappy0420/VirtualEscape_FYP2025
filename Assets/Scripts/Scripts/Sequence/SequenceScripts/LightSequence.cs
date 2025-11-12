@@ -29,8 +29,8 @@ public class LightSequence : Sequence
         yield return new WaitForSeconds(3.0f);
         obj.SetActive(false);
         yield return new WaitForSeconds(1.0f);
-        
-        LightToOpen.GetComponent<Light2D>().intensity = 1.0f;
+
+        LightToOpen.GetComponent<Animator>().SetBool("Work", true);
 
         for (int i = 0; i < Light.Count; i++)
         {

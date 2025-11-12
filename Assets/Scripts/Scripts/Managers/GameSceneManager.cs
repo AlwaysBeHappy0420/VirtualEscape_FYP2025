@@ -191,17 +191,17 @@ public class GameSceneManager : MonoBehaviour
         }
         IEnumerator PreviewDone()
         {
-            GameObject portal = Instantiate(Resources.Load<GameObject>("New/Prefabs/Animations/RespawnPortal"), PlayerMovementScript.instance.transform);
-            portal.transform.SetParent(null);
-            Animator animator = portal.GetComponentInChildren<Animator>();
+            // GameObject portal = Instantiate(Resources.Load<GameObject>("New/Prefabs/Animations/RespawnPortal"), PlayerMovementScript.instance.transform);
+            // portal.transform.SetParent(null);
+            // Animator animator = portal.GetComponentInChildren<Animator>();
 
-            yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).normalizedTime > 0.95f);
+            // yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).normalizedTime > 0.95f);
             PlayerMovementScript.instance.GetComponentInChildren<SpriteRenderer>().enabled = true;
             PlayerMovementScript.instance.GetComponentInChildren<Rigidbody2D>().simulated = true;
             yield return new WaitForSeconds(0.5f);
-            animator.SetTrigger("Stop");
+            // animator.SetTrigger("Stop");
             yield return new WaitForSeconds(0.5f);
-            Destroy(portal);
+            // Destroy(portal);
         }
     
 

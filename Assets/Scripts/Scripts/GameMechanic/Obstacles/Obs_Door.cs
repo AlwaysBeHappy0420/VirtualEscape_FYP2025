@@ -1,5 +1,6 @@
 using NaughtyAttributes;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public class Obs_Door : Obstacles
 {
@@ -24,16 +25,6 @@ public class Obs_Door : Obstacles
     }
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.O))
-        {
-            animator.SetBool("Open", true);
-                            spriteRenderer.sprite = OpenedDoor;
-        }
-        if(Input.GetKeyDown(KeyCode.C))
-        {
-            animator.SetBool("Open", false);
-                            spriteRenderer.sprite = ClosedDoor;
-        }
         if (!enableConnection) return;
         if (!newLayersNeeded)
         {
@@ -43,13 +34,20 @@ public class Obs_Door : Obstacles
                 //play open animation with collider attached
                 animator.SetBool("Open", true);
                 spriteRenderer.sprite = OpenedDoor;
-
+                foreach(Light2D light in GetComponentsInChildren<Light2D>(true))
+                {
+                    light.color = new Color(0, 1, 0, 0.25f);
+                }
             }
             else
             {
                 GetComponent<Collider2D>().excludeLayers = 0;
                 animator.SetBool("Open", false);
                 spriteRenderer.sprite = ClosedDoor;
+                foreach(Light2D light in GetComponentsInChildren<Light2D>(true))
+                {
+                    light.color = new Color(1,0, 0, 0.25f);
+                }
             }
         }
         else

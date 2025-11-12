@@ -28,6 +28,7 @@ public class PlayerMovementScript : MonoBehaviour
     [Header("Conditions")]
     [SerializeField] bool OnGround = false;
     [SerializeField] bool IsJumpingUp = false;
+    [SerializeField] bool IsDoingJump = false;
     [SerializeField] bool IsFalling = false;
     [SerializeField] bool IsRunning = false;
     [SerializeField] bool JumpActionOnHold = false;
@@ -111,6 +112,15 @@ public class PlayerMovementScript : MonoBehaviour
             else
             {
                 IsFalling = false;
+            }
+
+            if (rb.linearVelocityY == 0.0f)
+            {
+                IsDoingJump = false;
+            }
+            else
+            {
+                IsDoingJump = true;
             }
         }
 
@@ -225,6 +235,7 @@ public class PlayerMovementScript : MonoBehaviour
         void AnimatorInput()
         {
             animator.SetFloat("_veloY", rb.linearVelocityY);
+            animator.SetBool("IsJumping", IsDoingJump);
             animator.SetBool("IsRunning", IsRunning);
             animator.SetFloat("_landDistance", CheckForGroundDistance());
         }

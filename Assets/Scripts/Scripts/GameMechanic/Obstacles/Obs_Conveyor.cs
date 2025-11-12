@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using NaughtyAttributes;
 using NaughtyAttributes.Test;
@@ -25,7 +26,7 @@ public class Obs_Conveyor : Obstacles
     [SerializeField] GameObject RightHead;
     [SerializeField] GameObject Content;
     public Direction direction;
-    [HideInInspector] public float ConveySpeed;
+    [HideInInspector] public float ConveySpeed = 0.0f;
     [SerializeField] bool manualControlSpeed = false;
     [SerializeField] bool enableConnection = false;
     [SerializeField, ShowIf("manualControlSpeed")] float ManualConveySpeed = 5.0f;
@@ -50,7 +51,15 @@ public class Obs_Conveyor : Obstacles
             GameObject belt = Instantiate(Resources.Load<GameObject>("New/Prefabs/Obstacles/BeltBody"), Content.transform);
             belt.transform.localPosition = new Vector3(i, 0, 0);
         }
-        
+        StartCoroutine(WaitForStart());
+
+    }
+    
+    IEnumerator WaitForStart()
+    {
+        Working = false;
+        yield return new WaitUntil(() => GameSceneManager.instance.GameStarted);
+        Working = true;
         if (direction == Direction.LEFT)
         {
             ConveyDirection = Vector2.left;
