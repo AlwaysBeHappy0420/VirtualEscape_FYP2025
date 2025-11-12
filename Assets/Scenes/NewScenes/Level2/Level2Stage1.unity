@@ -52460,7 +52460,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1071287307518261012, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -9.824003
+      value: -10.62443
       objectReference: {fileID: 0}
     - target: {fileID: 1071287307518261012, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: m_LocalPosition.y
@@ -181393,6 +181393,10 @@ PrefabInstance:
     - target: {fileID: 4633440344909431453, guid: e9effcededd2bf448be9ac9467952f24, type: 3}
       propertyPath: m_Name
       value: Obs_CheckPoint (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7911309198855043897, guid: e9effcededd2bf448be9ac9467952f24, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.14
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -16,7 +16,7 @@ public class InGameEvents : MonoBehaviour
     [SerializeField, ShowIf("enableToggleClosedGround")] GameObject _closedGround;
     [SerializeField, ShowIf("enableToggleClosedGround")] bool DestroyIt = false;
     [SerializeField, ShowIf("enableToggleClosedGround")] bool DestroyThis = false;
-    private bool _closedGroundActiveStatus = false;
+    [SerializeField, ShowIf("enableToggleClosedGround")] ToggleStyle style = ToggleStyle.CollisionPurpose;
     private AnimatedTile AnimatedClosingTile;
     private AnimatedTile AnimatedOpeningTile;
 
@@ -38,6 +38,12 @@ public class InGameEvents : MonoBehaviour
         SpawnObject,
         FlameController,
         RemoveAllCorpses,
+    }
+
+    public enum ToggleStyle
+    {
+        OnAndOff,
+        CollisionPurpose
     }
 
     void OnValidate()
@@ -116,7 +122,7 @@ public class InGameEvents : MonoBehaviour
     void ToggleClosedGroundOnOff(object o)
     {
         if (_closedGround == null) return;
-        
+        bool _closedGroundActiveStatus = false;
 
         if (DestroyIt)
         {
@@ -131,15 +137,19 @@ public class InGameEvents : MonoBehaviour
         }
 
 
-        
-        if (_closedGround.GetComponentInChildren<TilemapCollider2D>() == null)
+
+        if (style == ToggleStyle.OnAndOff)
         {
-            _closedGroundActiveStatus = !_closedGroundActiveStatus;
-            _closedGround.SetActive(_closedGroundActiveStatus);
+            _closedGroundActiveStatus = _closedGround.activeInHierarchy;
+            _closedGround.SetActive(!_closedGroundActiveStatus);
+            if (DestroyThis)
+            {
+                Destroy(this);
+            }
             return;
         }
-        if (_closedGround.GetComponentInChildren<TilemapCollider2D>().enabled) TriggerAnimatedClosingTileMap();
-        else TriggerAnimatedOpeningTileMap();
+        if (_closedGround.GetComponentInChildren<TilemapCollider2D>().enabled && style == ToggleStyle.CollisionPurpose) TriggerAnimatedClosingTileMap();
+        else if(style == ToggleStyle.CollisionPurpose)TriggerAnimatedOpeningTileMap();
         
         if (DestroyThis)
         {
