@@ -126711,7 +126711,7 @@ MonoBehaviour:
   enableMultipleObjects: 0
   enableFirstSpawn: 1
   dontDestroyObject: 1
-  _gapToSpawn: 2.75
+  _gapToSpawn: 5
   _timeOutLimit: 10
   _currentObject: {fileID: 0}
 --- !u!1 &2047446833

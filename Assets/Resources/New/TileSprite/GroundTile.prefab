@@ -91,9 +91,9 @@ Tilemap:
       - {fileID: -8922626720516273293, guid: 1f9208e0b651c6b459082c018a95c694, type: 3}
       - {fileID: 4242819305001639321, guid: d55893a9fcd28bb458af432630871491, type: 3}
       - {fileID: 5416930991547900207, guid: b5d8f49594c90f948a0bad9e19f9a6ec, type: 3}
-      m_AnimationSpeed: 8
+      m_AnimationSpeed: 4
       m_AnimationTimeOffset: 0
-      m_Flags: 9
+      m_Flags: 1
   - first: {x: -2, y: -8, z: 0}
     second:
       serializedVersion: 2
@@ -102,9 +102,9 @@ Tilemap:
       - {fileID: 4242819305001639321, guid: d55893a9fcd28bb458af432630871491, type: 3}
       - {fileID: -8922626720516273293, guid: 1f9208e0b651c6b459082c018a95c694, type: 3}
       - {fileID: -3646998869753395622, guid: fc648275239dc7a4697319b15f3a65c0, type: 3}
-      m_AnimationSpeed: 8
+      m_AnimationSpeed: 4
       m_AnimationTimeOffset: 0
-      m_Flags: 9
+      m_Flags: 1
   m_TileAssetArray:
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: f2f0619a728a377489b24f90542da412, type: 2}
