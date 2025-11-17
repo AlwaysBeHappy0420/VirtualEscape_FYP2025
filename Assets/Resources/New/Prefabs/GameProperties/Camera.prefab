@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 2116697026320763632}
   m_Layer: 0
   m_Name: Cinemachine
-  m_TagString: Untagged
+  m_TagString: Cinemachine
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2367716130847984141}
   - component: {fileID: 4237458305554973629}
   - component: {fileID: 5951001837363367593}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: BeltBody
   m_TagString: Untagged
   m_Icon: {fileID: 0}

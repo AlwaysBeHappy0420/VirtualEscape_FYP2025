@@ -16,6 +16,8 @@ public class CameraManager : MonoBehaviour
     public bool MovingInProgress = false;
     private bool FollowingStatus = false;
 
+    private float ExpandSpeed = 1.5f;
+
     private void Awake()
     {
         XDefaultScreenSize = DefaultLensSize * SoftZoneSize * 0.85f;
@@ -214,10 +216,10 @@ public class CameraManager : MonoBehaviour
         Vector3 startPos = camera.transform.position;
         float elapsedTime = 0f;
 
-        float duration = 2.5f;
+        float duration = 1.5f;
         while (elapsedTime < duration)
         {
-            elapsedTime += Time.deltaTime;
+            elapsedTime += Time.deltaTime * ExpandSpeed;
             float t = elapsedTime / duration;
             if(t >= 1)
             {
@@ -252,7 +254,7 @@ public class CameraManager : MonoBehaviour
         float duration = 1.5f;
         while (elapsedTime < duration)
         {
-            elapsedTime += Time.deltaTime;
+            elapsedTime += Time.deltaTime * ExpandSpeed;
             float t = elapsedTime / duration;
 
             // Smooth interpolation
