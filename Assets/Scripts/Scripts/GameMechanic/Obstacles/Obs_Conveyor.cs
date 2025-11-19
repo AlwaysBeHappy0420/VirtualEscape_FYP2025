@@ -111,7 +111,7 @@ public class Obs_Conveyor : Obstacles
 
     }
     
-    private void ActivateBelt(bool Activated)
+    public void ActivateBelt(bool Activated)
     {
         if (!Activated)
         {

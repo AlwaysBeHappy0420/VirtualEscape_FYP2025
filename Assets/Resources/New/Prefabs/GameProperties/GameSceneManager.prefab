@@ -307,6 +307,9 @@ MonoBehaviour:
   SpikeLayer:
     serializedVersion: 2
     m_Bits: 1024
+  MixedLayer:
+    serializedVersion: 2
+    m_Bits: 1408
   rough: {fileID: 6200000, guid: 52e464306f46651418a8476f9ad35d0a, type: 2}
   slippery: {fileID: 6200000, guid: 94b718bb829fd0043ad9bbce5348fc3d, type: 2}
   playerRough: {fileID: 6200000, guid: a79a7edd78db1f74caae2d6f081562dc, type: 2}
@@ -393,7 +396,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameDirector
   Sequences:
+  - {fileID: 11400000, guid: c130fb0f260d96f4f9b846aeffddec7c, type: 2}
+  - {fileID: 11400000, guid: 8d53d5e6b960cf04f947d6aaea074690, type: 2}
   - {fileID: 11400000, guid: ebd8d7b9a4a5c6144a399c763072aedf, type: 2}
+  - {fileID: 11400000, guid: 5a48cf8ebb4fa914e914a08668b93396, type: 2}
   - {fileID: 11400000, guid: 2cc323bf2f6a37d468eba9a8f6b0b280, type: 2}
   Triggers:
   - {fileID: 11400000, guid: 659cc3335b79cee4991cf9538e2c9624, type: 2}

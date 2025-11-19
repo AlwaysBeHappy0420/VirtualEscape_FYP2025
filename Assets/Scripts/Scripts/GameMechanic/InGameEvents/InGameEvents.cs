@@ -115,6 +115,8 @@ public class InGameEvents : MonoBehaviour
             foreach (var obj in conveyors)
             {
                 obj.ConveySpeed = 0.0f;
+                obj.Working = false;
+                obj.ActivateBelt(obj.Working);
                 obj.enabled = false;
             }
         }

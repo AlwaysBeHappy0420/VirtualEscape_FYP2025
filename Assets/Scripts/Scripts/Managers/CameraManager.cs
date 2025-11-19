@@ -48,9 +48,10 @@ public class CameraManager : MonoBehaviour
         float[] Yaxis = new float[CorpseList.Count];
         int index = 0;
 
-
+        if(!CheckThereIsCorpse(CorpseList)) return;
         foreach (var obj in CorpseList)
         {
+            
             Xaxis[index] = obj.transform.position.x;
             Yaxis[index] = obj.transform.position.y;
 
@@ -65,6 +66,7 @@ public class CameraManager : MonoBehaviour
 
     public void HardUpdateCamPos(List<GameObject> CorpseList, Transform ManualPosition = null)
     {
+                if(!CheckThereIsCorpse(CorpseList)) return;
         if (ManualPosition != null)
         {
             camera.gameObject.transform.position = new Vector3(ManualPosition.position.x, ManualPosition.position.y, camera.gameObject.transform.position.z);
@@ -96,6 +98,7 @@ public class CameraManager : MonoBehaviour
         float[] Xaxis = new float[CorpseList.Count];
         float[] Yaxis = new float[CorpseList.Count];
         int index = 0;
+                if(!CheckThereIsCorpse(CorpseList)) return;
         foreach (var obj in CorpseList)
         {
             Xaxis[index] = obj.transform.position.x;
@@ -121,6 +124,10 @@ public class CameraManager : MonoBehaviour
             return;
         }
         float newSize = Mathf.Max(FarthestObjXaxisLength / XDefaultScreenSize, FarthestObjYaxisLength / YDefaultScreenSize);
+        if(newSize >= camera.GetComponent<CinemachineConfiner2D>().BoundingShape2D.GetComponent<BoxCollider2D>().size.y - 2.5f)
+        {
+            newSize = camera.GetComponent<CinemachineConfiner2D>().BoundingShape2D.GetComponent<BoxCollider2D>().size.y - 2.5f;
+        }
         if (newSize > 1.0f)
         {
             float newLensSize = newSize * DefaultLensSize;
@@ -133,6 +140,7 @@ public class CameraManager : MonoBehaviour
         float[] Xaxis = new float[CorpseList.Count];
         float[] Yaxis = new float[CorpseList.Count];
         int index = 0;
+                if(!CheckThereIsCorpse(CorpseList)) return;
         foreach (var obj in CorpseList)
         {
             Xaxis[index] = obj.transform.position.x;

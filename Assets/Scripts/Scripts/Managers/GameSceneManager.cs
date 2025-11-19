@@ -28,6 +28,7 @@ public class GameSceneManager : MonoBehaviour
     public LayerMask CorpseLayer;
     public LayerMask PlayerLayer;
     public LayerMask SpikeLayer;
+    public LayerMask MixedLayer;
     public int GroundLayerIndex { get; private set; }
     public int ObstacleLayerIndex { get; private set; }
     public int CorpseLayerIndex { get; private set; }

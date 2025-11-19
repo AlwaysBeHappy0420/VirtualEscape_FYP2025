@@ -122,6 +122,15 @@ public class PlayerMovementScript : MonoBehaviour
             {
                 IsDoingJump = true;
             }
+
+            if(CheckForGroundDistance()<= 0.0f)
+            {
+                OnGround = true;
+                            coyoteJump = false;
+            fallingTimeFromPlatform = 0;
+            if (!DoubleJumpEnabled) jumpTimesCounts = 1;
+            else jumpTimesCounts = 2;
+            }
         }
 
         void PlayerInput()
@@ -242,24 +251,17 @@ public class PlayerMovementScript : MonoBehaviour
 
         float CheckForGroundDistance()
         {
-            if (OnGround) return 0.01f;
 
             float maxDistance = 10.0f;
-            RaycastHit2D hit = Physics2D.Raycast(new Vector2(transform.position.x, transform.position.y - Collider.size.y / 2), Vector2.down, maxDistance, GameSceneManager.instance.GroundLayer);
+            RaycastHit2D hit = Physics2D.Raycast(new Vector2(transform.position.x, transform.position.y), Vector2.down, maxDistance, GameSceneManager.instance.MixedLayer);
 
             if (hit.collider != null)
             {
-                float estimatedDistance = 0.0f;
-
-                if (hit.distance <= 1)
+                if(hit.distance <= Collider.size.y)
                 {
-                    estimatedDistance = 1.0f;
+                    return -0.01f;
                 }
-                else
-                {
-                    estimatedDistance = hit.distance;
-                }
-                return estimatedDistance;
+                return hit.distance;
             }
             return maxDistance;
         }
@@ -379,59 +381,6 @@ public class PlayerMovementScript : MonoBehaviour
         }
     }
 
-    void OnCollisionEnter2D(Collision2D collision)
-    {
-
-        switch (collision.collider.gameObject.layer)
-        {
-            case int n when n == GameSceneManager.instance.GroundLayerIndex:
-                GroundCheckFunction();
-                break;
-            case int n when n == GameSceneManager.instance.ObstacleLayerIndex:
-                GroundCheckFunction();
-                break;
-            case int n when n == GameSceneManager.instance.CorpseLayerIndex:
-                GroundCheckFunction();
-                break;
-        }
-
-        void GroundCheckFunction()
-        {
-            OnGround = true;
-            coyoteJump = false;
-            fallingTimeFromPlatform = 0;
-            if (!DoubleJumpEnabled) jumpTimesCounts = 1;
-            else jumpTimesCounts = 2;
-            //fix your camera smooth then set this setplayer ground list again by Lee 10/Sept/2025
-            //GameSceneMaager.instance.SetPlayerGroundList(collision.collider.gameObject);
-
-        }
-    }
-
-    void OnCollisionStay2D(Collision2D collision)
-    {
-        switch (collision.collider.gameObject.layer)
-        {
-            case int n when n == GameSceneManager.instance.GroundLayerIndex:
-                GroundCheckFunction();
-                break;
-            case int n when n == GameSceneManager.instance.ObstacleLayerIndex:
-                GroundCheckFunction();
-                break;
-            case int n when n == GameSceneManager.instance.CorpseLayerIndex:
-                GroundCheckFunction();
-                break;
-        }
-
-        void GroundCheckFunction()
-        {
-                OnGround = true;
-                if (!DoubleJumpEnabled) jumpTimesCounts = 1;
-                else jumpTimesCounts = 2;
-                //fix your camera smooth then set this setplayer ground list again by Lee 10/Sept/2025
-                //GameSceneManager.instance.SetPlayerGroundList(collision.collider.gameObject);
-        }
-    }
     public void RefreshPlayerSetting()
     {
         jumpTimesCounts = playerStatsReference.jumpTimesCounts;

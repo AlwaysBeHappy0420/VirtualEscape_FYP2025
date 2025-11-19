@@ -59819,6 +59819,109 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3535709519024260118, guid: e9effcededd2bf448be9ac9467952f24, type: 3}
   m_PrefabInstance: {fileID: 477459917}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &485586051
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 485586052}
+  - component: {fileID: 485586053}
+  m_Layer: 0
+  m_Name: Freeform Light 2D
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &485586052
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 485586051}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 6.24, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1404587170}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &485586053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 485586051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
+  m_ComponentVersion: 2
+  m_LightType: 1
+  m_BlendStyleIndex: 0
+  m_FalloffIntensity: 0.5
+  m_Color: {r: 1, g: 0.60784316, b: 0.4, a: 1}
+  m_Intensity: 1
+  m_LightVolumeIntensity: 1
+  m_LightVolumeEnabled: 0
+  m_ApplyToSortingLayers: 9958edb4e95bba4f05dca49189730716000000009539caabb5f360cf21227aeb
+  m_LightCookieSprite: {fileID: 0}
+  m_DeprecatedPointLightCookieSprite: {fileID: 0}
+  m_LightOrder: 0
+  m_AlphaBlendOnOverlap: 0
+  m_OverlapOperation: 0
+  m_NormalMapDistance: 10
+  m_NormalMapQuality: 1
+  m_UseNormalMap: 0
+  m_ShadowsEnabled: 0
+  m_ShadowIntensity: 0.75
+  m_ShadowSoftness: 0.3
+  m_ShadowSoftnessFalloffIntensity: 0.5
+  m_ShadowVolumeIntensityEnabled: 0
+  m_ShadowVolumeIntensity: 0.75
+  m_LocalBounds:
+    m_Center: {x: -0.46500015, y: -2.9507499, z: 0}
+    m_Extent: {x: 22.2845, y: 12.078751, z: 0}
+  m_PointLightInnerAngle: 360
+  m_PointLightOuterAngle: 360
+  m_PointLightInnerRadius: 0
+  m_PointLightOuterRadius: 1
+  m_ShapeLightParametricSides: 5
+  m_ShapeLightParametricAngleOffset: 0
+  m_ShapeLightParametricRadius: 1
+  m_ShapeLightFalloffSize: 0.5
+  m_ShapeLightFalloffOffset: {x: 0, y: 0}
+  m_ShapePath:
+  - {x: -22.249796, y: -11.40133, z: 0}
+  - {x: -6.8684072, y: -11.042472, z: 0}
+  - {x: -6.7820377, y: -7.718672, z: 0}
+  - {x: -5.767606, y: -7.6806455, z: 0}
+  - {x: -5.830327, y: -12.93134, z: 0}
+  - {x: -11.706481, y: -13.147238, z: 0}
+  - {x: -11.899431, y: -14.497883, z: 0}
+  - {x: 10.321913, y: -14.530042, z: 0}
+  - {x: 10.087888, y: -12.816632, z: 0}
+  - {x: 4.5990143, y: -12.235784, z: 0}
+  - {x: 4.3832064, y: -4.2407417, z: 0}
+  - {x: 19.339502, y: -4.136517, z: 0}
+  - {x: 19.44373, y: -0.80131626, z: 0}
+  - {x: 21.31978, y: -0.90554, z: 0}
+  - {x: 19.600065, y: 2.9507875, z: 0}
+  - {x: 19.409073, y: 8.627968, z: 0}
+  - {x: 10.01136, y: 8.422604, z: 0}
+  - {x: 10.02523, y: 2.8149233, z: 0}
+  - {x: -0.9006071, y: 2.9037514, z: 0}
+  - {x: -2.0109565, y: -0.3384695, z: 0}
+  - {x: -10.227542, y: -0.56053925, z: 0}
+  - {x: -11.204649, y: -3.8027596, z: 0}
+  - {x: -22.235792, y: -3.6877317, z: 0}
 --- !u!1001 &507928809
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -90390,7 +90493,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4737138982225700466, guid: d38d3e85e22f0644f9a4969854a39ef5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.25
+      value: -4.24
       objectReference: {fileID: 0}
     - target: {fileID: 4737138982225700466, guid: d38d3e85e22f0644f9a4969854a39ef5, type: 3}
       propertyPath: m_LocalPosition.y
@@ -90402,19 +90505,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4737138982225700466, guid: d38d3e85e22f0644f9a4969854a39ef5, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4737138982225700466, guid: d38d3e85e22f0644f9a4969854a39ef5, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4737138982225700466, guid: d38d3e85e22f0644f9a4969854a39ef5, type: 3}
-      propertyPath: m_LocalRotation.y
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4737138982225700466, guid: d38d3e85e22f0644f9a4969854a39ef5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4737138982225700466, guid: d38d3e85e22f0644f9a4969854a39ef5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4737138982225700466, guid: d38d3e85e22f0644f9a4969854a39ef5, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4737138982225700466, guid: d38d3e85e22f0644f9a4969854a39ef5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -90422,7 +90525,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4737138982225700466, guid: d38d3e85e22f0644f9a4969854a39ef5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 180
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4737138982225700466, guid: d38d3e85e22f0644f9a4969854a39ef5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -90884,7 +90987,7 @@ MonoBehaviour:
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0.5
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 1
+  m_Intensity: 0.01
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: 9958edb4e95bba4f05dca49189730716000000009539caabb5f360cf21227aeb
@@ -91037,6 +91140,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1311793951}
+  - {fileID: 485586052}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1410154670
@@ -218891,19 +218995,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4737138982225700466, guid: d38d3e85e22f0644f9a4969854a39ef5, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4737138982225700466, guid: d38d3e85e22f0644f9a4969854a39ef5, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4737138982225700466, guid: d38d3e85e22f0644f9a4969854a39ef5, type: 3}
-      propertyPath: m_LocalRotation.y
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4737138982225700466, guid: d38d3e85e22f0644f9a4969854a39ef5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4737138982225700466, guid: d38d3e85e22f0644f9a4969854a39ef5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4737138982225700466, guid: d38d3e85e22f0644f9a4969854a39ef5, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4737138982225700466, guid: d38d3e85e22f0644f9a4969854a39ef5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -218911,7 +219015,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4737138982225700466, guid: d38d3e85e22f0644f9a4969854a39ef5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 180
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4737138982225700466, guid: d38d3e85e22f0644f9a4969854a39ef5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
