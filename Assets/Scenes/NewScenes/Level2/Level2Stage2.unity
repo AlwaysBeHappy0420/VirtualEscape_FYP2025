@@ -78766,11 +78766,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1071287307518261012, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.0650406
+      value: -10.119171
       objectReference: {fileID: 0}
     - target: {fileID: 1071287307518261012, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.1120238
+      value: -1.1113439
       objectReference: {fileID: 0}
     - target: {fileID: 1472970261505208899, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: m_Name
@@ -78778,6 +78778,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1472970261505208899, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2116697026320763632, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
+      propertyPath: OversizeWindow.Enabled
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4625663513672125017, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}

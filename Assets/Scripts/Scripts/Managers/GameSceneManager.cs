@@ -96,6 +96,7 @@ public class GameSceneManager : MonoBehaviour
         if (GamePaused) return;
         PlayerMovementScript.instance.enabled = !PausedAction;
 
+        return;
         if (CorpseList.Count > 0)
         {
             if (CameraFollow || SmoothUpdateRequired)
