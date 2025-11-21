@@ -273,4 +273,9 @@ public class CameraManager : MonoBehaviour
 
         camera.Lens.OrthographicSize = newSize;
     }
+
+    public void OutSoftUpdateCamLens(int Size)
+    {
+        StartCoroutine(ExpandCameraSmoothly(Size));
+    }  
 }
