@@ -71,6 +71,9 @@ TagManager:
   - name: Instruction
     uniqueID: 3533762289
     locked: 0
+  - name: Instruction2
+    uniqueID: 3526606389
+    locked: 0
   - name: Player
     uniqueID: 2882156949
     locked: 0
