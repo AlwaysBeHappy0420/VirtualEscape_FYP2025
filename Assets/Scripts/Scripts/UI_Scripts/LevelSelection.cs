@@ -1,0 +1,93 @@
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+public class LevelSelection : MonoBehaviour
+{
+    [SerializeField] GameObject Pages;
+    [SerializeField] Button CloseButton;
+    [SerializeField] TMP_Text CurrentPageText;
+    [SerializeField] Button NextButton;
+    [SerializeField] Button PrevButton;
+    [SerializeField] Button LevelButton;
+
+    [SerializeField] Sprite GreyDot;
+    [SerializeField] Sprite WhiteDot;
+    List<GameObject> LevelsPages = new();
+    int currentPage = 0;
+    
+    string[] LevelText = {"Tutorial",
+            "Level1Stage1",
+            "Level1Stage2",
+            "Level1Stage3",
+            "Level2Stage1",
+            "Level2Stage2",
+            "Level2Stage3",
+            "Level3Stage1",
+            "Level3Stage2"};
+    void Start()
+    {
+        CloseButton.onClick.AddListener(()=> ClosePage());
+        NextButton.onClick.AddListener(()=> NextPage());
+        PrevButton.onClick.AddListener(()=> PrevPage());
+        LevelButton.onClick.AddListener(()=> LoadLevel());
+
+        currentPage = 0;
+        for(int i = 0;i<9;i++) //Level Counts
+        {
+            LevelsPages.Add(Instantiate(Resources.Load<GameObject>("New/Prefabs/UI_Prefabs/Page"), Pages.transform));
+
+            if(i == currentPage) LevelsPages[i].GetComponent<Image>().sprite = WhiteDot;
+            else LevelsPages[i].GetComponent<Image>().sprite = GreyDot;
+        }
+
+        PrevButton.gameObject.SetActive(false);
+        NextButton.gameObject.SetActive(true);
+        CurrentPageText.text = LevelText[currentPage];
+    }
+
+    void ClosePage()
+    {
+        Destroy(this.gameObject);
+    }
+
+    void NextPage()
+    {
+        currentPage++;
+        PrevButton.gameObject.SetActive(true);
+        
+        if(currentPage == 8)
+        {
+            NextButton.gameObject.SetActive(false);
+        }
+                CurrentPageText.text = LevelText[currentPage];
+        for(int i = 0;i<9;i++) //Level Counts
+        {
+            if(i == currentPage) LevelsPages[i].GetComponent<Image>().sprite = WhiteDot;
+            else LevelsPages[i].GetComponent<Image>().sprite = GreyDot;
+        }
+    }
+
+    void PrevPage()
+    {
+        currentPage--;
+        if(currentPage == 0)
+        {
+            PrevButton.gameObject.SetActive(false);
+        }
+        CurrentPageText.text = LevelText[currentPage];
+        for(int i = 0;i<9;i++) //Level Counts
+        {
+            if(i == currentPage) LevelsPages[i].GetComponent<Image>().sprite = WhiteDot;
+            else LevelsPages[i].GetComponent<Image>().sprite = GreyDot;
+        }
+    }
+
+    void LoadLevel()
+    {
+        SceneManager.LoadScene(LevelText[currentPage]);
+    }
+
+}

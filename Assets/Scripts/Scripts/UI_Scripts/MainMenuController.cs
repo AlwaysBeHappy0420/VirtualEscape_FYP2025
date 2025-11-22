@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -9,6 +10,7 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] Button Quit;
     [SerializeField] Button Settings;
     [SerializeField] Button Credit;
+
 
     void Start()
     {
@@ -26,7 +28,7 @@ public class MainMenuController : MonoBehaviour
 
     void LevelSelection()
     {
-        //empty
+        Instantiate(Resources.Load<GameObject>("New/Prefabs/UI_Prefabs/LevelSelect"),GameObject.FindGameObjectWithTag("MainCanvas").transform);
     }
 
     void QuitAction()
