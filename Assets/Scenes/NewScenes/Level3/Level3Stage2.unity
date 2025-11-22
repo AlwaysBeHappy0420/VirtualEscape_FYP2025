@@ -90987,7 +90987,7 @@ MonoBehaviour:
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0.5
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 1
+  m_Intensity: 0.15
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: 9958edb4e95bba4f05dca49189730716000000009539caabb5f360cf21227aeb
@@ -218210,6 +218210,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2908609887731225326, guid: 74844fc0ad55afe46b2e99975bde5d06, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3681642778293772294, guid: 74844fc0ad55afe46b2e99975bde5d06, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 3.6637316
+      objectReference: {fileID: 0}
+    - target: {fileID: 3681642778293772294, guid: 74844fc0ad55afe46b2e99975bde5d06, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 3.6637316
+      objectReference: {fileID: 0}
+    - target: {fileID: 3681642778293772294, guid: 74844fc0ad55afe46b2e99975bde5d06, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 3.6637316
+      objectReference: {fileID: 0}
     - target: {fileID: 4236693044578616207, guid: 74844fc0ad55afe46b2e99975bde5d06, type: 3}
       propertyPath: m_Name
       value: Obs_HoloDoor
@@ -218233,6 +218249,22 @@ PrefabInstance:
     - target: {fileID: 6333013332934841663, guid: 74844fc0ad55afe46b2e99975bde5d06, type: 3}
       propertyPath: _newActivatedLayers.m_Bits
       value: 129
+      objectReference: {fileID: 0}
+    - target: {fileID: 6606091278967917351, guid: 74844fc0ad55afe46b2e99975bde5d06, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 3.6637316
+      objectReference: {fileID: 0}
+    - target: {fileID: 6606091278967917351, guid: 74844fc0ad55afe46b2e99975bde5d06, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 3.6637316
+      objectReference: {fileID: 0}
+    - target: {fileID: 6606091278967917351, guid: 74844fc0ad55afe46b2e99975bde5d06, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 3.6637316
+      objectReference: {fileID: 0}
+    - target: {fileID: 6606091278967917351, guid: 74844fc0ad55afe46b2e99975bde5d06, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

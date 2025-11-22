@@ -1,4 +1,5 @@
 using NaughtyAttributes;
+using Unity.Collections;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
@@ -13,6 +14,8 @@ public class Obs_Door : Obstacles
     [SerializeField, ShowIf("newLayersNeeded")] LayerMask _newActivatedLayers;
     [SerializeField, ShowIf("newLayersNeeded")] LayerMask _newPassableLayers;
     [SerializeField, ShowIf("enableConnection")] Obs_PressurePlate obs_PressurePlate;
+
+    [SerializeField] ParticleSystem particle;
 
     void Awake()
     {
@@ -38,6 +41,8 @@ public class Obs_Door : Obstacles
                 {
                     light.color = new Color(0, 1, 0, 0.25f);
                 }
+
+
             }
             else
             {
@@ -48,6 +53,7 @@ public class Obs_Door : Obstacles
                 {
                     light.color = new Color(1,0, 0, 0.25f);
                 }
+
             }
         }
         else
@@ -56,10 +62,20 @@ public class Obs_Door : Obstacles
             {
                 GetComponent<Collider2D>().excludeLayers = _newActivatedLayers;
                 //play open animation with collider attached
+                if(particle != null)
+                {
+                    var main = particle.main;
+                    main.startColor = new Color(0,0.6f,0.6f,1);
+                }
             }
             else
             {
                 GetComponent<Collider2D>().excludeLayers = _newPassableLayers;
+                if(particle != null)
+                {
+                    var pfxMain = particle.main;
+                    pfxMain.startColor = new Color(0.6f,0,0.15f,1);
+                }
             }
         }
     }
