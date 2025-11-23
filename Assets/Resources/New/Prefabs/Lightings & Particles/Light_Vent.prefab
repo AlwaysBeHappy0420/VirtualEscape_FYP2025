@@ -78,7 +78,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -761205007
-  m_SortingLayer: 1
+  m_SortingLayer: -2
   m_SortingOrder: 0
   m_Sprite: {fileID: -4364034832326165938, guid: 69cf093f5e6286343acf82906500966f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -327,7 +327,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -761205007
-  m_SortingLayer: 1
+  m_SortingLayer: -2
   m_SortingOrder: 0
   m_Sprite: {fileID: 8783001233447891778, guid: 69cf093f5e6286343acf82906500966f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -418,7 +418,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -761205007
-  m_SortingLayer: 1
+  m_SortingLayer: -2
   m_SortingOrder: 0
   m_Sprite: {fileID: 8783001233447891778, guid: 69cf093f5e6286343acf82906500966f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -483,7 +483,7 @@ MonoBehaviour:
   m_Intensity: 12
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 9958edb4e95bba4f05dca4918973071600000000f1eea0d29539caabb5f360cf21227aeb35be33d2
+  m_ApplyToSortingLayers: f1eea0d2
   m_LightCookieSprite: {fileID: 8783001233447891778, guid: 69cf093f5e6286343acf82906500966f, type: 3}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -567,7 +567,7 @@ MonoBehaviour:
   m_Intensity: 12
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 9958edb4e95bba4f05dca4918973071600000000f1eea0d29539caabb5f360cf21227aeb35be33d2
+  m_ApplyToSortingLayers: f1eea0d2
   m_LightCookieSprite: {fileID: -2956382079364231701, guid: 69cf093f5e6286343acf82906500966f, type: 3}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -651,7 +651,7 @@ MonoBehaviour:
   m_Intensity: 12
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 9958edb4e95bba4f05dca4918973071600000000f1eea0d29539caabb5f360cf21227aeb35be33d2
+  m_ApplyToSortingLayers: f1eea0d2
   m_LightCookieSprite: {fileID: 8783001233447891778, guid: 69cf093f5e6286343acf82906500966f, type: 3}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -761,7 +761,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -761205007
-  m_SortingLayer: 1
+  m_SortingLayer: -2
   m_SortingOrder: 0
   m_Sprite: {fileID: 8783001233447891778, guid: 69cf093f5e6286343acf82906500966f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -852,7 +852,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -761205007
-  m_SortingLayer: 1
+  m_SortingLayer: -2
   m_SortingOrder: 0
   m_Sprite: {fileID: -2956382079364231701, guid: 69cf093f5e6286343acf82906500966f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -917,7 +917,7 @@ MonoBehaviour:
   m_Intensity: 12
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 9958edb4e95bba4f05dca4918973071600000000f1eea0d29539caabb5f360cf21227aeb35be33d2
+  m_ApplyToSortingLayers: f1eea0d2
   m_LightCookieSprite: {fileID: -4364034832326165938, guid: 69cf093f5e6286343acf82906500966f, type: 3}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -1001,7 +1001,7 @@ MonoBehaviour:
   m_Intensity: 12
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 9958edb4e95bba4f05dca4918973071600000000f1eea0d29539caabb5f360cf21227aeb35be33d2
+  m_ApplyToSortingLayers: f1eea0d2
   m_LightCookieSprite: {fileID: 8783001233447891778, guid: 69cf093f5e6286343acf82906500966f, type: 3}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
