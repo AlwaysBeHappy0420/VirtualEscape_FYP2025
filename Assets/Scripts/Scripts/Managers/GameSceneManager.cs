@@ -97,27 +97,7 @@ public class GameSceneManager : MonoBehaviour
         PlayerMovementScript.instance.enabled = !PausedAction;
 
         return;
-        if (CorpseList.Count > 0)
-        {
-            if (CameraFollow || SmoothUpdateRequired)
-            {
-                CameraFollow = false;
-                CameraUpdate(true);
-                SmoothUpdateRequired = false;
-            }
-        }
-        else CameraFollow = true;
 
-
-        if (!cameraManager.MovingInProgress && !SmoothUpdateRequired) CameraUpdate();
-
-    }
-    private void CameraUpdate(bool SmoothUpdate = false)
-    {
-        List<GameObject> followList = new();
-        followList.AddRange(PlayerGroundList);
-        followList.AddRange(CorpseList);
-        cameraManager.SetCameraFollowStatus(CameraFollow, followList, SmoothUpdate);
     }
     public void SetCorpseList(GameObject Corpse)
     {

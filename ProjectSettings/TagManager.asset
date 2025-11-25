@@ -19,6 +19,7 @@ TagManager:
   - SequenceActor
   - SequenceSecondActor
   - Cinemachine
+  - Option
   layers:
   - Default
   - TransparentFX
