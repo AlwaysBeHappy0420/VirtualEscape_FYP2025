@@ -243,6 +243,7 @@ GameObject:
   - component: {fileID: 7247965450993360330}
   - component: {fileID: 1171131745048407042}
   - component: {fileID: 203289178386467632}
+  - component: {fileID: 875697015404524928}
   m_Layer: 0
   m_Name: GameSceneManager
   m_TagString: Untagged
@@ -403,3 +404,18 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2cc323bf2f6a37d468eba9a8f6b0b280, type: 2}
   Triggers:
   - {fileID: 11400000, guid: 659cc3335b79cee4991cf9538e2c9624, type: 2}
+--- !u!114 &875697015404524928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8822602487983596452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a871c99a11289e54595512e0d09964f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameSaveData
+  STEVE_OPENED_UP: 0
+  STEVE_JOKE: 0
+  STEVE_GUARD: 0

@@ -33841,6 +33841,23 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &1634182675 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2145400307565345454, guid: ad891190f9c1af945ab6c3520b3e275e, type: 3}
+  m_PrefabInstance: {fileID: 606835468258092483}
+  m_PrefabAsset: {fileID: 0}
+--- !u!210 &1634182679
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1634182675}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
 --- !u!1 &1634664903
 GameObject:
   m_ObjectHideFlags: 0
@@ -119462,7 +119479,10 @@ PrefabInstance:
     - {fileID: 6138997382804259262, guid: ad891190f9c1af945ab6c3520b3e275e, type: 3}
     - {fileID: 4330255738793851155, guid: ad891190f9c1af945ab6c3520b3e275e, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2145400307565345454, guid: ad891190f9c1af945ab6c3520b3e275e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1634182679}
   m_SourcePrefab: {fileID: 100100000, guid: ad891190f9c1af945ab6c3520b3e275e, type: 3}
 --- !u!1001 &782160992540107485
 PrefabInstance:

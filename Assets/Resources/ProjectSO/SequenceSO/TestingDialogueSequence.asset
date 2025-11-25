@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: TestingDialogueSequence
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
   OneManShow: 0
+  Skippable: 0
   dialogues:
   - section: 0
     sprite: {fileID: 21300000, guid: e3b9482a9ec47784d91b453e64716ea7, type: 3}
@@ -20,33 +21,33 @@ MonoBehaviour:
     Position: 1
     content: Hello
     options:
-      Option1: 
-      Option2: 
-      Option3: 
+    - 
+    - 
+    - 
   - section: 0
     sprite: {fileID: -1388770516, guid: d3390679c4a1a094fb15529b70465775, type: 3}
     character: 1
     Position: 2
     content: This is Testing
     options:
-      Option1: 
-      Option2: 
-      Option3: 
+    - 
+    - 
+    - 
   - section: 0
     sprite: {fileID: 21300000, guid: 64f068dfc8bdf8f49b099ad9d9891d97, type: 3}
     character: 0
     Position: 1
     content: Testing3
     options:
-      Option1: 
-      Option2: 
-      Option3: 
+    - 
+    - 
+    - 
   - section: 1
     sprite: {fileID: 21300000, guid: 64f068dfc8bdf8f49b099ad9d9891d97, type: 3}
     character: 0
     Position: 1
     content: Testing3
     options:
-      Option1: Option1
-      Option2: Option2
-      Option3: Option3
+    - Im LeeWeiXuan
+    - 2300630
+    - Joking

@@ -20,8 +20,6 @@ public class Corpse : MonoBehaviour
         if (GameSceneManager.instance.stageInfo.CorpseMovable) MovableEvent();
         else
         {
-            GetComponent<Collider2D>().excludeLayers = GameSceneManager.instance.SpikeLayer;
-            GetComponent<Rigidbody2D>().AddTorque(1, ForceMode2D.Impulse);
             if (!_instantLock) Invoke("FreezeRigidBody", 1.5f);
             else FreezeRigidBody();
         }
@@ -31,7 +29,10 @@ public class Corpse : MonoBehaviour
 
     void FreezeRigidBody()
     {
-            GetComponent<Rigidbody2D>().constraints = RigidbodyConstraints2D.FreezePositionX;
+        foreach(Rigidbody2D rb in gameObject.GetComponentsInChildren<Rigidbody2D>(true))
+        {
+            rb.constraints = RigidbodyConstraints2D.FreezePositionX;
+        }
     }
 
     void OnDestroy()

@@ -27,10 +27,12 @@ public class InGameEvents : MonoBehaviour
     [SerializeField, ShowIf("enableToggleFlameController")] bool _converyorAsWell = false;
 
 
+
     protected string ToggleClosedGroundEventName = "ToggleClosedGround";
     protected string SpawnObjectEventName = "SpawnCircleBoss";
     protected string FlameControllerEventName = "FlameController";
     protected string RemoveAllCorpsesEventName = "RemoveAllCorpse";
+    protected string LightChangingEffectEventName = "LightChangingEffect";
 
     public enum FunctionSelected
     {
@@ -38,6 +40,7 @@ public class InGameEvents : MonoBehaviour
         SpawnObject,
         FlameController,
         RemoveAllCorpses,
+        LightChangingEffect
     }
 
     public enum ToggleStyle
@@ -66,6 +69,10 @@ public class InGameEvents : MonoBehaviour
             enableToggleClosedGround = true;
             enableToggleFlameController = false;
         }
+        else if(func == FunctionSelected.LightChangingEffect)
+        {
+            _currentEventName = LightChangingEffectEventName;
+        }
     }
     void Start()
     {
@@ -76,12 +83,14 @@ public class InGameEvents : MonoBehaviour
             if (func == FunctionSelected.RemoveAllCorpses) GameEventsManager.StartListening(newName, RemoveAllCorpses);
             else if (func == FunctionSelected.FlameController) GameEventsManager.StartListening(newName, ToggleFlameController);
             else if (func == FunctionSelected.ToggleOnOffStatus) GameEventsManager.StartListening(newName, ToggleClosedGroundOnOff);
+            else if (func == FunctionSelected.LightChangingEffect) GameEventsManager.StartListening(newName, LightChangingEffect);
         }
         else
         {
             if (func == FunctionSelected.RemoveAllCorpses) GameEventsManager.StartListening(_currentEventName, RemoveAllCorpses);
             else if (func == FunctionSelected.FlameController) GameEventsManager.StartListening(_currentEventName, ToggleFlameController);
             else if (func == FunctionSelected.ToggleOnOffStatus) GameEventsManager.StartListening(_currentEventName, ToggleClosedGroundOnOff);
+            else if (func == FunctionSelected.LightChangingEffect) GameEventsManager.StartListening(_currentEventName, LightChangingEffect);
         }
     }
 
@@ -121,6 +130,12 @@ public class InGameEvents : MonoBehaviour
             }
         }
     }
+
+    private void LightChangingEffect(object o)
+    {
+        
+    }
+
     void ToggleClosedGroundOnOff(object o)
     {
         if (_closedGround == null) return;

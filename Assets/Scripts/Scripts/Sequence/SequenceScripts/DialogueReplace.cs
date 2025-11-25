@@ -9,7 +9,8 @@ public class DialogueReplace : Sequence
 {
     [Header("Dialogue Setting")]
     public bool OneManShow = false;
-    public List<DialogueBox> dialogues;
+    public DialogueSequence[] OptionsDialogue;
+    private List<DialogueBox> dialogues;
 
 
     GameObject dialogueObject;
@@ -24,6 +25,10 @@ public class DialogueReplace : Sequence
         finished = false;
         GameSceneManager.instance.GamePaused = true;
         currentIndex = 0;
+        if(GameSaveData.STEVE_OPENED_UP) dialogues = OptionsDialogue[0].dialogues;
+        else if(GameSaveData.STEVE_JOKE) dialogues = OptionsDialogue[1].dialogues;
+        else if (GameSaveData.STEVE_GUARD) dialogues = OptionsDialogue[2].dialogues;
+        
         dialogueObject = Instantiate(Resources.Load<GameObject>("New/Prefabs/UI_Prefabs/DialogueWindow"), GameObject.FindGameObjectWithTag("MainCanvas").transform);
         dialogueWindow = dialogueObject.GetComponent<DialogueWindow>();
 
@@ -120,7 +125,7 @@ public class DialogueReplace : Sequence
             }
             ChangeCharacterTrigger = false;
         }
-        if(currentIndex < dialogues.Count)
+        if(currentIndex + 1< dialogues.Count)
         {
             if(dialogues[currentIndex + 1].Position != currentDialogue.Position)
             {

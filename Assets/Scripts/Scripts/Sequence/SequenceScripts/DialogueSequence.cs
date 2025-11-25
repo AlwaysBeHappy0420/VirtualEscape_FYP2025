@@ -1,7 +1,9 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 [System.Serializable]
@@ -34,6 +36,7 @@ public class DialogueSequence : Sequence
 {
     [Header("Dialogue Setting")]
     public bool OneManShow = false;
+    public bool Skippable = true;
     public List<DialogueBox> dialogues;
 
 
@@ -51,6 +54,8 @@ public class DialogueSequence : Sequence
         currentIndex = 0;
         dialogueObject = Instantiate(Resources.Load<GameObject>("New/Prefabs/UI_Prefabs/DialogueWindow"), GameObject.FindGameObjectWithTag("MainCanvas").transform);
         dialogueWindow = dialogueObject.GetComponent<DialogueWindow>();
+
+        if(!Skippable) dialogueWindow.SkipButton.gameObject.SetActive(false);
 
         currentDialogue = dialogues[currentIndex];
 
@@ -119,8 +124,14 @@ public class DialogueSequence : Sequence
                 if(button.gameObject.CompareTag("Option"))
                 {
                     button.GetComponentInChildren<TMP_Text>().text = currentDialogue.options[index];
+
+                    if(index == 0) button.onClick.AddListener(()=> ButterFlyEffectOption(0));
+                    else if(index == 1) button.onClick.AddListener(()=> ButterFlyEffectOption(1));
+                    else if(index == 2) button.onClick.AddListener(()=> ButterFlyEffectOption(2));
+
                     index++;
                     button.onClick.AddListener(()=>FinishDialogue());
+
                 }
             }
             dialogueWindow.chatAnimator.SetBool("Player",false);
@@ -156,6 +167,25 @@ public class DialogueSequence : Sequence
         currentIndex++;
         GameSceneManager.instance.StartCoroutine(PresentDialogue());
     }
+
+    private void ButterFlyEffectOption(int option)
+    {
+        if(SceneManager.GetActiveScene().name != "Level1Stage1") return;
+
+        switch (option)
+        {
+            case 0:
+            GameSaveData.STEVE_OPENED_UP = true;
+            break;
+            case 1:
+            GameSaveData.STEVE_JOKE = true;
+            break;
+            case 2:
+            GameSaveData.STEVE_GUARD = true;
+            break;
+        }
+    }
+
     private void FinishDialogue()
     {
         if(currentDialogue.section == Section.Option)

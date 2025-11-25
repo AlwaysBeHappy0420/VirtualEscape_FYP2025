@@ -20,8 +20,6 @@ public class GameSceneManager : MonoBehaviour
     public List<GameObject> PlayerGroundList = new();
     public List<GameObject> CorpseList = new();
 
-    [SerializeField] bool CameraFollow = true;
-
     [Header("Layer Settings")]
     public LayerMask GroundLayer;
     public LayerMask ObstacleLayer;
@@ -43,7 +41,6 @@ public class GameSceneManager : MonoBehaviour
 
     [Header("Corpse Setting")]
     [SerializeField] GameObject CorpsePrefab;
-    bool SmoothUpdateRequired = false;
 
 
     [Header("Game Events Name")]
@@ -185,8 +182,6 @@ public class GameSceneManager : MonoBehaviour
             yield return new WaitForSeconds(0.5f);
             // Destroy(portal);
         }
-    
-
     }
 
     public void RefreshSceneSetting()
