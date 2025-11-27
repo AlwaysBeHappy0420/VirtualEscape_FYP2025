@@ -8,4 +8,9 @@ public class MovingLight : MonoBehaviour
     {
         GetComponent<Animator>().SetBool("Right",Right);
     }
+
+    void Onable()
+    {
+        GetComponent<Animator>().SetBool("Right",Right);
+    }
 }

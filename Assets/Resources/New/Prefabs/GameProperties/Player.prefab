@@ -162,10 +162,10 @@ MonoBehaviour:
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 1
+  m_Intensity: 4
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 9958edb4e95bba4f05dca49189730716000000009539caabb5f360cf21227aeb
+  m_ApplyToSortingLayers: 9539caab
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -321,6 +321,7 @@ MonoBehaviour:
   Margin: 0.5
   OnGround: 0
   IsJumpingUp: 0
+  IsDoingJump: 0
   IsFalling: 0
   IsRunning: 0
   JumpActionOnHold: 0

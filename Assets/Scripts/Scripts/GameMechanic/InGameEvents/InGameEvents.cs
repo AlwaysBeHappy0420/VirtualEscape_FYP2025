@@ -1,5 +1,8 @@
+using System.Collections;
 using NaughtyAttributes;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.Tilemaps;
 
 public class InGameEvents : MonoBehaviour
@@ -10,6 +13,7 @@ public class InGameEvents : MonoBehaviour
     [HideInInspector] public bool _triggered = true;
     [HideInInspector] public bool enableToggleClosedGround = false;
     [HideInInspector] public bool enableToggleFlameController = false;
+    [HideInInspector] public bool enableLightChanging = false;
     
 
     [Header("ToggleOnOff Closed Ground Setting")]
@@ -27,6 +31,8 @@ public class InGameEvents : MonoBehaviour
     [SerializeField, ShowIf("enableToggleFlameController")] bool _converyorAsWell = false;
 
 
+    [Header("LightChanging Settings")]
+    [SerializeField, ShowIf("enableLightChanging")] Volume volume;
 
     protected string ToggleClosedGroundEventName = "ToggleClosedGround";
     protected string SpawnObjectEventName = "SpawnCircleBoss";
@@ -56,22 +62,28 @@ public class InGameEvents : MonoBehaviour
             _currentEventName = RemoveAllCorpsesEventName;
             enableToggleClosedGround = false;
             enableToggleFlameController = false;
+            enableLightChanging = false;
         }
         else if (func == FunctionSelected.FlameController)
         {
             _currentEventName = FlameControllerEventName;
             enableToggleClosedGround = false;
             enableToggleFlameController = true;
+            enableLightChanging = false;
         }
         else if (func == FunctionSelected.ToggleOnOffStatus)
         {
             _currentEventName = ToggleClosedGroundEventName;
             enableToggleClosedGround = true;
             enableToggleFlameController = false;
+            enableLightChanging = false;
         }
         else if(func == FunctionSelected.LightChangingEffect)
         {
             _currentEventName = LightChangingEffectEventName;
+            enableLightChanging = true;
+            enableToggleClosedGround = false;
+            enableToggleFlameController = false;
         }
     }
     void Start()
@@ -133,7 +145,70 @@ public class InGameEvents : MonoBehaviour
 
     private void LightChangingEffect(object o)
     {
-        
+        StartCoroutine(SceneChangingEffect());
+    }
+
+    bool Filmgrain = true;
+
+    IEnumerator SceneChangingEffect()
+    {
+        GameSceneManager.instance.GamePaused = true;
+        if(!volume.profile.TryGet<ColorAdjustments>(out ColorAdjustments colorAdj)) yield break;
+        if(!volume.profile.TryGet<Vignette>(out Vignette vignette)) yield break;
+        if(!volume.profile.TryGet<FilmGrain>(out FilmGrain filmGra)) yield break;
+
+        if(Filmgrain) filmGra.intensity.value = 1.0f;
+        else filmGra.intensity.value = 0.0f;
+
+        colorAdj.saturation.value = -100;
+        float timer = 0.0f;
+        bool changing = false;
+        //blinking
+        while(timer <= 2.0f)
+        {
+            timer += Time.deltaTime;
+
+            if(timer % 0.25f <= 0.1f) changing = true;
+            else changing = false;
+
+            if(changing) colorAdj.saturation.value = -100;
+            else colorAdj.saturation.value = 0;
+
+            if(vignette.intensity.value <= 0.6f) vignette.intensity.value += Time.deltaTime * 0.5f;
+            yield return null;
+        }
+
+        colorAdj.saturation.value = 0;
+        colorAdj.postExposure.value = -10f;
+
+
+        //black screen time
+        timer = 0.0f;
+        while (timer <= 1.0f)
+        {
+            timer += Time.deltaTime;
+            yield return null;
+        }
+
+        vignette.intensity.value = 1.0f;
+
+        timer = 0.0f;
+        while(timer <= 2.0f)
+        {
+            vignette.intensity.value -= Time.deltaTime * 0.5f;
+            if(colorAdj.postExposure.value <=0.0f) colorAdj.postExposure.value += Time.deltaTime * 5;
+
+            timer += Time.deltaTime;
+            yield return null;
+        }
+        colorAdj.postExposure.value = 0.0f;
+        vignette.intensity.value = 0.0f;
+
+        if(Filmgrain) filmGra.intensity.value = 0f;
+        else filmGra.intensity.value = 1.0f;
+
+        Filmgrain = !Filmgrain;
+        GameSceneManager.instance.GamePaused = false;
     }
 
     void ToggleClosedGroundOnOff(object o)

@@ -330,6 +330,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Obs_Spike
   Activated: 0
   Destroyable: 0
+  Saw: 0
   spikeParent: 1
   spriteList:
   - {fileID: 8382717070696663976, guid: 825441f094accec4ca1140356f515057, type: 3}

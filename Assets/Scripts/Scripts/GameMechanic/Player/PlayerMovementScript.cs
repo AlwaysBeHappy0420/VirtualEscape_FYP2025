@@ -1,6 +1,5 @@
 
 using System.Collections;
-using NaughtyAttributes.Test;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -53,7 +52,6 @@ public class PlayerMovementScript : MonoBehaviour
     void Update()
     {
         if (!GameSceneManager.instance.GameStarted) return;
-
         if (GameSceneManager.instance.GamePaused)
         {
             IsRunning = false;
@@ -63,6 +61,7 @@ public class PlayerMovementScript : MonoBehaviour
         CheckCondition();
         PlayerInput();
         AnimatorInput();
+        
         //////
 
         void CheckCondition()
@@ -269,6 +268,9 @@ public class PlayerMovementScript : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (!GameSceneManager.instance.GameStarted) return;
+        if (GameSceneManager.instance.GamePaused) return;
+        
         OptimizePerformance();
 
         void OptimizePerformance()
@@ -398,6 +400,10 @@ public class PlayerMovementScript : MonoBehaviour
         if (KIO)
         {
             GameEventsManager.TriggerEvent(GameSceneManager._playerDeadEventName, InstantLock);
+            animator.SetFloat("_veloY", -1);
+            animator.SetBool("IsJumping", false);
+            animator.SetBool("IsRunning", false);
+            animator.SetFloat("_landDistance", -0.1f);
         }
         //some mannual kill player events
     }
