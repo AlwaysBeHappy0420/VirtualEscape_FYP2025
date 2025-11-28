@@ -130,6 +130,15 @@ public class PlayerMovementScript : MonoBehaviour
             if (!DoubleJumpEnabled) jumpTimesCounts = 1;
             else jumpTimesCounts = 2;
             }
+
+            if(transform.position.y <= -20.0f)
+            {
+            GameEventsManager.TriggerEvent(GameSceneManager._playerDeadEventName, false);
+            animator.SetFloat("_veloY", -1);
+            animator.SetBool("IsJumping", false);
+            animator.SetBool("IsRunning", false);
+            animator.SetFloat("_landDistance", -0.1f);
+            }
         }
 
         void PlayerInput()

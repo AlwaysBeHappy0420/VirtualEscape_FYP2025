@@ -14,3 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WalkOutTrigger
   _conditionMet: 0
   finished: 0
+  ConversationNeeded: 1
+  dialogues:
+  - {fileID: 11400000, guid: d5d3fc7b264d8b847ae58ff9c7e26b0b, type: 2}

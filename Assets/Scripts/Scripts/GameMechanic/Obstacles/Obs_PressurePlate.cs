@@ -12,12 +12,15 @@ public class Obs_PressurePlate : Obstacles
         Activated = _inverse;
     }
 
-    protected override void OnCollisionEnter2D(Collision2D other)
+    void Update()
     {
-                
         if (Activated) GetComponent<SpriteRenderer>().sprite = ActivatedSprite;
         else GetComponent<SpriteRenderer>().sprite = Normal;
+    }
 
+    protected override void OnCollisionEnter2D(Collision2D other)
+    {
+            
         if(other.gameObject.CompareTag("BigBoss")) 
         {
             Activated = !_inverse;
@@ -40,9 +43,6 @@ public class Obs_PressurePlate : Obstacles
 
     void OnCollisionStay2D(Collision2D other)
     {
-        if (Activated) GetComponent<SpriteRenderer>().sprite = ActivatedSprite;
-        else GetComponent<SpriteRenderer>().sprite = Normal;
-
         if(other.gameObject.CompareTag("BigBoss")) 
         {
             Activated = !_inverse;
@@ -63,9 +63,6 @@ public class Obs_PressurePlate : Obstacles
 
     protected override void OnCollisionExit2D(Collision2D other)
     {
-                
-        if (Activated) GetComponent<SpriteRenderer>().sprite = ActivatedSprite;
-        else GetComponent<SpriteRenderer>().sprite = Normal;
 
         if(other.gameObject.CompareTag("BigBoss")) 
         {

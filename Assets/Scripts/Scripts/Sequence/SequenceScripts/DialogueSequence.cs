@@ -156,13 +156,15 @@ public class DialogueSequence : Sequence
             }
             ChangeCharacterTrigger = false;
         }
-        if(currentIndex < dialogues.Count)
-        {
-            if(dialogues[currentIndex + 1].Position != currentDialogue.Position)
+
+            if(currentIndex < dialogues.Count -1)
             {
-            ChangeCharacterTrigger = true;
+                if(dialogues[currentIndex + 1].Position != currentDialogue.Position)
+                {
+                    ChangeCharacterTrigger = true;
+                }
             }
-        }
+        
 
         currentIndex++;
         GameSceneManager.instance.StartCoroutine(PresentDialogue());

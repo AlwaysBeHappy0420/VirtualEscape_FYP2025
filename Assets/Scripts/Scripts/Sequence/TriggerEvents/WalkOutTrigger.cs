@@ -1,12 +1,17 @@
 using System.Collections;
+using NaughtyAttributes;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "WalkOutTrigger", menuName = "Scriptable Objects/TriggerEvents/WalkOutTrigger")]
 public class WalkOutTrigger : TriggerEvent
 {
+    [SerializeField] bool ConversationNeeded = false;
+    [SerializeField, ShowIf("ConversationNeeded")] Sequence[] dialogues;
     GameObject TriggerObject;
     GameObject Player;
     GameObject WalkOutDestination;
+
+    private bool ConversationOnGoing = false;
     public override bool Condition()
     {
         TriggerObject = GameObject.FindGameObjectWithTag("TriggerObject");
@@ -22,13 +27,32 @@ public class WalkOutTrigger : TriggerEvent
     public override void Execute()
     {
         finished = false;
-        GameSceneManager.instance.StartCoroutine(PlayWalkOutCutScene());
-    }
-    private IEnumerator PlayWalkOutCutScene()
-    {
         GameSceneManager.instance.GamePaused = true;
         Player = GameObject.FindGameObjectWithTag("Player");
         Player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+        if(ConversationNeeded)
+        {
+            if(dialogues == null) Debug.LogError("No Dialogue Found");
+            GameSceneManager.instance.StartCoroutine(Conversation());
+        }
+        GameSceneManager.instance.StartCoroutine(PlayWalkOutCutScene());
+    }
+
+    IEnumerator Conversation()
+    {
+        ConversationOnGoing = true;
+        foreach(Sequence dialogue in dialogues)
+        {
+            dialogue.Execute();
+            yield return new WaitUntil(()=> dialogue.Finished());
+        }
+        ConversationOnGoing = false;
+    }
+    private IEnumerator PlayWalkOutCutScene()
+    {
+        yield return new WaitUntil(()=> ConversationOnGoing == false);
+
+        Player = GameObject.FindGameObjectWithTag("Player");
         yield return new WaitForSeconds(3.0f);
 
         WalkOutDestination = GameObject.FindGameObjectWithTag("WalkOutDestination");
