@@ -36,6 +36,8 @@ public class WalkOutTrigger : TriggerEvent
             GameSceneManager.instance.StartCoroutine(Conversation());
         }
         GameSceneManager.instance.StartCoroutine(PlayWalkOutCutScene());
+
+        
     }
 
     IEnumerator Conversation()

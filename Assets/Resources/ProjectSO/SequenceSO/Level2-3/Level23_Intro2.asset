@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ed144db9a254974893f30b2bb439b44, type: 3}
+  m_Name: Level23_Intro2
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
+  OneManShow: 0
+  Skippable: 1
+  dialogues:
+  - section: 0
+    sprite: {fileID: 4906117127850853646, guid: d10beac44dcdb3f44ad004a554b56504, type: 3}
+    character: 0
+    Position: 1
+    content: Careful, MM. Compliments make me itchy.
+    options: []
+  - section: 1
+    sprite: {fileID: 4906117127850853646, guid: d10beac44dcdb3f44ad004a554b56504, type: 3}
+    character: 0
+    Position: 1
+    content: "\u2026Thanks. That means something."
+    options:
+    - "I just want to prove I\u2019m not worthless."
+    - Well, dying repeatedly is memorable at least.
+    - This is getting heavy.

@@ -78086,8 +78086,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 203289178386467632, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
       propertyPath: Sequences.Array.size
-      value: 5
+      value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 203289178386467632, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
+      propertyPath: 'Triggers.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 8f2f700ff0ff53a409e5cff4d8030cd9, type: 2}
     - target: {fileID: 203289178386467632, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
       propertyPath: 'Sequences.Array.data[0]'
       value: 
@@ -78099,13 +78103,21 @@ PrefabInstance:
     - target: {fileID: 203289178386467632, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
       propertyPath: 'Sequences.Array.data[2]'
       value: 
-      objectReference: {fileID: 11400000, guid: ebd8d7b9a4a5c6144a399c763072aedf, type: 2}
+      objectReference: {fileID: 11400000, guid: b608886152c16f448b53aa8a19d0d5aa, type: 2}
     - target: {fileID: 203289178386467632, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
       propertyPath: 'Sequences.Array.data[3]'
       value: 
-      objectReference: {fileID: 11400000, guid: 5a48cf8ebb4fa914e914a08668b93396, type: 2}
+      objectReference: {fileID: 11400000, guid: 61691730dff6f0c49a8f030ba1531a1b, type: 2}
     - target: {fileID: 203289178386467632, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
       propertyPath: 'Sequences.Array.data[4]'
+      value: 
+      objectReference: {fileID: 11400000, guid: ebd8d7b9a4a5c6144a399c763072aedf, type: 2}
+    - target: {fileID: 203289178386467632, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
+      propertyPath: 'Sequences.Array.data[5]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 5a48cf8ebb4fa914e914a08668b93396, type: 2}
+    - target: {fileID: 203289178386467632, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
+      propertyPath: 'Sequences.Array.data[6]'
       value: 
       objectReference: {fileID: 11400000, guid: 2cc323bf2f6a37d468eba9a8f6b0b280, type: 2}
     - target: {fileID: 480146214609650630, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}

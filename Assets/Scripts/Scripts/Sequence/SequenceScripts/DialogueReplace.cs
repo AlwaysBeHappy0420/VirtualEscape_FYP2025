@@ -12,6 +12,7 @@ public class DialogueReplace : Sequence
     [Header("Dialogue Setting")]
     public bool OneManShow = false;
     public DialogueSequence[] OptionsDialogue;
+    public bool UseSaveData_ForL22use = false;
     private List<DialogueBox> dialogues;
 
 
@@ -32,6 +33,25 @@ public class DialogueReplace : Sequence
         if(GameSaveData.STEVE_OPENED_UP) dialogues = OptionsDialogue[0].dialogues;
         else if(GameSaveData.STEVE_JOKE) dialogues = OptionsDialogue[1].dialogues;
         else if (GameSaveData.STEVE_GUARD) dialogues = OptionsDialogue[2].dialogues;
+        }
+        else if (SceneManager.GetActiveScene().name == "Level2Stage1")
+        {
+            if(GameSaveData.STEVE_OPENED_UP) dialogues = OptionsDialogue[0].dialogues;
+            else if(GameSaveData.STEVE_JOKE) dialogues = OptionsDialogue[1].dialogues;
+            else if (GameSaveData.STEVE_GUARD) dialogues = OptionsDialogue[2].dialogues;
+        }
+        else if(SceneManager.GetActiveScene().name == "Level2Stage3")
+        {
+            if(UseSaveData_ForL22use)
+            {
+                if(GameSaveData.STEVE_OPENED_UP) dialogues = OptionsDialogue[0].dialogues;
+                else if(GameSaveData.STEVE_JOKE) dialogues = OptionsDialogue[1].dialogues;
+                else if (GameSaveData.STEVE_GUARD) dialogues = OptionsDialogue[2].dialogues;
+            }
+            else
+            {
+                dialogues = OptionsDialogue[GameSaveData.LevelDialogueSelection[SceneManager.GetActiveScene().name]].dialogues;
+            }
         }
         else
         {
@@ -108,8 +128,15 @@ public class DialogueReplace : Sequence
                 if(button.gameObject.CompareTag("Option"))
                 {
                     button.GetComponentInChildren<TMP_Text>().text = currentDialogue.options[index];
+
+                    if(index == 0) button.onClick.AddListener(()=> ButterFlyEffectOption(0));
+                    else if(index == 1) button.onClick.AddListener(()=> ButterFlyEffectOption(1));
+                    else if(index == 2) button.onClick.AddListener(()=> ButterFlyEffectOption(2));
+                    
+
                     index++;
                     button.onClick.AddListener(()=>FinishDialogue());
+
                 }
             }
             dialogueWindow.chatAnimator.SetBool("Player",false);
@@ -134,17 +161,48 @@ public class DialogueReplace : Sequence
             }
             ChangeCharacterTrigger = false;
         }
-        if(currentIndex + 1< dialogues.Count)
-        {
-            if(dialogues[currentIndex + 1].Position != currentDialogue.Position)
+
+            if(currentIndex < dialogues.Count -1)
             {
-            ChangeCharacterTrigger = true;
+                if(dialogues[currentIndex + 1].Position != currentDialogue.Position)
+                {
+                    ChangeCharacterTrigger = true;
+                }
             }
-        }
+        
 
         currentIndex++;
         GameSceneManager.instance.StartCoroutine(PresentDialogue());
     }
+
+    private void ButterFlyEffectOption(int option)
+    {
+        if(SceneManager.GetActiveScene().name == "Level1Stage1")
+        {
+            switch (option)
+            {
+                case 0:
+                GameSaveData.STEVE_OPENED_UP = true;
+                break;
+                case 1:
+                GameSaveData.STEVE_JOKE = true;
+                break;
+                case 2:
+                GameSaveData.STEVE_GUARD = true;
+                break;
+            }
+        }
+        
+        if(!GameSaveData.LevelDialogueSelection.ContainsKey(SceneManager.GetActiveScene().name))
+        {
+            GameSaveData.LevelDialogueSelection.Add(SceneManager.GetActiveScene().name, option);
+        }
+        else
+        {
+            GameSaveData.LevelDialogueSelection[SceneManager.GetActiveScene().name] = option;
+        }
+    }
+
     private void FinishDialogue()
     {
         if(currentDialogue.section == Section.Option)

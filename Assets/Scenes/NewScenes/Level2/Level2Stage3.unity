@@ -27079,12 +27079,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 203289178386467632, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
       propertyPath: Sequences.Array.size
-      value: 4
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 203289178386467632, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
       propertyPath: 'Triggers.Array.data[0]'
       value: 
-      objectReference: {fileID: 11400000, guid: 659cc3335b79cee4991cf9538e2c9624, type: 2}
+      objectReference: {fileID: 11400000, guid: a08ba920622fd05489b232c3d38b4df3, type: 2}
     - target: {fileID: 203289178386467632, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
       propertyPath: 'Sequences.Array.data[0]'
       value: 
@@ -27096,9 +27096,25 @@ PrefabInstance:
     - target: {fileID: 203289178386467632, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
       propertyPath: 'Sequences.Array.data[2]'
       value: 
-      objectReference: {fileID: 11400000, guid: 5a48cf8ebb4fa914e914a08668b93396, type: 2}
+      objectReference: {fileID: 11400000, guid: e610dc8329ecf524aa6e91cec6c6039b, type: 2}
     - target: {fileID: 203289178386467632, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
       propertyPath: 'Sequences.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: a8f35ede09edf4b4a853df60716d02bc, type: 2}
+    - target: {fileID: 203289178386467632, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
+      propertyPath: 'Sequences.Array.data[4]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 86894a8842b239f42ae9ffa01db0ebb0, type: 2}
+    - target: {fileID: 203289178386467632, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
+      propertyPath: 'Sequences.Array.data[5]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 5a48cf8ebb4fa914e914a08668b93396, type: 2}
+    - target: {fileID: 203289178386467632, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
+      propertyPath: 'Sequences.Array.data[6]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 2cc323bf2f6a37d468eba9a8f6b0b280, type: 2}
+    - target: {fileID: 203289178386467632, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
+      propertyPath: 'Sequences.Array.data[7]'
       value: 
       objectReference: {fileID: 11400000, guid: 2cc323bf2f6a37d468eba9a8f6b0b280, type: 2}
     - target: {fileID: 480146214609650630, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
@@ -27178,6 +27194,7 @@ MonoBehaviour:
   _triggered: 1
   enableToggleClosedGround: 1
   enableToggleFlameController: 0
+  enableLightChanging: 0
   _closedGround: {fileID: 1558914592}
   DestroyIt: 0
   DestroyThis: 1
@@ -27185,6 +27202,7 @@ MonoBehaviour:
   OpenedObject: {fileID: 0}
   _activeStatus: 0
   _converyorAsWell: 0
+  volume: {fileID: 0}
 --- !u!1001 &358810057
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -159935,6 +159953,7 @@ MonoBehaviour:
   _triggered: 1
   enableToggleClosedGround: 0
   enableToggleFlameController: 0
+  enableLightChanging: 0
   _closedGround: {fileID: 0}
   DestroyIt: 0
   DestroyThis: 0
@@ -159942,6 +159961,7 @@ MonoBehaviour:
   OpenedObject: {fileID: 0}
   _activeStatus: 0
   _converyorAsWell: 0
+  volume: {fileID: 0}
   enableSpawning: 1
   _objectPrefab: {fileID: 593962926568848292, guid: a1500eb6755645f4c89968b0a7661b08, type: 3}
   enableMultipleObjects: 1

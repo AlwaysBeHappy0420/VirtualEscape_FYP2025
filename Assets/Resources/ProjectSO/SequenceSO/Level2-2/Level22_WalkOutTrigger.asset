@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d122647d77c90e43b002181a3892d85, type: 3}
+  m_Name: Level22_WalkOutTrigger
+  m_EditorClassIdentifier: Assembly-CSharp::WalkOutTrigger
+  _conditionMet: 0
+  finished: 0
+  ConversationNeeded: 1
+  dialogues:
+  - {fileID: 11400000, guid: c130fb0f260d96f4f9b846aeffddec7c, type: 2}
+  - {fileID: 11400000, guid: b40063fd3f62cb0498cbb2cb50468d94, type: 2}
+  - {fileID: 11400000, guid: 5a48cf8ebb4fa914e914a08668b93396, type: 2}

@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ed144db9a254974893f30b2bb439b44, type: 3}
+  m_Name: Level32_Intro
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
+  OneManShow: 0
+  Skippable: 0
+  dialogues:
+  - section: 0
+    sprite: {fileID: 21300000, guid: 61f9252ee13ba8c4ea237bc1a4c81712, type: 3}
+    character: 1
+    Position: 2
+    content: "Steve\u2026 When this ends, I promise I\u2019m giving you the money.
+      All of it. And more."
+    options: []
+  - section: 0
+    sprite: {fileID: 4906117127850853646, guid: d10beac44dcdb3f44ad004a554b56504, type: 3}
+    character: 0
+    Position: 1
+    content: "MM, I\u2014"
+    options: []
+  - section: 0
+    sprite: {fileID: 21300000, guid: 61f9252ee13ba8c4ea237bc1a4c81712, type: 3}
+    character: 1
+    Position: 2
+    content: "And I\u2019m sorry. For dragging you into my obsession."
+    options: []
+  - section: 0
+    sprite: {fileID: 4906117127850853646, guid: d10beac44dcdb3f44ad004a554b56504, type: 3}
+    character: 0
+    Position: 1
+    content: "\u2026Thank you. I\u2019ll finish your research for you \u2014 as your
+      partner and, sometimes, a test subject once again."
+    options: []
+  - section: 0
+    sprite: {fileID: 21300000, guid: 61f9252ee13ba8c4ea237bc1a4c81712, type: 3}
+    character: 1
+    Position: 2
+    content: Why?
+    options: []
+  - section: 0
+    sprite: {fileID: 4906117127850853646, guid: d10beac44dcdb3f44ad004a554b56504, type: 3}
+    character: 0
+    Position: 1
+    content: Because someone believed in me. Finally.
+    options: []
+  - section: 0
+    sprite: {fileID: 21300000, guid: 61f9252ee13ba8c4ea237bc1a4c81712, type: 3}
+    character: 1
+    Position: 2
+    content: "Then let\u2019s prove the world wrong\u2026 together."
+    options: []
+  - section: 0
+    sprite: {fileID: 4906117127850853646, guid: d10beac44dcdb3f44ad004a554b56504, type: 3}
+    character: 0
+    Position: 1
+    content: Yeah. Together.
+    options: []
+  - section: 1
+    sprite: {fileID: 21300000, guid: 61f9252ee13ba8c4ea237bc1a4c81712, type: 3}
+    character: 1
+    Position: 2
+    content: 
+    options:
+    - You gave me a future.
+    - "If I don\u2019t make it, you better use my data for marketing."
+    - "No more talking. Let\u2019s finish this."
