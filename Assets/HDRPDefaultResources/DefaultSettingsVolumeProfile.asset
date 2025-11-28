@@ -1157,49 +1157,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d7fd9488000d3734a9e00ee676215985, type: 3}
   m_Name: DefaultSettingsVolumeProfile
   m_EditorClassIdentifier: 
-  components:
-  - {fileID: 7686318427622180703}
-  - {fileID: -1016694868962581565}
-  - {fileID: 7502528774814404555}
-  - {fileID: 7542669330009093999}
-  - {fileID: 1501199423866068322}
-  - {fileID: 5315503232242033309}
-  - {fileID: 1932259527246508038}
-  - {fileID: 448115243408767295}
-  - {fileID: -7089757308646879465}
-  - {fileID: -8770122170507510650}
-  - {fileID: 4981354747274665315}
-  - {fileID: 5305602202033311358}
-  - {fileID: -8272878068180551217}
-  - {fileID: 5242505421762105520}
-  - {fileID: 4711762174161673264}
-  - {fileID: -5769017753488956929}
-  - {fileID: 5977162597938530104}
-  - {fileID: -8881594074499473669}
-  - {fileID: 2842840913616820823}
-  - {fileID: 1326368903708653429}
-  - {fileID: -7935800281304737774}
-  - {fileID: -6272735762380419834}
-  - {fileID: -726577980365009168}
-  - {fileID: 2635342076389525577}
-  - {fileID: 2166516242963068029}
-  - {fileID: 6429328908430367386}
-  - {fileID: 7675678769638180163}
-  - {fileID: -5620895980462727785}
-  - {fileID: -3242447348681122423}
-  - {fileID: -7336781151050117756}
-  - {fileID: 1809117501754018492}
-  - {fileID: 2534655574902271737}
-  - {fileID: -567047517098284137}
-  - {fileID: -3255247853357448879}
-  - {fileID: -5573400662649646927}
-  - {fileID: -418415005457414083}
-  - {fileID: 5655016165551443632}
-  - {fileID: -7647975479832555846}
-  - {fileID: 4371728897448126209}
-  - {fileID: -336403805023004115}
-  - {fileID: 2794260034821567456}
-  - {fileID: 2956060015799072668}
+  components: []
 --- !u!114 &448115243408767295
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -1780,52 +1738,6 @@ MonoBehaviour:
   saturation:
     m_OverrideState: 1
     m_Value: 0
---- !u!114 &2956060015799072668
-MonoBehaviour:
-  m_ObjectHideFlags: 3
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6bd486065ce11414fa40e631affc4900, type: 3}
-  m_Name: ProbeVolumesOptions
-  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.ProbeVolumesOptions
-  active: 1
-  normalBias:
-    m_OverrideState: 1
-    m_Value: 0.05
-  viewBias:
-    m_OverrideState: 1
-    m_Value: 0.1
-  scaleBiasWithMinProbeDistance:
-    m_OverrideState: 1
-    m_Value: 0
-  samplingNoise:
-    m_OverrideState: 1
-    m_Value: 0.1
-  animateSamplingNoise:
-    m_OverrideState: 1
-    m_Value: 1
-  leakReductionMode:
-    m_OverrideState: 1
-    m_Value: 2
-  minValidDotProductValue:
-    m_OverrideState: 1
-    m_Value: 0.1
-  occlusionOnlyReflectionNormalization:
-    m_OverrideState: 1
-    m_Value: 1
-  intensityMultiplier:
-    m_OverrideState: 1
-    m_Value: 1
-  skyOcclusionIntensityMultiplier:
-    m_OverrideState: 1
-    m_Value: 1
-  worldOffset:
-    m_OverrideState: 1
-    m_Value: {x: 0, y: 0, z: 0}
 --- !u!114 &4371728897448126209
 MonoBehaviour:
   m_ObjectHideFlags: 3

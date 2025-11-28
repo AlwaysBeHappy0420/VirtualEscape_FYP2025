@@ -5,10 +5,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "FirstDeadTrigger", menuName = "Scriptable Objects/TriggerEvents/FirstDeadInStageTrigger")]
 public class FirstDeadTrigger : TriggerEvent
 {
-    [SerializeField] bool ConversationNeeded = false;
     [SerializeField, ShowIf("ConversationNeeded")] Sequence[] dialogues;
-
-    private bool ConversationOnGoing = false;
 
     public override bool Condition()
     {
@@ -37,13 +34,11 @@ public class FirstDeadTrigger : TriggerEvent
 
     IEnumerator Conversation()
     {
-        ConversationOnGoing = true;
         foreach(Sequence dialogue in dialogues)
         {
             dialogue.Execute();
             yield return new WaitUntil(()=> dialogue.Finished());
         }
-        ConversationOnGoing = false;
         finished = true;
     }
 
