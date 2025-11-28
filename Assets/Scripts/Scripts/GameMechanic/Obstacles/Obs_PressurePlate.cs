@@ -14,6 +14,15 @@ public class Obs_PressurePlate : Obstacles
 
     protected override void OnCollisionEnter2D(Collision2D other)
     {
+                
+        if (Activated) GetComponent<SpriteRenderer>().sprite = ActivatedSprite;
+        else GetComponent<SpriteRenderer>().sprite = Normal;
+
+        if(other.gameObject.CompareTag("BigBoss")) 
+        {
+            Activated = !_inverse;
+            return;
+        }
         switch (other.collider.gameObject.layer)
         {
             case int n when n == GameSceneManager.instance.PlayerLayerIndex:
@@ -25,14 +34,20 @@ public class Obs_PressurePlate : Obstacles
                 TriggerInGameEvent();
                 break;
         }
-        
-        if (Activated) GetComponent<SpriteRenderer>().sprite = ActivatedSprite;
-        else GetComponent<SpriteRenderer>().sprite = Normal;
+
         
     }
 
     void OnCollisionStay2D(Collision2D other)
     {
+        if (Activated) GetComponent<SpriteRenderer>().sprite = ActivatedSprite;
+        else GetComponent<SpriteRenderer>().sprite = Normal;
+
+        if(other.gameObject.CompareTag("BigBoss")) 
+        {
+            Activated = !_inverse;
+            return;
+        }
         switch (other.collider.gameObject.layer)
         {
             case int n when n == GameSceneManager.instance.PlayerLayerIndex:
@@ -43,12 +58,20 @@ public class Obs_PressurePlate : Obstacles
                 break;
         }
         
-        if (Activated) GetComponent<SpriteRenderer>().sprite = ActivatedSprite;
-        else GetComponent<SpriteRenderer>().sprite = Normal;
+
     }
 
     protected override void OnCollisionExit2D(Collision2D other)
     {
+                
+        if (Activated) GetComponent<SpriteRenderer>().sprite = ActivatedSprite;
+        else GetComponent<SpriteRenderer>().sprite = Normal;
+
+        if(other.gameObject.CompareTag("BigBoss")) 
+        {
+            Activated = !_inverse;
+            return;
+        }
         switch (other.collider.gameObject.layer)
         {
             case int n when n == GameSceneManager.instance.PlayerLayerIndex:
@@ -58,9 +81,7 @@ public class Obs_PressurePlate : Obstacles
                 Activated = _inverse;
                 break;
         }
-        
-        if (Activated) GetComponent<SpriteRenderer>().sprite = ActivatedSprite;
-        else GetComponent<SpriteRenderer>().sprite = Normal;
+
     }
 
     protected override void OnTriggerEnter2D(Collider2D other)

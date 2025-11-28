@@ -13,9 +13,8 @@ public class Obs_Door : Obstacles
     [SerializeField] bool newLayersNeeded = false;
     [SerializeField, ShowIf("newLayersNeeded")] LayerMask _newActivatedLayers;
     [SerializeField, ShowIf("newLayersNeeded")] LayerMask _newPassableLayers;
+    [SerializeField, ShowIf("newLayersNeeded")] bool ColorInvert = false;
     [SerializeField, ShowIf("enableConnection")] Obs_PressurePlate obs_PressurePlate;
-
-    [SerializeField] ParticleSystem particle;
 
     void Awake()
     {
@@ -62,19 +61,21 @@ public class Obs_Door : Obstacles
             {
                 GetComponent<Collider2D>().excludeLayers = _newActivatedLayers;
                 //play open animation with collider attached
-                if(particle != null)
+                foreach (ParticleSystem particle in GetComponentsInChildren<ParticleSystem>())
                 {
                     var main = particle.main;
-                    main.startColor = new Color(0,0.6f,0.6f,1);
+                    if(!ColorInvert) main.startColor = new Color(0,0f,1f,1);
+                    else main.startColor = new Color(1f,0,0f,1);
                 }
             }
             else
             {
                 GetComponent<Collider2D>().excludeLayers = _newPassableLayers;
-                if(particle != null)
+                foreach (ParticleSystem particle in GetComponentsInChildren<ParticleSystem>())
                 {
                     var pfxMain = particle.main;
-                    pfxMain.startColor = new Color(0.6f,0,0.15f,1);
+                    if(!ColorInvert)pfxMain.startColor = new Color(1f,0,0.0f,1);
+                    else  pfxMain.startColor = new Color(0f,0,1f,1);
                 }
             }
         }

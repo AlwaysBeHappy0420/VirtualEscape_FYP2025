@@ -148,7 +148,7 @@ public class InGameEvents : MonoBehaviour
         StartCoroutine(SceneChangingEffect());
     }
 
-    bool Filmgrain = true;
+    bool Filmgrain = false;
 
     IEnumerator SceneChangingEffect()
     {

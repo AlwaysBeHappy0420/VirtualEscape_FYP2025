@@ -397,7 +397,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 0, g: 0.73469377, b: 1, a: 1}
-      maxColor: {r: 0.3886792, g: 0.3886792, b: 0.3886792, a: 1}
+      maxColor: {r: 1, g: 0.22745098, b: 0, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -5176,7 +5176,6 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   obs_PressurePlate: {fileID: 0}
-  particle: {fileID: 6115047519997959415}
 --- !u!1 &4365635068935966256
 GameObject:
   m_ObjectHideFlags: 0
@@ -5400,7 +5399,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 0, g: 0.73469377, b: 1, a: 1}
-      maxColor: {r: 0.65, g: 0.15, b: 0, a: 1}
+      maxColor: {r: 0, g: 0.0028476715, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
