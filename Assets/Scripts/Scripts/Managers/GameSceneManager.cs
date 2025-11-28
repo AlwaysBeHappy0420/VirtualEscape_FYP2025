@@ -11,6 +11,8 @@ public class GameSceneManager : MonoBehaviour
     public CameraManager cameraManager;
     public SettingsSO gameSettingsSO;
 
+    public int DeadCount = 0;
+
     [Header("Game Info")]
     public bool GameStarted = false;
     public bool GamePaused = false;
@@ -148,6 +150,7 @@ public class GameSceneManager : MonoBehaviour
 
     IEnumerator PlayDeadandRespawnAnimation(object o)
     {
+
         PausedAction = true;
         GameObject corpse = Instantiate(CorpsePrefab);
         corpse.GetComponent<Corpse>()._instantLock = (bool)o;
@@ -180,6 +183,7 @@ public class GameSceneManager : MonoBehaviour
             yield return new WaitForSeconds(0.5f);
             // animator.SetTrigger("Stop");
             yield return new WaitForSeconds(0.5f);
+            DeadCount ++;
             // Destroy(portal);
         }
     }

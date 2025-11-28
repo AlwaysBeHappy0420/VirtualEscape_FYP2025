@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using UnityEditor.SearchService;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 [CreateAssetMenu(fileName = "DialogueReplacable", menuName = "Scriptable Objects/Sequence/DialogueReplacable")]
@@ -25,9 +27,16 @@ public class DialogueReplace : Sequence
         finished = false;
         GameSceneManager.instance.GamePaused = true;
         currentIndex = 0;
+        if(SceneManager.GetActiveScene().name == "Level1Stage1")
+        {
         if(GameSaveData.STEVE_OPENED_UP) dialogues = OptionsDialogue[0].dialogues;
         else if(GameSaveData.STEVE_JOKE) dialogues = OptionsDialogue[1].dialogues;
         else if (GameSaveData.STEVE_GUARD) dialogues = OptionsDialogue[2].dialogues;
+        }
+        else
+        {
+            dialogues = OptionsDialogue[GameSaveData.LevelDialogueSelection[SceneManager.GetActiveScene().name]].dialogues;
+        }
         
         dialogueObject = Instantiate(Resources.Load<GameObject>("New/Prefabs/UI_Prefabs/DialogueWindow"), GameObject.FindGameObjectWithTag("MainCanvas").transform);
         dialogueWindow = dialogueObject.GetComponent<DialogueWindow>();

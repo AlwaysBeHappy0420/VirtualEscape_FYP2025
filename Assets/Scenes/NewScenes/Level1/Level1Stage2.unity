@@ -26622,7 +26622,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 203289178386467632, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
       propertyPath: Triggers.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 203289178386467632, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
       propertyPath: Sequences.Array.size
@@ -26632,6 +26632,10 @@ PrefabInstance:
       propertyPath: 'Triggers.Array.data[0]'
       value: 
       objectReference: {fileID: 11400000, guid: 659cc3335b79cee4991cf9538e2c9624, type: 2}
+    - target: {fileID: 203289178386467632, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
+      propertyPath: 'Triggers.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 615f9b899f9138748bfaf991b4753d44, type: 2}
     - target: {fileID: 203289178386467632, guid: e7fbc8c0f7cc5f648b65829ac698a92a, type: 3}
       propertyPath: 'Sequences.Array.data[0]'
       value: 
@@ -37114,6 +37118,7 @@ MonoBehaviour:
   _triggered: 1
   enableToggleClosedGround: 0
   enableToggleFlameController: 0
+  enableLightChanging: 0
   _closedGround: {fileID: 0}
   DestroyIt: 0
   DestroyThis: 0
@@ -37121,6 +37126,7 @@ MonoBehaviour:
   OpenedObject: {fileID: 0}
   _activeStatus: 0
   _converyorAsWell: 0
+  volume: {fileID: 0}
 --- !u!1 &1364873346
 GameObject:
   m_ObjectHideFlags: 0
@@ -37478,6 +37484,7 @@ MonoBehaviour:
   _triggered: 1
   enableToggleClosedGround: 1
   enableToggleFlameController: 0
+  enableLightChanging: 0
   _closedGround: {fileID: 1158253897}
   DestroyIt: 0
   DestroyThis: 0
@@ -37485,6 +37492,7 @@ MonoBehaviour:
   OpenedObject: {fileID: 0}
   _activeStatus: 0
   _converyorAsWell: 0
+  volume: {fileID: 0}
 --- !u!61 &1465474957 stripped
 BoxCollider2D:
   m_CorrespondingSourceObject: {fileID: 2914397959168061295, guid: ad891190f9c1af945ab6c3520b3e275e, type: 3}

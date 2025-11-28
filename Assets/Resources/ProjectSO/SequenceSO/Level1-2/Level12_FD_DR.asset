@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6947058d069c83e4c90dd841a1124500, type: 3}
-  m_Name: DialogueReplacable
+  m_Name: Level12_FD_DR
   m_EditorClassIdentifier: Assembly-CSharp::DialogueReplace
   OneManShow: 0
   OptionsDialogue:
-  - {fileID: 11400000, guid: d5d3fc7b264d8b847ae58ff9c7e26b0b, type: 2}
-  - {fileID: 11400000, guid: 6e8f516526a24184d879e77bc758ff5c, type: 2}
-  - {fileID: 11400000, guid: 4f487affe877d6e418a491f517abdbda, type: 2}
+  - {fileID: 11400000, guid: 9e86f4cd748724d4482e2d7470fc664b, type: 2}
+  - {fileID: 11400000, guid: 54ececf4cf5d57943895f7e5ccfe3f46, type: 2}
+  - {fileID: 11400000, guid: 9ff4467f5d0e7894fa14482b8ed3ba5d, type: 2}

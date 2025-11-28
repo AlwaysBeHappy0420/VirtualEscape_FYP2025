@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ea376d7f9184a84b8ea06c8e86136c3, type: 3}
+  m_Name: Level12_FirstDeadTrigger
+  m_EditorClassIdentifier: Assembly-CSharp::FirstDeadTrigger
+  _conditionMet: 0
+  finished: 1
+  ConversationNeeded: 1
+  dialogues:
+  - {fileID: 11400000, guid: c130fb0f260d96f4f9b846aeffddec7c, type: 2}
+  - {fileID: 11400000, guid: f48f9e80ae21ee04b98b3169ac91c01c, type: 2}
+  - {fileID: 11400000, guid: fd5683636ca83aa40918b9e3d845c2d8, type: 2}
+  - {fileID: 11400000, guid: 5a48cf8ebb4fa914e914a08668b93396, type: 2}

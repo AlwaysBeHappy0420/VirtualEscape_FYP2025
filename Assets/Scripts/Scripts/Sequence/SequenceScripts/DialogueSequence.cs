@@ -128,6 +128,7 @@ public class DialogueSequence : Sequence
                     if(index == 0) button.onClick.AddListener(()=> ButterFlyEffectOption(0));
                     else if(index == 1) button.onClick.AddListener(()=> ButterFlyEffectOption(1));
                     else if(index == 2) button.onClick.AddListener(()=> ButterFlyEffectOption(2));
+                    
 
                     index++;
                     button.onClick.AddListener(()=>FinishDialogue());
@@ -172,19 +173,29 @@ public class DialogueSequence : Sequence
 
     private void ButterFlyEffectOption(int option)
     {
-        if(SceneManager.GetActiveScene().name != "Level1Stage1") return;
-
-        switch (option)
+        if(SceneManager.GetActiveScene().name == "Level1Stage1")
         {
-            case 0:
-            GameSaveData.STEVE_OPENED_UP = true;
-            break;
-            case 1:
-            GameSaveData.STEVE_JOKE = true;
-            break;
-            case 2:
-            GameSaveData.STEVE_GUARD = true;
-            break;
+            switch (option)
+            {
+                case 0:
+                GameSaveData.STEVE_OPENED_UP = true;
+                break;
+                case 1:
+                GameSaveData.STEVE_JOKE = true;
+                break;
+                case 2:
+                GameSaveData.STEVE_GUARD = true;
+                break;
+            }
+        }
+        
+        if(!GameSaveData.LevelDialogueSelection.ContainsKey(SceneManager.GetActiveScene().name))
+        {
+            GameSaveData.LevelDialogueSelection.Add(SceneManager.GetActiveScene().name, option);
+        }
+        else
+        {
+            GameSaveData.LevelDialogueSelection[SceneManager.GetActiveScene().name] = option;
         }
     }
 
