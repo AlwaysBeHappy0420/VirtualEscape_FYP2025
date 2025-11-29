@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class Settings : MonoBehaviour
@@ -49,5 +50,10 @@ public class Settings : MonoBehaviour
     {
         GameSaveData.instance.settingsSO.SFXVolume = (int)volume;
         GameSaveData.instance.RefreshSFXSourceVolume();
+    }
+
+    public void LoadTutorial()
+    {
+        SceneManager.LoadScene("Tutorial");
     }
 }

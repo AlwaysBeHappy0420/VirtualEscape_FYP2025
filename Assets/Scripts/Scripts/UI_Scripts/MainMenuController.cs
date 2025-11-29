@@ -55,6 +55,6 @@ public class MainMenuController : MonoBehaviour
     
     void CreditMenu()
     {
-        //empty
+        SceneManager.LoadScene("Credit");
     }
 }
