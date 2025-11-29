@@ -11,6 +11,7 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] Button Settings;
     [SerializeField] Button Credit;
 
+    private AudioSource player;
 
     void Start()
     {
@@ -19,6 +20,17 @@ public class MainMenuController : MonoBehaviour
         Quit.onClick.AddListener(() => QuitAction());
         Settings.onClick.AddListener(() => OpenSetting());
         Credit.onClick.AddListener(() => CreditMenu());
+
+        if(GetComponent<AudioSource>() == null)
+        {
+            player = gameObject.AddComponent<AudioSource>();
+            GameSaveData.instance.BGMList.Add(player);
+            player.playOnAwake = false;
+            player.loop = true;
+            player.clip = Resources.Load<AudioClip>("New/SoundEffects/Finished_MainMenuBGM");
+            player.Play();
+        }
+        GameSaveData.instance.RefreshBGMSourceVolume();
     }
 
     void PlayGame()

@@ -12,4 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 061a63d2a63aa7d4992b0bf29e6560c6, type: 3}
   m_Name: GameSettingsSO
   m_EditorClassIdentifier: 
+  MasterVolume: 100
+  BGMVolume: 50
+  SFXVolume: 20
   CameraMoveSpeed: 0.75

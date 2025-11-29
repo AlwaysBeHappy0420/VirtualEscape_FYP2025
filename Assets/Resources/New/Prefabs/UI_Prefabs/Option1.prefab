@@ -150,6 +150,7 @@ GameObject:
   - component: {fileID: 4465375480147015545}
   - component: {fileID: 5836053649842056408}
   - component: {fileID: 682994408395736152}
+  - component: {fileID: 9126375192266728172}
   m_Layer: 5
   m_Name: Option1
   m_TagString: Option
@@ -259,3 +260,15 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &9126375192266728172
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7553705480007928242}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57b97abe689cb4c41bfcd54da0edbdbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OptionSelection

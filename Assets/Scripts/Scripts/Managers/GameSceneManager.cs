@@ -9,7 +9,6 @@ public class GameSceneManager : MonoBehaviour
     public StageInfo stageInfo;
     public EventInfo eventInfo;
     public CameraManager cameraManager;
-    public SettingsSO gameSettingsSO;
 
     public int DeadCount = 0;
 
@@ -49,6 +48,8 @@ public class GameSceneManager : MonoBehaviour
     public const string _playerDeadEventName = "PlayerDead";
     public static GameSceneManager instance;
 
+    private AudioSource player;
+
     private void Awake()
     {
         instance = this;
@@ -83,6 +84,16 @@ public class GameSceneManager : MonoBehaviour
 
     void Start()
     {
+        if(GetComponent<AudioSource>() == null)
+        {
+            player = gameObject.AddComponent<AudioSource>();
+            GameSaveData.instance.BGMList.Add(player);
+            player.playOnAwake = false;
+            player.loop = true;
+            player.clip = Resources.Load<AudioClip>("New/SoundEffects/Finished_GameActualBGM");
+            player.Play();
+            GameSaveData.instance.RefreshBGMSourceVolume();
+        }
         SaveSystem.Save(SceneManager.GetActiveScene().name, stageInfo.PlayerStartPos.gameObject);
         ExecuteEvents();
         PlayerGroundList.Add(GameObject.FindGameObjectWithTag("Player"));
@@ -108,7 +119,6 @@ public class GameSceneManager : MonoBehaviour
         if (CorpseList.Count <= stageInfo.CorpseLimit) return;
         RemoveCorpseFromList(CorpseList[0]);
     }
-
     public void RemoveCorpseFromList(GameObject obj)
     {
         CorpseList.Remove(obj);

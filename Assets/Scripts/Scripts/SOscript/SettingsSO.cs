@@ -5,10 +5,12 @@ using UnityEngine;
 public class SettingsSO : ScriptableObject
 {
     [Header("Volume_PlaceHolder")]
-    public int MasterVolume_PlaceHolder = 50;
-    public int BGMVolume_PlaceHolder = 50;
-    public int CharacterVolume_PlaceHolder = 50;
-    public int SFXVolume_PlaceHolder = 50;
+    [Range(0,100)]
+    public int MasterVolume = 50;
+    [Range(0,100)]
+    public int BGMVolume = 50;
+    [Range(0,100)]
+    public int SFXVolume = 50;
 
     [Header("Gameplay")]
     public float CameraMoveSpeed = 1.0f;
