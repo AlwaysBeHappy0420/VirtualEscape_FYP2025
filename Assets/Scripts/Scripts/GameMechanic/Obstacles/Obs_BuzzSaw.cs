@@ -2,6 +2,19 @@ using UnityEngine;
 
 public class Obs_BuzzSaw : Obstacles
 {
+    private AudioSource SFXplayer;
+    protected override void Start()
+    {
+        if(SFXplayer == null) 
+        {
+            SFXplayer = gameObject.AddComponent<AudioSource>();
+            SFXplayer.playOnAwake = false;
+            SFXplayer.loop = true;
+            SFXplayer.clip = Resources.Load<AudioClip>("New/SoundEffects/Finished_Buzzsaw");
+            SFXplayer.Play();
+        }
+    }
+
     protected override void OnCollisionEnter2D(Collision2D other)
     {
         switch (other.collider.gameObject.layer)

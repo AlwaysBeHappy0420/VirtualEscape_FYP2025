@@ -55,7 +55,7 @@ public class DialogueSequence : Sequence
         dialogueObject = Instantiate(Resources.Load<GameObject>("New/Prefabs/UI_Prefabs/DialogueWindow"), GameObject.FindGameObjectWithTag("MainCanvas").transform);
         dialogueWindow = dialogueObject.GetComponent<DialogueWindow>();
 
-        if(!Skippable) dialogueWindow.SkipButton.gameObject.SetActive(false);
+         dialogueWindow.SkipButton.gameObject.SetActive(Skippable);
 
         currentDialogue = dialogues[currentIndex];
 

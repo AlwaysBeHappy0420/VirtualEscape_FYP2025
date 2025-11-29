@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Level23_Intro2
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
   OneManShow: 0
-  Skippable: 1
+  Skippable: 0
   dialogues:
   - section: 0
     sprite: {fileID: 4906117127850853646, guid: d10beac44dcdb3f44ad004a554b56504, type: 3}

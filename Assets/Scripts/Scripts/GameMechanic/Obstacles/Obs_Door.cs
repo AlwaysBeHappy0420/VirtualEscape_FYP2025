@@ -16,6 +16,7 @@ public class Obs_Door : Obstacles
     [SerializeField, ShowIf("newLayersNeeded")] bool ColorInvert = false;
     [SerializeField, ShowIf("enableConnection")] Obs_PressurePlate obs_PressurePlate;
 
+private AudioSource SFXplayer;
     void Awake()
     {
         animator = GetComponent<Animator>();
@@ -23,7 +24,17 @@ public class Obs_Door : Obstacles
     }
     protected override void Start()
     {
-        
+        if(SFXplayer == null) 
+        {
+            SFXplayer = gameObject.AddComponent<AudioSource>();
+            SFXplayer.playOnAwake = false;
+            GameSaveData.instance.SFXList.Add(SFXplayer);
+            GameSaveData.instance.RefreshSFXSourceVolume();
+            if(SFXplayer.volume >= 0.2f)
+            {
+                SFXplayer.volume = 0.2f;
+            }
+        }
     }
     void Update()
     {
@@ -40,7 +51,6 @@ public class Obs_Door : Obstacles
                 {
                     light.color = new Color(0, 1, 0, 0.25f);
                 }
-
 
             }
             else
@@ -67,6 +77,8 @@ public class Obs_Door : Obstacles
                     if(!ColorInvert) main.startColor = new Color(0,0f,1f,1);
                     else main.startColor = new Color(1f,0,0f,1);
                 }
+                if(SFXplayer.isPlaying) return;
+                SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_HoloDoorHissing"));
             }
             else
             {
@@ -77,16 +89,22 @@ public class Obs_Door : Obstacles
                     if(!ColorInvert)pfxMain.startColor = new Color(1f,0,0.0f,1);
                     else  pfxMain.startColor = new Color(0f,0,1f,1);
                 }
+                if(SFXplayer.isPlaying) return;
+                SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_HoloDoorHissing"));
             }
         }
     }
 
     protected override void OnCollisionEnter2D(Collision2D other)
     {
+        if(other.gameObject.layer == GameSceneManager.instance.PlayerLayerIndex || other.gameObject.layer == GameSceneManager.instance.CorpseLayerIndex)
+        SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_HoloDoorChanging"));
     }
 
     protected override void OnCollisionExit2D(Collision2D other)
     {
+        if(other.gameObject.layer == GameSceneManager.instance.PlayerLayerIndex || other.gameObject.layer == GameSceneManager.instance.CorpseLayerIndex)
+        SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_HoloDoorChanging"));
     }
 
     protected override void OnTriggerEnter2D(Collider2D other)

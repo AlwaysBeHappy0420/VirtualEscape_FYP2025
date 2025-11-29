@@ -18,3 +18,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: cacafaf7f01091142913e500b0b41c77, type: 2}
   - {fileID: 11400000, guid: afd9aec742146b849bf640c7a0e15a39, type: 2}
   UseSaveData_ForL22use: 1
+  Skippable: 0

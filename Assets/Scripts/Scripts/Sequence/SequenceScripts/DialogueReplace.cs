@@ -15,6 +15,7 @@ public class DialogueReplace : Sequence
     private List<DialogueBox> dialogues;
 
 
+    public bool Skippable = true;
     GameObject dialogueObject;
     DialogueWindow dialogueWindow;
     private int currentIndex = 0;
@@ -59,7 +60,7 @@ public class DialogueReplace : Sequence
         
         dialogueObject = Instantiate(Resources.Load<GameObject>("New/Prefabs/UI_Prefabs/DialogueWindow"), GameObject.FindGameObjectWithTag("MainCanvas").transform);
         dialogueWindow = dialogueObject.GetComponent<DialogueWindow>();
-
+        dialogueWindow.SkipButton.gameObject.SetActive(Skippable);
         currentDialogue = dialogues[currentIndex];
 
         dialogueWindow.DisplayButton.onClick.AddListener(() => NextDialogue());

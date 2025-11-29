@@ -28699,6 +28699,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 250152547}
     m_Modifications:
+    - target: {fileID: 1815304367347643297, guid: d38d3e85e22f0644f9a4969854a39ef5, type: 3}
+      propertyPath: _lockCorpse
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4737138982225700466, guid: d38d3e85e22f0644f9a4969854a39ef5, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.47674
@@ -28717,7 +28721,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4737138982225700466, guid: d38d3e85e22f0644f9a4969854a39ef5, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 4.32
+      value: 5.18
       objectReference: {fileID: 0}
     - target: {fileID: 4737138982225700466, guid: d38d3e85e22f0644f9a4969854a39ef5, type: 3}
       propertyPath: m_LocalPosition.z
@@ -30487,11 +30491,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4342667871606715092, guid: e9effcededd2bf448be9ac9467952f24, type: 3}
       propertyPath: m_SortingLayer
-      value: 5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4342667871606715092, guid: e9effcededd2bf448be9ac9467952f24, type: 3}
       propertyPath: m_SortingLayerID
-      value: -344317407
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4633440344909431453, guid: e9effcededd2bf448be9ac9467952f24, type: 3}
       propertyPath: m_Name

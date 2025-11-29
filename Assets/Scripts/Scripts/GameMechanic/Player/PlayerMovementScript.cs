@@ -34,6 +34,8 @@ public class PlayerMovementScript : MonoBehaviour
     [SerializeField] bool coyoteJump = false;
     public static PlayerMovementScript instance;
 
+    private AudioSource SFXplayer;
+
     private void Awake()
     {
         instance = this;
@@ -48,6 +50,11 @@ public class PlayerMovementScript : MonoBehaviour
     private void Start()
     {
         GravityScale = playerStatsReference.GravityScale;
+        SFXplayer = gameObject.AddComponent<AudioSource>();
+        GameSaveData.instance.SFXList.Add(SFXplayer);
+        SFXplayer.playOnAwake = false;
+        SFXplayer.loop = false;
+        GameSaveData.instance.RefreshSFXSourceVolume();
     }
     void Update()
     {
@@ -61,8 +68,24 @@ public class PlayerMovementScript : MonoBehaviour
         CheckCondition();
         PlayerInput();
         AnimatorInput();
+        SoundOutPut();        
+
+
         
         //////
+        /// 
+        void SoundOutPut()
+        {
+            if(SFXplayer.isPlaying) return;
+            if(IsRunning)
+            {
+                //SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_Running"));
+            }
+            else if (IsDoingJump)
+            {
+                SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_Jumping"));
+            }
+        }
 
         void CheckCondition()
         {
@@ -113,7 +136,7 @@ public class PlayerMovementScript : MonoBehaviour
                 IsFalling = false;
             }
 
-            if (rb.linearVelocityY == 0.0f)
+            if (rb.linearVelocityY <= 0.0f)
             {
                 IsDoingJump = false;
             }
@@ -125,10 +148,10 @@ public class PlayerMovementScript : MonoBehaviour
             if(CheckForGroundDistance()<= 0.0f)
             {
                 OnGround = true;
-                            coyoteJump = false;
-            fallingTimeFromPlatform = 0;
-            if (!DoubleJumpEnabled) jumpTimesCounts = 1;
-            else jumpTimesCounts = 2;
+                coyoteJump = false;
+                fallingTimeFromPlatform = 0;
+                if (!DoubleJumpEnabled) jumpTimesCounts = 1;
+                else jumpTimesCounts = 2;
             }
 
             if(transform.position.y <= -20.0f)
@@ -274,6 +297,11 @@ public class PlayerMovementScript : MonoBehaviour
             return maxDistance;
         }
     }
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if(collision.gameObject.CompareTag("Ground"))
+        SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_Landing"));
+    }
 
     private void FixedUpdate()
     {
@@ -408,6 +436,7 @@ public class PlayerMovementScript : MonoBehaviour
     {
         if (KIO)
         {
+            SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_Dying"));
             GameEventsManager.TriggerEvent(GameSceneManager._playerDeadEventName, InstantLock);
             animator.SetFloat("_veloY", -1);
             animator.SetBool("IsJumping", false);

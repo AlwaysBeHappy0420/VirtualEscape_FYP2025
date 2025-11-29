@@ -7,9 +7,18 @@ public class Obs_PressurePlate : Obstacles
 
     [SerializeField] Sprite ActivatedSprite;
     [SerializeField] Sprite Normal;
+
+    private AudioSource SFXplayer;
     protected override void Start()
     {
         Activated = _inverse;
+        if(SFXplayer == null) 
+        {
+            SFXplayer = gameObject.AddComponent<AudioSource>();
+            GameSaveData.instance.SFXList.Add(SFXplayer);
+            SFXplayer.playOnAwake = false;
+            GameSaveData.instance.RefreshSFXSourceVolume();
+        }
     }
 
     void Update()
@@ -20,7 +29,6 @@ public class Obs_PressurePlate : Obstacles
 
     protected override void OnCollisionEnter2D(Collision2D other)
     {
-            
         if(other.gameObject.CompareTag("BigBoss")) 
         {
             Activated = !_inverse;
@@ -31,10 +39,14 @@ public class Obs_PressurePlate : Obstacles
             case int n when n == GameSceneManager.instance.PlayerLayerIndex:
                 Activated = !_inverse;
                 TriggerInGameEvent();
+                if(SFXplayer.isPlaying) return;
+                SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_PressurePlate"));
                 break;
             case int n when n == GameSceneManager.instance.CorpseLayerIndex:
                 Activated = !_inverse;
                 TriggerInGameEvent();
+                if(SFXplayer.isPlaying) return;
+                SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_PressurePlate"));
                 break;
         }
 
@@ -73,9 +85,13 @@ public class Obs_PressurePlate : Obstacles
         {
             case int n when n == GameSceneManager.instance.PlayerLayerIndex:
                 Activated = _inverse;
+                if(SFXplayer.isPlaying) return;
+                SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_PressurePlate"));
                 break;
             case int n when n == GameSceneManager.instance.CorpseLayerIndex:
                 Activated = _inverse;
+                if(SFXplayer.isPlaying) return;
+                SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_PressurePlate"));
                 break;
         }
 

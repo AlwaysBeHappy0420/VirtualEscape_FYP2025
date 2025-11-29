@@ -48,7 +48,8 @@ public class GameSceneManager : MonoBehaviour
     public const string _playerDeadEventName = "PlayerDead";
     public static GameSceneManager instance;
 
-    private AudioSource player;
+    private AudioSource BGM;
+    private AudioSource RandomFactorySoundplayer;
 
     private void Awake()
     {
@@ -86,12 +87,18 @@ public class GameSceneManager : MonoBehaviour
     {
         if(GetComponent<AudioSource>() == null)
         {
-            player = gameObject.AddComponent<AudioSource>();
-            GameSaveData.instance.BGMList.Add(player);
-            player.playOnAwake = false;
-            player.loop = true;
-            player.clip = Resources.Load<AudioClip>("New/SoundEffects/Finished_GameActualBGM");
-            player.Play();
+            BGM = gameObject.AddComponent<AudioSource>();
+            RandomFactorySoundplayer = gameObject.AddComponent<AudioSource>();
+            GameSaveData.instance.BGMList.Add(BGM);
+            GameSaveData.instance.BGMList.Add(RandomFactorySoundplayer);
+            BGM.playOnAwake = false;
+            RandomFactorySoundplayer.playOnAwake = false;
+            BGM.loop = true;
+            RandomFactorySoundplayer.loop = true;
+            BGM.clip = Resources.Load<AudioClip>("New/SoundEffects/Finished_GameActualBGM");
+            RandomFactorySoundplayer.clip = Resources.Load<AudioClip>("New/SoundEffects/Finished_FactorySound");
+            BGM.Play();
+            RandomFactorySoundplayer.Play();
             GameSaveData.instance.RefreshBGMSourceVolume();
         }
         SaveSystem.Save(SceneManager.GetActiveScene().name, stageInfo.PlayerStartPos.gameObject);
