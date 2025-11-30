@@ -16,7 +16,7 @@ public class DataParticle : MonoBehaviour
     {
         timer += Time.deltaTime;
 
-        if(timer >= 5.0f)
+        if(timer >= 1.0f)
         {
         GetComponent<ParticleSystemRenderer>().material = sprites[Random.Range(0, sprites.Length -1)];
         timer = 0.0f;
