@@ -9,6 +9,7 @@ public class Obs_CheckPoint : Obstacles
 
     Animator animator;
     SpriteRenderer spriteRenderer;
+    AudioSource SFXplayer;
 
     void Awake()
     {
@@ -16,8 +17,20 @@ public class Obs_CheckPoint : Obstacles
         spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
+    protected override void Start()
+    {
+        if(SFXplayer == null)
+        {
+            SFXplayer = gameObject.AddComponent<AudioSource>();
+            SFXplayer.playOnAwake = false;
+            GameSaveData.instance.SFXList.Add(SFXplayer);
+            GameSaveData.instance.RefreshSFXSourceVolume();
+        }
+    }
+
     private void Update()
     {
+        if(SFXplayer.volume >= 0.8f) SFXplayer.volume = 0.8f;
         if (SaveSystem.GetData(SceneManager.GetActiveScene().name) == null) return;
         if(SaveSystem.GetData(SceneManager.GetActiveScene().name).SavedPosition != transform.position)
         {
@@ -37,6 +50,11 @@ public class Obs_CheckPoint : Obstacles
 
     protected override void OnTriggerEnter2D(Collider2D other)
     {
+        if(!Activated)
+        {
+            if(!SFXplayer.isPlaying)
+            SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_CheckPoint"));
+        }
         switch (other.gameObject.layer)
         {
             case int layerindex when layerindex == GameSceneManager.instance.PlayerLayerIndex:

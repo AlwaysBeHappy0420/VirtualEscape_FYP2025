@@ -52,7 +52,7 @@ MonoBehaviour:
   m_Intensity: 4
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 9958edb4e95bba4f05dca49189730716f1eea0d235be33d2000000009539caabb5f360cf21227aeb
+  m_ApplyToSortingLayers: 00000000
   m_LightCookieSprite: {fileID: -6485294873642695249, guid: 786ecd0caedd29541b4f4ad7a607f3a1, type: 3}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -96,8 +96,8 @@ GameObject:
   - component: {fileID: 7790259678168000471}
   - component: {fileID: 9034872573050534615}
   - component: {fileID: 3298805022216176899}
-  - component: {fileID: 4795964832129594840}
   - component: {fileID: 8500377310882111845}
+  - component: {fileID: 4879265810317563064}
   m_Layer: 7
   m_Name: Body
   m_TagString: Untagged
@@ -218,26 +218,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!254 &4795964832129594840
-RelativeJoint2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4503530790629991471}
-  m_Enabled: 1
-  serializedVersion: 4
-  m_EnableCollision: 0
-  m_ConnectedRigidBody: {fileID: 857754086990266762}
-  m_BreakForce: Infinity
-  m_BreakTorque: Infinity
-  m_BreakAction: 3
-  m_MaxForce: 10000
-  m_MaxTorque: 10000
-  m_CorrectionScale: 0.3
-  m_AutoConfigureOffset: 1
-  m_LinearOffset: {x: -0.55, y: -0.04499995}
-  m_AngularOffset: 0
 --- !u!70 &8500377310882111845
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -275,6 +255,25 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 0.25, y: 0.125}
   m_Direction: 1
+--- !u!256 &4879265810317563064
+FrictionJoint2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4503530790629991471}
+  m_Enabled: 1
+  serializedVersion: 4
+  m_EnableCollision: 0
+  m_ConnectedRigidBody: {fileID: 857754086990266762}
+  m_BreakForce: Infinity
+  m_BreakTorque: Infinity
+  m_BreakAction: 3
+  m_AutoConfigureConnectedAnchor: 1
+  m_Anchor: {x: 0, y: 0}
+  m_ConnectedAnchor: {x: 0.15714282, y: 0.012857125}
+  m_MaxForce: 1
+  m_MaxTorque: 1
 --- !u!1 &6162407956153843369
 GameObject:
   m_ObjectHideFlags: 0
@@ -447,7 +446,7 @@ MonoBehaviour:
   m_Intensity: 4
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 9958edb4e95bba4f05dca49189730716f1eea0d235be33d2000000009539caabb5f360cf21227aeb
+  m_ApplyToSortingLayers: 00000000
   m_LightCookieSprite: {fileID: -3331167978244021273, guid: 4bb6d828d4e1ce54391cba8d22a35f3d, type: 3}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0

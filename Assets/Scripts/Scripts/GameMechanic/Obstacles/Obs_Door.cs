@@ -74,11 +74,9 @@ private AudioSource SFXplayer;
                 foreach (ParticleSystem particle in GetComponentsInChildren<ParticleSystem>())
                 {
                     var main = particle.main;
-                    if(!ColorInvert) main.startColor = new Color(0,0f,1f,1);
+                    if(!ColorInvert) main.startColor = new Color(0,0.75f,1f,1);
                     else main.startColor = new Color(1f,0,0f,1);
                 }
-                if(SFXplayer.isPlaying) return;
-                SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_HoloDoorHissing"));
             }
             else
             {
@@ -87,10 +85,9 @@ private AudioSource SFXplayer;
                 {
                     var pfxMain = particle.main;
                     if(!ColorInvert)pfxMain.startColor = new Color(1f,0,0.0f,1);
-                    else  pfxMain.startColor = new Color(0f,0,1f,1);
+                    else  pfxMain.startColor = new Color(0f,0.75f,1f,1);
                 }
-                if(SFXplayer.isPlaying) return;
-                SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_HoloDoorHissing"));
+
             }
         }
     }

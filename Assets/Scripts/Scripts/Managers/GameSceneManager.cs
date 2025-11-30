@@ -109,6 +109,10 @@ public class GameSceneManager : MonoBehaviour
     }
     private void Update()
     {
+        if(RandomFactorySoundplayer.volume >= 0.2f)
+        {
+            RandomFactorySoundplayer.volume = 0.2f;
+        }
         if (!GameStarted) return;
         if (GamePaused) return;
         PlayerMovementScript.instance.enabled = !PausedAction;

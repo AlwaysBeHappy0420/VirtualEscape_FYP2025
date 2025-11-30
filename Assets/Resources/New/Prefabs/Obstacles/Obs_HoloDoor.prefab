@@ -5175,6 +5175,7 @@ MonoBehaviour:
   _newPassableLayers:
     serializedVersion: 2
     m_Bits: 0
+  ColorInvert: 0
   obs_PressurePlate: {fileID: 0}
 --- !u!1 &4365635068935966256
 GameObject:
@@ -5399,7 +5400,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 0, g: 0.73469377, b: 1, a: 1}
-      maxColor: {r: 0, g: 0.0028476715, b: 1, a: 1}
+      maxColor: {r: 0, g: 0.75, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}

@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: GameSettingsSO
   m_EditorClassIdentifier: 
   MasterVolume: 100
-  BGMVolume: 50
-  SFXVolume: 20
+  BGMVolume: 0
+  SFXVolume: 100
   CameraMoveSpeed: 0.75

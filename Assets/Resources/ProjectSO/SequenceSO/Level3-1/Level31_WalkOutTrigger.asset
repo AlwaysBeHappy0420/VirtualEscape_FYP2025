@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d122647d77c90e43b002181a3892d85, type: 3}
   m_Name: Level31_WalkOutTrigger
   m_EditorClassIdentifier: Assembly-CSharp::WalkOutTrigger
-  _conditionMet: 0
+  _conditionMet: 1
   finished: 0
   ConversationNeeded: 1
   dialogues:
   - {fileID: 11400000, guid: c130fb0f260d96f4f9b846aeffddec7c, type: 2}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: da7a0817e43a3784981b5d6e51045c85, type: 2}
   - {fileID: 11400000, guid: 5a48cf8ebb4fa914e914a08668b93396, type: 2}
