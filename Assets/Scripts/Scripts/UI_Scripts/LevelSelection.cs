@@ -35,7 +35,7 @@ public class LevelSelection : MonoBehaviour
         LevelButton.onClick.AddListener(()=> LoadLevel());
 
         currentPage = 0;
-        for(int i = 0;i<9;i++) //Level Counts
+        for(int i = 0;i<=GameSaveData.GameProgression;i++) //Level Counts
         {
             LevelsPages.Add(Instantiate(Resources.Load<GameObject>("New/Prefabs/UI_Prefabs/Page"), Pages.transform));
 
@@ -44,6 +44,9 @@ public class LevelSelection : MonoBehaviour
         }
 
         PrevButton.gameObject.SetActive(false);
+        if(GameSaveData.GameProgression <= 0)
+        NextButton.gameObject.SetActive(false);
+        else
         NextButton.gameObject.SetActive(true);
         CurrentPageText.text = LevelText[currentPage];
     }
@@ -58,12 +61,12 @@ public class LevelSelection : MonoBehaviour
         currentPage++;
         PrevButton.gameObject.SetActive(true);
         
-        if(currentPage == 8)
+        if(currentPage == GameSaveData.GameProgression)
         {
             NextButton.gameObject.SetActive(false);
         }
                 CurrentPageText.text = LevelText[currentPage];
-        for(int i = 0;i<9;i++) //Level Counts
+        for(int i = 0;i<=GameSaveData.GameProgression;i++) //Level Counts
         {
             if(i == currentPage) LevelsPages[i].GetComponent<Image>().sprite = WhiteDot;
             else LevelsPages[i].GetComponent<Image>().sprite = GreyDot;
@@ -78,7 +81,7 @@ public class LevelSelection : MonoBehaviour
             PrevButton.gameObject.SetActive(false);
         }
         CurrentPageText.text = LevelText[currentPage];
-        for(int i = 0;i<9;i++) //Level Counts
+        for(int i = 0;i<=GameSaveData.GameProgression;i++) //Level Counts
         {
             if(i == currentPage) LevelsPages[i].GetComponent<Image>().sprite = WhiteDot;
             else LevelsPages[i].GetComponent<Image>().sprite = GreyDot;
