@@ -11,7 +11,7 @@ public class GameSaveData : MonoBehaviour
 
     public static int GameProgression = 0;
 
-    public static int CollectedSkull = 0;
+    public static List<string> CollectedSkull = new();
 
     public static Dictionary<string, int> LevelDialogueSelection = new();
 

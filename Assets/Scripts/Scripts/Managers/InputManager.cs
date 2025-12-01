@@ -23,7 +23,16 @@ public class InputManager : MonoBehaviour
             }
         }
 
-        
+        if(GameSceneManager.instance.GameStarted && !GameSceneManager.instance.GamePaused && GameSaveData.instance.settingsSO.HideCursorWhenInGame)
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
 
         if (Input.GetKeyDown(KeyCode.R))
         {

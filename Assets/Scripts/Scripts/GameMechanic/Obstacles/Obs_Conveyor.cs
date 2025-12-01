@@ -10,7 +10,9 @@ public class Obs_Conveyor : Obstacles
     public enum Direction
     {
         LEFT,
-        RIGHT
+        RIGHT,
+        FakeRight,
+        FakeLeft
     }
 
     private enum func
@@ -95,15 +97,40 @@ public class Obs_Conveyor : Obstacles
     {
         if (Changed)
         {
-            if (direction == Direction.LEFT) ConveyDirection = Vector2.right;
-            else ConveyDirection = Vector2.left;
+            if (direction == Direction.LEFT)  
+            {
+                ConveyDirection = Vector2.right;
+                direction = Direction.FakeRight;
+            }
+            else if(direction == Direction.RIGHT)
+            {
+                ConveyDirection = Vector2.left;
+                direction = Direction.FakeLeft;
+            }
         }
         else
         {
-            if (direction == Direction.LEFT) ConveyDirection = Vector2.left;
-            else ConveyDirection = Vector2.right;
+            if (direction == Direction.LEFT || direction == Direction.FakeRight) 
+            {
+                ConveyDirection = Vector2.left;
+                direction = Direction.LEFT;
+            }
+            else if (direction == Direction.RIGHT|| direction == Direction.FakeLeft )
+            {
+                ConveyDirection = Vector2.right;
+                direction = Direction.RIGHT;
+            }
         }
-
+        if(direction == Direction.LEFT || direction == Direction.FakeLeft)
+        {
+            animator.SetBool("Forward", true);
+            animator.SetBool("Backward", false);
+        }
+        else
+        {
+            animator.SetBool("Backward", true);
+            animator.SetBool("Forward", false);
+        }
         if (!manualControlSpeed) ConveySpeed = PlayerMovementScript.instance.playerStatsReference.moveSpeed + 1.0f;
         else ConveySpeed = ManualConveySpeed;
     }
@@ -116,15 +143,9 @@ public class Obs_Conveyor : Obstacles
             Debug.LogError("No PressurePlate Attached");
             return;
         }
-        if (Purpose == func.RevertBeltDirection)
-        {
-            ChangeConveyorBeltDirection(obs_PressurePlate.Activated);
-        }
-        else if (Purpose == func.ActivateBelt)
-        {
-            ActivateBelt(obs_PressurePlate.Activated);
-        }
 
+            if (Purpose == func.RevertBeltDirection) ChangeConveyorBeltDirection(obs_PressurePlate.Activated);
+            else if (Purpose == func.ActivateBelt) ActivateBelt(obs_PressurePlate.Activated);
     }
     
     public void ActivateBelt(bool Activated)

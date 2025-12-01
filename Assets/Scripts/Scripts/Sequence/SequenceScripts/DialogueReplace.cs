@@ -77,8 +77,6 @@ public class DialogueReplace : Sequence
             dialogueWindow.chatAnimator.SetBool("MM",true);
         }
 
-        dialogueWindow.Content.text = currentDialogue.content;
-
         if (OneManShow)
         {
             dialogueWindow.Pos1.sprite = currentDialogue.sprite;
@@ -99,7 +97,14 @@ public class DialogueReplace : Sequence
                     break;
             }
         }
-        
+        if(currentIndex + 1 < dialogues.Count)
+        {
+            if(dialogues[currentIndex + 1].Position != currentDialogue.Position)
+            {
+                ChangeCharacterTrigger = true;
+            }
+        }
+        GameSceneManager.instance.StartCoroutine(PresentDialogue());
         
     }
 
@@ -111,6 +116,7 @@ public class DialogueReplace : Sequence
 
     private void NextDialogue()
     {
+        currentIndex++;
         if (currentIndex == dialogues.Count)
         {
             FinishDialogue();
@@ -162,7 +168,7 @@ public class DialogueReplace : Sequence
             ChangeCharacterTrigger = false;
         }
 
-            if(currentIndex < dialogues.Count -1)
+            if(currentIndex + 1 < dialogues.Count)
             {
                 if(dialogues[currentIndex + 1].Position != currentDialogue.Position)
                 {
@@ -171,7 +177,6 @@ public class DialogueReplace : Sequence
             }
         
 
-        currentIndex++;
         GameSceneManager.instance.StartCoroutine(PresentDialogue());
     }
 
@@ -229,11 +234,10 @@ public class DialogueReplace : Sequence
         GameSceneManager.instance.GamePaused = false;
         Destroy(dialogueObject);
     }
-    private IEnumerator PresentDialogue()
+private IEnumerator PresentDialogue()
     {
         yield return new WaitForSeconds(0.5f);
-        dialogueWindow.Content.text = currentDialogue.content;
-
+                
         if (OneManShow)
         {
             dialogueWindow.Pos1.sprite = currentDialogue.sprite;
@@ -254,5 +258,16 @@ public class DialogueReplace : Sequence
                     break;
             }
         }
+
+        //dialogueWindow.Content.text = currentDialogue.content;
+        char[] chars = currentDialogue.content.ToCharArray();
+
+        dialogueWindow.Content.text = "";
+        for(int i = 0;i<chars.Length;i++)
+        {
+            dialogueWindow.Content.text += chars[i];
+            yield return new WaitForSeconds(0.05f);
+        }
+
     }
 }

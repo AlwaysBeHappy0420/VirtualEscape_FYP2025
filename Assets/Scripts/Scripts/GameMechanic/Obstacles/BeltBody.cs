@@ -19,7 +19,7 @@ public class BeltBody : MonoBehaviour
             animator.SetBool("Forward", false);
             return;
         }
-        if (parent.direction == Obs_Conveyor.Direction.LEFT)
+        if (parent.direction == Obs_Conveyor.Direction.LEFT || parent.direction == Obs_Conveyor.Direction.FakeLeft)
         {
             animator.SetBool("Forward", true);
             animator.SetBool("Backward", false);

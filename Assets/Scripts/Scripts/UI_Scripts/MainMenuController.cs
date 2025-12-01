@@ -15,7 +15,7 @@ public class MainMenuController : MonoBehaviour
 
     void Start()
     {
-        Play.onClick.AddListener(() => PlayGame());
+        Play.onClick.AddListener(() => PlayGameFromZero());
         Levels.onClick.AddListener(() => LevelSelection());
         Quit.onClick.AddListener(() => QuitAction());
         Settings.onClick.AddListener(() => OpenSetting());
@@ -33,9 +33,14 @@ public class MainMenuController : MonoBehaviour
         GameSaveData.instance.RefreshBGMSourceVolume();
     }
 
-    void PlayGame()
+    void PlayGameFromZero()
     {
         SceneManager.LoadScene("Level1Stage1");
+
+        //reset
+        GameSaveData.STEVE_GUARD = false;
+        GameSaveData.STEVE_JOKE = false;
+        GameSaveData.STEVE_OPENED_UP = false;
     }
 
     void LevelSelection()

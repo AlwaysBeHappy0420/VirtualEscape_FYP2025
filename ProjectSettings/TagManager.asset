@@ -20,6 +20,7 @@ TagManager:
   - SequenceSecondActor
   - Cinemachine
   - Option
+  - WarningLight
   layers:
   - Default
   - TransparentFX

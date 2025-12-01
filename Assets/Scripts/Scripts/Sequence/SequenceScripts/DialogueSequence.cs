@@ -55,7 +55,7 @@ public class DialogueSequence : Sequence
         dialogueObject = Instantiate(Resources.Load<GameObject>("New/Prefabs/UI_Prefabs/DialogueWindow"), GameObject.FindGameObjectWithTag("MainCanvas").transform);
         dialogueWindow = dialogueObject.GetComponent<DialogueWindow>();
 
-         dialogueWindow.SkipButton.gameObject.SetActive(Skippable);
+        dialogueWindow.SkipButton.gameObject.SetActive(Skippable);
 
         currentDialogue = dialogues[currentIndex];
 
@@ -73,7 +73,6 @@ public class DialogueSequence : Sequence
             dialogueWindow.chatAnimator.SetBool("MM",true);
         }
 
-        dialogueWindow.Content.text = currentDialogue.content;
 
         if (OneManShow)
         {
@@ -95,7 +94,16 @@ public class DialogueSequence : Sequence
                     break;
             }
         }
+
+        if(currentIndex + 1 < dialogues.Count)
+        {
+            if(dialogues[currentIndex + 1].Position != currentDialogue.Position)
+            {
+                ChangeCharacterTrigger = true;
+            }
+        }
         
+        GameSceneManager.instance.StartCoroutine(PresentDialogue());
         
     }
 
@@ -107,12 +115,13 @@ public class DialogueSequence : Sequence
 
     private void NextDialogue()
     {
+        currentIndex++;
         if (currentIndex == dialogues.Count)
         {
             FinishDialogue();
             return;
         }
-        
+
         currentDialogue = dialogues[currentIndex];
         
         if(currentDialogue.section == Section.Option)
@@ -158,16 +167,16 @@ public class DialogueSequence : Sequence
             ChangeCharacterTrigger = false;
         }
 
-            if(currentIndex < dialogues.Count -1)
+        if(currentIndex + 1 < dialogues.Count)
+        {
+            if(dialogues[currentIndex + 1].Position != currentDialogue.Position)
             {
-                if(dialogues[currentIndex + 1].Position != currentDialogue.Position)
-                {
-                    ChangeCharacterTrigger = true;
-                }
+                ChangeCharacterTrigger = true;
             }
+        }
+        
         
 
-        currentIndex++;
         GameSceneManager.instance.StartCoroutine(PresentDialogue());
     }
 
@@ -227,9 +236,8 @@ public class DialogueSequence : Sequence
     }
     private IEnumerator PresentDialogue()
     {
-        yield return new WaitForSeconds(0.5f);
-        dialogueWindow.Content.text = currentDialogue.content;
-
+        yield return new WaitForSeconds(1.5f);
+                
         if (OneManShow)
         {
             dialogueWindow.Pos1.sprite = currentDialogue.sprite;
@@ -250,5 +258,24 @@ public class DialogueSequence : Sequence
                     break;
             }
         }
+
+        //dialogueWindow.Content.text = currentDialogue.content;
+        char[] chars = currentDialogue.content.ToCharArray();
+        AudioSource SFXplayer = GameObject.FindGameObjectWithTag("MainCanvas").GetComponent<AudioSource>();
+
+        if(SFXplayer == null) SFXplayer = GameObject.FindGameObjectWithTag("MainCanvas").AddComponent<AudioSource>();
+        SFXplayer.playOnAwake = false;
+        GameSaveData.instance.SFXList.Add(SFXplayer);
+        GameSaveData.instance.RefreshSFXSourceVolume();
+
+        dialogueWindow.Content.text = "";
+        float time = (6 - GameSaveData.instance.settingsSO.GameTextSpeedScale)/chars.Length;
+        for(int i = 0;i<chars.Length;i++)
+        {
+            dialogueWindow.Content.text += chars[i];
+            if(!SFXplayer.isPlaying) SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_Word"));
+            yield return new WaitForSeconds(time);
+        }
+
     }
 }

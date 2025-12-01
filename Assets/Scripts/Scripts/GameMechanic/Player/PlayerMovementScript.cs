@@ -10,14 +10,12 @@ public class PlayerMovementScript : MonoBehaviour
     Rigidbody2D rb;
     CapsuleCollider2D Collider;
     public PlayerSO playerStatsReference;
-    private KeyCode NormalJump = KeyCode.W;
-
+    KeyCode NormalJump;
     private Animator animator;
 
     [HideInInspector] public bool DoubleJumpEnabled = false;
 
     [Header("Info Inspector")]
-    [SerializeField] float holdJumpScale = 1.0f;
     [SerializeField] float fallingTimeFromPlatform = 0.0f;
     [SerializeField] bool InstantFall = false;
     [SerializeField] int jumpTimesCounts = 1;
@@ -30,7 +28,6 @@ public class PlayerMovementScript : MonoBehaviour
     [SerializeField] bool IsDoingJump = false;
     [SerializeField] bool IsFalling = false;
     [SerializeField] bool IsRunning = false;
-    [SerializeField] bool JumpActionOnHold = false;
     [SerializeField] bool coyoteJump = false;
     public static PlayerMovementScript instance;
 
@@ -58,6 +55,7 @@ public class PlayerMovementScript : MonoBehaviour
     }
     void Update()
     {
+
         if (!GameSceneManager.instance.GameStarted) return;
         if (GameSceneManager.instance.GamePaused)
         {
@@ -166,13 +164,12 @@ public class PlayerMovementScript : MonoBehaviour
 
         void PlayerInput()
         {
-            if (GameSceneManager.instance.eventInfo.enableChangeGravityDirection)
-            {
-                rb.linearVelocityX = Input.GetAxisRaw("Horizontal") * playerStatsReference.moveSpeed;
-                rb.linearVelocityY = Input.GetAxisRaw("Vertical") * playerStatsReference.moveSpeed;
-                return;
-            }
-            rb.linearVelocityX = Input.GetAxisRaw("Horizontal") * playerStatsReference.moveSpeed;
+            NormalJump = GameSaveData.instance.settingsSO.Jumping;
+
+            if(Input.GetKey(GameSaveData.instance.settingsSO.MovingLeft)) rb.linearVelocityX = -playerStatsReference.moveSpeed;
+            else if (Input.GetKey(GameSaveData.instance.settingsSO.MovingRight)) rb.linearVelocityX = playerStatsReference.moveSpeed;
+            else rb.linearVelocityX = 0;
+            
             ResetGravity();
             InstantFallFunc();
 
@@ -183,60 +180,11 @@ public class PlayerMovementScript : MonoBehaviour
                 if (!OnGround) return;
             }
 
-            //if(GameSceneManager.instance.settingsSO.HoldJumpEnabled) HoldJumpFunc();
-            //else
             NormalJumpFunc();
-
-            //void HoldJumpFunc()
-            //{
-            //    if (Input.GetKeyDown(Jump))
-            //    {
-            //        HoldingJump = true;
-            //        holdJumpTime = 0.0f;
-            //        if (OnGround) holdJumpScale = playerStatsReference.holdJumpMinimumScale;
-            //        else holdJumpScale = playerStatsReference.holdJumpMaximumScale * playerStatsReference.DoubleJumpBoost;
-            //    }
-
-            //    if (HoldingJump)
-            //    {
-            //        holdJumpTime += Time.deltaTime;
-            //        if (holdJumpScale <= playerStatsReference.holdJumpMaximumScale)
-            //        {
-            //            holdJumpScale = holdJumpTime * playerStatsReference.ScaleOverTime;
-            //            if (holdJumpScale <= playerStatsReference.holdJumpMinimumScale)
-            //            {
-            //                holdJumpScale = playerStatsReference.holdJumpMinimumScale;
-            //            }
-            //        }
-            //    }
-
-            //    if(Input.GetKeyUp(Jump))
-            //    {
-            //        jumpAction();
-            //        HoldingJump = false;
-            //    }
-            //}
 
             void NormalJumpFunc()
             {
-                //if (Input.GetKey(NormalHold))
-                //{
-                //    holdJumpTime += Time.deltaTime;
-                //    if (holdJumpScale <= playerStatsReference.holdJumpMaximumScale)
-                //    {
-                //        holdJumpScale = holdJumpTime * playerStatsReference.ScaleOverTime;
-                //        if (holdJumpScale <= playerStatsReference.holdJumpMinimumScale)
-                //        {
-                //            holdJumpScale = playerStatsReference.holdJumpMinimumScale;
-                //        }
-                //    }
-                //}
-                //else
-                //{
-                //    holdJumpTime = 0.0f;
-                //    if (OnGround) holdJumpScale = playerStatsReference.holdJumpMinimumScale;
-                //    else holdJumpScale = playerStatsReference.holdJumpMaximumScale * playerStatsReference.DoubleJumpBoost;
-                //}
+
                 if (Input.GetKeyDown(NormalJump))
                 {
                     jumpAction();
@@ -330,10 +278,10 @@ public class PlayerMovementScript : MonoBehaviour
 
                     return;
                 }
-                if (Input.GetKey(NormalJump) && !JumpActionOnHold)
-                {
-                    StartCoroutine(Hold_JumpAction());
-                }
+                // if (Input.GetKey(NormalJump) && !JumpActionOnHold)
+                // {
+                //     //StartCoroutine(Hold_JumpAction());
+                // }
             }
 
             if (IsJumpingUp)
@@ -384,30 +332,30 @@ public class PlayerMovementScript : MonoBehaviour
                 }
                 return 10.0f;
             }
-            IEnumerator Hold_JumpAction()
-            {
-                JumpActionOnHold = true;
-                float currentScale = holdJumpScale;
-                float timeOut = 0.0f;
-                while (IsFalling && timeOut <= 1.0f)
-                {
-                    timeOut += Time.deltaTime;
-                    yield return null;
-                }
-                if (timeOut >= playerStatsReference.airTimeNoActionTimeout)
-                {
-                    JumpActionOnHold = false;
-                    yield break;
-                }
-                jumpTimesCounts -= 1;
-                //if (GameSceneManager.instance.settingsSO.HoldJumpEnabled)
-                //    rb.linearVelocityY = currentScale * playerStatsReference.jumpForce;
-                //else
-                rb.linearVelocityY = playerStatsReference.holdJumpMaximumScale * playerStatsReference.DoubleJumpBoost * playerStatsReference.jumpForce;
+            // IEnumerator Hold_JumpAction()
+            // {
+            //     JumpActionOnHold = true;
+            //     float currentScale = holdJumpScale;
+            //     float timeOut = 0.0f;
+            //     while (IsFalling && timeOut <= 1.0f)
+            //     {
+            //         timeOut += Time.deltaTime;
+            //         yield return null;
+            //     }
+            //     if (timeOut >= playerStatsReference.airTimeNoActionTimeout)
+            //     {
+            //         JumpActionOnHold = false;
+            //         yield break;
+            //     }
+            //     jumpTimesCounts -= 1;
+            //     //if (GameSceneManager.instance.settingsSO.HoldJumpEnabled)
+            //     //    rb.linearVelocityY = currentScale * playerStatsReference.jumpForce;
+            //     //else
+            //     rb.linearVelocityY = playerStatsReference.holdJumpMaximumScale * playerStatsReference.DoubleJumpBoost * playerStatsReference.jumpForce;
 
-                JumpActionOnHold = false;
+            //     JumpActionOnHold = false;
 
-            }
+            // }
             void Coyote_JumpAction()
             {
                 if (!coyoteJump)
