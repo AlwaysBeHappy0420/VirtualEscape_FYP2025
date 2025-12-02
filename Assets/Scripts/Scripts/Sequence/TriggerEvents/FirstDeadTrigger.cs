@@ -5,7 +5,8 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "FirstDeadTrigger", menuName = "Scriptable Objects/TriggerEvents/FirstDeadInStageTrigger")]
 public class FirstDeadTrigger : TriggerEvent
 {
-    [SerializeField, ShowIf("ConversationNeeded")] Sequence[] dialogues;
+    public Sequence[] dialogues;
+    GameObject Player;
 
     public override bool Condition()
     {
@@ -20,8 +21,9 @@ public class FirstDeadTrigger : TriggerEvent
     {
         finished = false;
         GameSceneManager.instance.GamePaused = true;
-        GameObject Player = GameObject.FindGameObjectWithTag("Player");
+        Player = GameObject.FindGameObjectWithTag("Player");
         Player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+        Player.GetComponent<PlayerMovementScript>().enabled = false;
         if(dialogues != null)
         {
         GameSceneManager.instance.StartCoroutine(Conversation());
@@ -39,6 +41,7 @@ public class FirstDeadTrigger : TriggerEvent
             dialogue.Execute();
             yield return new WaitUntil(()=> dialogue.Finished());
         }
+        Player.GetComponent<PlayerMovementScript>().enabled = false;
         finished = true;
     }
 

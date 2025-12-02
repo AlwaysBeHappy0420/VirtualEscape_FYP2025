@@ -6,7 +6,7 @@ using UnityEngine;
 public class WalkOutTrigger : TriggerEvent
 {
     [SerializeField] bool ConversationNeeded = false;
-    [SerializeField, ShowIf("ConversationNeeded")] Sequence[] dialogues;
+    [ShowIf("ConversationNeeded")] public Sequence[] dialogues;
     GameObject TriggerObject;
     GameObject Player;
     GameObject WalkOutDestination;
@@ -29,6 +29,7 @@ public class WalkOutTrigger : TriggerEvent
         finished = false;
         GameSceneManager.instance.GamePaused = true;
         Player = GameObject.FindGameObjectWithTag("Player");
+        Player.GetComponent<PlayerMovementScript>().enabled = false;
         Player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
         if(ConversationNeeded)
         {
@@ -68,6 +69,7 @@ public class WalkOutTrigger : TriggerEvent
         }
 
         Player.GetComponentInChildren<Animator>().SetBool("WalkIn", false);
+         Player.GetComponent<PlayerMovementScript>().enabled = true;
         finished = true;
         GameSceneManager.instance.GamePaused = false;
     }

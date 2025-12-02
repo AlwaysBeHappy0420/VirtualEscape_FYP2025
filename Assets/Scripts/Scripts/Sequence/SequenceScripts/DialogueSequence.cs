@@ -39,7 +39,7 @@ public class DialogueSequence : Sequence
     GameObject dialogueObject;
     DialogueWindow dialogueWindow;
     private int currentIndex = 0;
-    private DialogueBox currentDialogue;
+    public DialogueBox currentDialogue;
     private GameObject OptionWindow;
     private bool ChangeCharacterTrigger = false;
     private bool DialoguePresentting = false;
@@ -48,6 +48,7 @@ public class DialogueSequence : Sequence
     {
         finished = false;
         GameSceneManager.instance.GamePaused = true;
+        DialoguePresentting = true;
         currentIndex = 0;
         dialogueObject = Instantiate(Resources.Load<GameObject>("New/Prefabs/UI_Prefabs/DialogueWindow"), GameObject.FindGameObjectWithTag("MainCanvas").transform);
         dialogueWindow = dialogueObject.GetComponent<DialogueWindow>();
@@ -100,6 +101,7 @@ public class DialogueSequence : Sequence
             }
         }
         
+        DialoguePresentting = false;
         GameSceneManager.instance.StartCoroutine(PresentDialogue());
         
     }
@@ -114,7 +116,7 @@ public class DialogueSequence : Sequence
     {
         if(DialoguePresentting) return;
         currentIndex++;
-        if (currentIndex == dialogues.Count)
+        if (currentIndex >= dialogues.Count)
         {
             FinishDialogue();
             return;

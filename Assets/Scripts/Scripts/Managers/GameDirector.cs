@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics;
 using UnityEngine;
 
 public class GameDirector : MonoBehaviour
@@ -29,10 +28,12 @@ public class GameDirector : MonoBehaviour
             switch(currentSequence)
             {
                 case DialogueSequence DialogueSeq when currentSequence is DialogueSequence:
+                    if(DialogueSeq.currentDialogue.section == Section.Option) break;
                     DialogueSeq = (DialogueSequence)currentSequence;
                     DialogueSeq.NextDialogue();
                     break;
                 case DialogueReplace DialogueRep when currentSequence is DialogueReplace:
+                    if(DialogueRep.currentDialogue.section == Section.Option) break;
                     DialogueRep = (DialogueReplace)currentSequence;
                     DialogueRep.NextDialogue();
                     break;
@@ -55,7 +56,32 @@ public class GameDirector : MonoBehaviour
         triggerOnGoing = true;
         if (Triggers.Contains(triggerEvent)) Triggers.Remove(triggerEvent);
         triggerEvent.Execute();
-        yield return new WaitUntil(() => triggerEvent.Finished());
+        while(!triggerEvent.Finished())
+        {
+            switch(triggerEvent)
+            {
+                case TriggerEvent triggerEvents when triggerEvent is FirstDeadTrigger:
+                    foreach(Sequence sequence in (triggerEvent as FirstDeadTrigger).dialogues)
+                    {
+                        if(sequence is not DialogueSequence && sequence is not DialogueReplace) continue;
+                
+                        if(!sequence.Finished()) currentSequence = sequence;
+                        yield return new WaitUntil(()=>sequence.Finished());
+                    }
+                    break;
+                case TriggerEvent trigger when triggerEvent is WalkOutTrigger:
+                    foreach(Sequence sequence in (triggerEvent as WalkOutTrigger).dialogues)
+                    {
+                        if(sequence is not DialogueSequence && sequence is not DialogueReplace) continue;
+                
+                        if(!sequence.Finished()) currentSequence = sequence;
+                        yield return new WaitUntil(()=>sequence.Finished());
+                    }
+                    break;
+            }
+            
+            yield return null;
+        }
         triggerEvent = null;
         triggerOnGoing = false;
     }

@@ -19,7 +19,7 @@ public class DialogueReplace : Sequence
     GameObject dialogueObject;
     DialogueWindow dialogueWindow;
     private int currentIndex = 0;
-    private DialogueBox currentDialogue;
+    public DialogueBox currentDialogue;
     private GameObject OptionWindow;
     private bool ChangeCharacterTrigger = false;
 
@@ -120,7 +120,7 @@ public class DialogueReplace : Sequence
     {
         if(DialoguePresentting) return;
         currentIndex++;
-        if (currentIndex == dialogues.Count)
+        if (currentIndex >= dialogues.Count)
         {
             FinishDialogue();
             return;
@@ -238,7 +238,7 @@ public class DialogueReplace : Sequence
 private IEnumerator PresentDialogue()
     {
         DialoguePresentting = true;
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(1.0f);
                 
         if (OneManShow)
         {
@@ -278,6 +278,7 @@ private IEnumerator PresentDialogue()
             if(!SFXplayer.isPlaying) SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_Word"));
             yield return new WaitForSeconds(time);
         }
+        yield return new WaitForSeconds(1.0f);
         DialoguePresentting = false;
     }
 }
