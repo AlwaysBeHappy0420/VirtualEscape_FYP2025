@@ -9,11 +9,15 @@ public class Settings : MonoBehaviour
     [SerializeField] Slider MasterSlider;
     [SerializeField] Slider BGMSlider;
     [SerializeField] Slider SFXSlider;
+    [SerializeField] Button TutorialButton;
+    [SerializeField] Button MoreOptionButton;
     Animator animator;
     void OnEnable()
     {
         animator = GetComponent<Animator>();
         BackButton.onClick.AddListener(() => Close());
+        MoreOptionButton.onClick.AddListener(()=> MoreOption());
+        TutorialButton.onClick.AddListener(()=> LoadTutorial());
         MasterSlider.value = GameSaveData.instance.settingsSO.MasterVolume;
         BGMSlider.value = GameSaveData.instance.settingsSO.BGMVolume;
         SFXSlider.value = GameSaveData.instance.settingsSO.SFXVolume;
@@ -55,5 +59,10 @@ public class Settings : MonoBehaviour
     public void LoadTutorial()
     {
         SceneManager.LoadScene("Tutorial");
+    }
+
+    public void MoreOption()
+    {
+        Instantiate(Resources.Load<GameObject>("New/Prefabs/UI_Prefabs/MoreOption"), GameObject.FindGameObjectWithTag("MainCanvas").transform);
     }
 }

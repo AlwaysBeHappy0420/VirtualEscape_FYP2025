@@ -5,12 +5,23 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Warning", menuName = "Scriptable Objects/Sequence/Warning")]
 public class WarningSequence : Sequence
 {
+    GameObject warningLight;
+    AudioSource SFXplayer;
     public override void Execute()
     {
         finished = false;
-        GameObject warningLight = Instantiate(Resources.Load<GameObject>("New/Prefabs/Lightings & Particles/WarningLight"));
+        warningLight = Instantiate(Resources.Load<GameObject>("New/Prefabs/Lightings & Particles/WarningLight"));
+        SFXplayer = warningLight.AddComponent<AudioSource>();
+        SFXplayer.playOnAwake = false;
+        SFXplayer.loop = true;
+        SFXplayer.clip = Resources.Load<AudioClip>("New/SoundEffects/Finished_Siren");
+        SFXplayer.Play();
+        GameSaveData.instance.SFXList.Add(SFXplayer);
+        GameSaveData.instance.RefreshSFXSourceVolume();
+
         Destroy(warningLight, 5.0f);
         GameSceneManager.instance.StartCoroutine(Done());
+
     }
 
     public IEnumerator Done()

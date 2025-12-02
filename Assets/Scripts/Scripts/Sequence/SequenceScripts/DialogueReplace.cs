@@ -261,12 +261,20 @@ private IEnumerator PresentDialogue()
 
         //dialogueWindow.Content.text = currentDialogue.content;
         char[] chars = currentDialogue.content.ToCharArray();
+        AudioSource SFXplayer = GameObject.FindGameObjectWithTag("MainCanvas").GetComponent<AudioSource>();
+
+        if(SFXplayer == null) SFXplayer = GameObject.FindGameObjectWithTag("MainCanvas").AddComponent<AudioSource>();
+        SFXplayer.playOnAwake = false;
+        GameSaveData.instance.SFXList.Add(SFXplayer);
+        GameSaveData.instance.RefreshSFXSourceVolume();
 
         dialogueWindow.Content.text = "";
+        float time =  GameSaveData.instance.settingsSO.GameTextSpeedScale/chars.Length;
         for(int i = 0;i<chars.Length;i++)
         {
             dialogueWindow.Content.text += chars[i];
-            yield return new WaitForSeconds(0.05f);
+            if(!SFXplayer.isPlaying) SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_Word"));
+            yield return new WaitForSeconds(time);
         }
 
     }

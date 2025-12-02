@@ -1,5 +1,6 @@
 using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 [CreateAssetMenu(fileName = "SettingsSO", menuName = "Scriptable Objects/SettingsSO")]
 public class SettingsSO : ScriptableObject
@@ -11,9 +12,7 @@ public class SettingsSO : ScriptableObject
     public int BGMVolume = 50;
     [Range(0,100)]
     public int SFXVolume = 50;
-
-    [Range(1,5)]
-    public int GameTextSpeedScale = 2;
+    public float GameTextSpeedScale = 2;
     public bool HideCursorWhenInGame = false;
     public KeyCode Jumping = KeyCode.W;
     public KeyCode MovingLeft = KeyCode.A;

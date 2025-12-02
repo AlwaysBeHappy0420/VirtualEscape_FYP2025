@@ -5,7 +5,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-
 [System.Serializable]
 public class DialogueBox
 {
@@ -18,14 +17,11 @@ public class DialogueBox
 
     public string[] options;
 }
-
-
 public enum Character
 {
     Player = 0,
     MM
 }
-
 public enum Section
 {
     Dialogue =0,
@@ -269,7 +265,7 @@ public class DialogueSequence : Sequence
         GameSaveData.instance.RefreshSFXSourceVolume();
 
         dialogueWindow.Content.text = "";
-        float time = (6 - GameSaveData.instance.settingsSO.GameTextSpeedScale)/chars.Length;
+        float time =  GameSaveData.instance.settingsSO.GameTextSpeedScale/chars.Length;
         for(int i = 0;i<chars.Length;i++)
         {
             dialogueWindow.Content.text += chars[i];
