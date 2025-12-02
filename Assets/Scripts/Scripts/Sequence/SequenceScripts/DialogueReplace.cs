@@ -23,6 +23,8 @@ public class DialogueReplace : Sequence
     private GameObject OptionWindow;
     private bool ChangeCharacterTrigger = false;
 
+    private bool DialoguePresentting = false;
+
     public override void Execute()
     {
         finished = false;
@@ -62,7 +64,7 @@ public class DialogueReplace : Sequence
         dialogueWindow = dialogueObject.GetComponent<DialogueWindow>();
         dialogueWindow.SkipButton.gameObject.SetActive(Skippable);
         currentDialogue = dialogues[currentIndex];
-
+        dialogueWindow.Content.text = "";
         dialogueWindow.DisplayButton.onClick.AddListener(() => NextDialogue());
         dialogueWindow.SkipButton.onClick.AddListener(() => FinishDialogue());
 
@@ -114,8 +116,9 @@ public class DialogueReplace : Sequence
         return finished;
     }
 
-    private void NextDialogue()
+    public void NextDialogue()
     {
+        if(DialoguePresentting) return;
         currentIndex++;
         if (currentIndex == dialogues.Count)
         {
@@ -124,7 +127,7 @@ public class DialogueReplace : Sequence
         }
         
         currentDialogue = dialogues[currentIndex];
-        
+        dialogueWindow.Content.text = "";
         if(currentDialogue.section == Section.Option)
         {
             OptionWindow = Instantiate(Resources.Load<GameObject>("New/Prefabs/UI_Prefabs/Options"),dialogueObject.transform);
@@ -175,8 +178,6 @@ public class DialogueReplace : Sequence
                     ChangeCharacterTrigger = true;
                 }
             }
-        
-
         GameSceneManager.instance.StartCoroutine(PresentDialogue());
     }
 
@@ -236,6 +237,7 @@ public class DialogueReplace : Sequence
     }
 private IEnumerator PresentDialogue()
     {
+        DialoguePresentting = true;
         yield return new WaitForSeconds(0.5f);
                 
         if (OneManShow)
@@ -268,7 +270,7 @@ private IEnumerator PresentDialogue()
         GameSaveData.instance.SFXList.Add(SFXplayer);
         GameSaveData.instance.RefreshSFXSourceVolume();
 
-        dialogueWindow.Content.text = "";
+
         float time =  GameSaveData.instance.settingsSO.GameTextSpeedScale/chars.Length;
         for(int i = 0;i<chars.Length;i++)
         {
@@ -276,6 +278,6 @@ private IEnumerator PresentDialogue()
             if(!SFXplayer.isPlaying) SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_Word"));
             yield return new WaitForSeconds(time);
         }
-
+        DialoguePresentting = false;
     }
 }

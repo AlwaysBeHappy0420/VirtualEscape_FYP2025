@@ -4,9 +4,27 @@ using UnityEngine.SceneManagement;
 public class InputManager : MonoBehaviour
 {
     private GameObject CurrentShownGameObject;
+
+    public static bool KeyDownEventHappened = false;
     void Update()
     {
+
+        if(Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Space)) KeyDownEventHappened = true;
+        else KeyDownEventHappened = false;
+
+
         if (!GameSceneManager.instance.GameStarted) return;
+
+        if(GameSceneManager.instance.GameStarted && !GameSceneManager.instance.GamePaused && GameSaveData.instance.settingsSO.HideCursorWhenInGame)
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
 
         if (Input.GetKeyDown(KeyCode.Escape))
         {
@@ -23,23 +41,12 @@ public class InputManager : MonoBehaviour
             }
         }
 
-        if(GameSceneManager.instance.GameStarted && !GameSceneManager.instance.GamePaused && GameSaveData.instance.settingsSO.HideCursorWhenInGame)
-        {
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
-        }
-        else
-        {
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-        }
-
         if (Input.GetKeyDown(KeyCode.R))
         {
             PlayerMovementScript.instance.RefreshPlayerSetting();
             GameSceneManager.instance.RefreshSceneSetting();
-            Debug.Log("All settings have been refreshed");
         }
+
         if (Input.GetKeyDown(KeyCode.Q))
         {
             PlayerMovementScript.instance.transform.position = SaveSystem.GetData(SceneManager.GetActiveScene().name).SavedPosition;

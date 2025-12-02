@@ -42,6 +42,7 @@ public class DialogueSequence : Sequence
     private DialogueBox currentDialogue;
     private GameObject OptionWindow;
     private bool ChangeCharacterTrigger = false;
+    private bool DialoguePresentting = false;
 
     public override void Execute()
     {
@@ -54,7 +55,7 @@ public class DialogueSequence : Sequence
         dialogueWindow.SkipButton.gameObject.SetActive(Skippable);
 
         currentDialogue = dialogues[currentIndex];
-
+        dialogueWindow.Content.text = "";
         dialogueWindow.DisplayButton.onClick.AddListener(() => NextDialogue());
         dialogueWindow.SkipButton.onClick.AddListener(() => FinishDialogue());
 
@@ -109,8 +110,9 @@ public class DialogueSequence : Sequence
         return finished;
     }
 
-    private void NextDialogue()
+    public void NextDialogue()
     {
+        if(DialoguePresentting) return;
         currentIndex++;
         if (currentIndex == dialogues.Count)
         {
@@ -119,7 +121,7 @@ public class DialogueSequence : Sequence
         }
 
         currentDialogue = dialogues[currentIndex];
-        
+        dialogueWindow.Content.text = "";
         if(currentDialogue.section == Section.Option)
         {
             OptionWindow = Instantiate(Resources.Load<GameObject>("New/Prefabs/UI_Prefabs/Options"),dialogueObject.transform);
@@ -232,6 +234,7 @@ public class DialogueSequence : Sequence
     }
     private IEnumerator PresentDialogue()
     {
+        DialoguePresentting = true;
         yield return new WaitForSeconds(1.5f);
                 
         if (OneManShow)
@@ -264,7 +267,6 @@ public class DialogueSequence : Sequence
         GameSaveData.instance.SFXList.Add(SFXplayer);
         GameSaveData.instance.RefreshSFXSourceVolume();
 
-        dialogueWindow.Content.text = "";
         float time =  GameSaveData.instance.settingsSO.GameTextSpeedScale/chars.Length;
         for(int i = 0;i<chars.Length;i++)
         {
@@ -272,6 +274,6 @@ public class DialogueSequence : Sequence
             if(!SFXplayer.isPlaying) SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_Word"));
             yield return new WaitForSeconds(time);
         }
-
+        DialoguePresentting = false;
     }
 }

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics;
 using UnityEngine;
 
 public class GameDirector : MonoBehaviour
@@ -10,6 +11,8 @@ public class GameDirector : MonoBehaviour
 
     private TriggerEvent triggerEvent;
     private bool triggerOnGoing = false;
+
+    Sequence currentSequence;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -19,6 +22,24 @@ public class GameDirector : MonoBehaviour
 
     void Update()
     {
+        if(currentSequence!= null)
+        { 
+            if(!InputManager.KeyDownEventHappened)return;
+            
+            switch(currentSequence)
+            {
+                case DialogueSequence DialogueSeq when currentSequence is DialogueSequence:
+                    DialogueSeq = (DialogueSequence)currentSequence;
+                    DialogueSeq.NextDialogue();
+                    break;
+                case DialogueReplace DialogueRep when currentSequence is DialogueReplace:
+                    DialogueRep = (DialogueReplace)currentSequence;
+                    DialogueRep.NextDialogue();
+                    break;
+            }
+            
+        }
+
         if (triggerOnGoing) return;
         foreach (TriggerEvent trigger in Triggers)
         {
@@ -43,8 +64,12 @@ public class GameDirector : MonoBehaviour
     {
         foreach(Sequence sequence in Sequences)
         {
+            currentSequence = sequence;
             sequence.Execute();
+
+
             yield return new WaitUntil(() => sequence.Finished());
+            currentSequence = null;
         }
     }
 }
