@@ -39,7 +39,7 @@ public class WalkOutTrigger : TriggerEvent
         GameSaveData.instance.settingsSO.MovingLeft = KeyCode.Keypad1;
         GameSaveData.instance.settingsSO.MovingRight = KeyCode.Keypad1;
         GameSaveData.instance.settingsSO.Jumping = KeyCode.Keypad1;
-        Player.GetComponent<Rigidbody2D>().linearVelocityX = 0;
+        Player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
         if(ConversationNeeded)
         {
             if(dialogues == null) Debug.LogError("No Dialogue Found");
@@ -70,6 +70,9 @@ public class WalkOutTrigger : TriggerEvent
         WalkOutDestination = GameObject.FindGameObjectWithTag("WalkOutDestination");
         Player.GetComponentInChildren<Animator>().SetBool("WalkIn", true);
         float distance = WalkOutDestination.transform.position.x - Player.transform.position.x;
+        GameSaveData.instance.settingsSO.MovingLeft = temp;
+        GameSaveData.instance.settingsSO.MovingRight = temp1;
+        GameSaveData.instance.settingsSO.Jumping = temp2;
         while (distance >= 0.1f)
         {
             if(distance<= 2f)

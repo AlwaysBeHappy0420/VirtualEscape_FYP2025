@@ -60591,7 +60591,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 1
-  m_ApplyToSortingLayers: 9958edb4e95bba4f05dca49189730716f1eea0d235be33d29539caab
+  m_ApplyToSortingLayers: 9958edb4e95bba4f05dca49189730716f1eea0d235be33d2
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0

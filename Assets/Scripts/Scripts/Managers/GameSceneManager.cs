@@ -191,7 +191,7 @@ public class GameSceneManager : MonoBehaviour
         {
             PlayerMovementScript.instance.GetComponentInChildren<SpriteRenderer>().enabled = false;
             PlayerMovementScript.instance.GetComponentInChildren<Rigidbody2D>().simulated = false;
-            PlayerMovementScript.instance.GetComponent<Rigidbody2D>().linearVelocityX = 0;
+            PlayerMovementScript.instance.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
             PlayerMovementScript.instance.transform.position = SaveSystem.GetData(SceneManager.GetActiveScene().name).SavedPosition;
         }
         void PreviewDone()

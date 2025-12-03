@@ -129,7 +129,7 @@ public class DialogueSequence : Sequence
         {
             OptionWindow = Instantiate(Resources.Load<GameObject>("New/Prefabs/UI_Prefabs/Options"),GameObject.FindGameObjectWithTag("MainCanvas").transform);
             int index = 0;
-            Destroy(dialogueObject);
+            //Destroy(dialogueObject);
             foreach(Button button in OptionWindow.GetComponentsInChildren<Button>(true))
             {
                 if(button.gameObject.CompareTag("Option"))

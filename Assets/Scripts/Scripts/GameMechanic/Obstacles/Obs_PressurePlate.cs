@@ -6,6 +6,7 @@ public class Obs_PressurePlate : Obstacles
 {
     public bool _inverse = false;
     public bool SwitchingUse = false;
+    private bool once = false;
 
     [SerializeField] Sprite ActivatedSprite;
     [SerializeField] Sprite Normal;
@@ -45,7 +46,7 @@ public class Obs_PressurePlate : Obstacles
                 TriggerInGameEvent();
                 if(SFXplayer.isPlaying) return;
                 SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_PressurePlate"));
-                if(Camera!= null) StartCoroutine(ChangeCameraView());
+                if(Camera!= null && !once) StartCoroutine(ChangeCameraView());
                 if(SwitchingUse) SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_Switching"));
                 break;
             case int n when n == GameSceneManager.instance.CorpseLayerIndex:
@@ -63,6 +64,7 @@ public class Obs_PressurePlate : Obstacles
     {
         GameSceneManager.instance.GamePaused = true;
         Camera.SetActive(true);
+        once = true;
 
         yield return new WaitForSeconds(cameraTime);
 

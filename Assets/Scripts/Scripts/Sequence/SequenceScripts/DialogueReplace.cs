@@ -29,6 +29,7 @@ public class DialogueReplace : Sequence
     {
         finished = false;
         GameSceneManager.instance.GamePaused = true;
+        
         currentIndex = 0;
         if(SceneManager.GetActiveScene().name == "Level1Stage1")
         {
@@ -118,6 +119,7 @@ public class DialogueReplace : Sequence
 
     public void NextDialogue()
     {
+        GameSceneManager.instance.GamePaused = true;
         if(DialoguePresentting) return;
         currentIndex++;
         if (currentIndex >= dialogues.Count)
@@ -132,7 +134,7 @@ public class DialogueReplace : Sequence
         {
             OptionWindow = Instantiate(Resources.Load<GameObject>("New/Prefabs/UI_Prefabs/Options"), GameObject.FindGameObjectWithTag("MainCanvas").transform);
             int index = 0;
-            Destroy(dialogueObject);
+            //Destroy(dialogueObject);
             foreach(Button button in OptionWindow.GetComponentsInChildren<Button>(true))
             {
                 if(button.gameObject.CompareTag("Option"))
@@ -142,8 +144,7 @@ public class DialogueReplace : Sequence
                     if(index == 0) button.onClick.AddListener(()=> ButterFlyEffectOption(0));
                     else if(index == 1) button.onClick.AddListener(()=> ButterFlyEffectOption(1));
                     else if(index == 2) button.onClick.AddListener(()=> ButterFlyEffectOption(2));
-                    
-
+                
                     index++;
                     button.onClick.AddListener(()=>FinishDialogue());
 
@@ -152,6 +153,12 @@ public class DialogueReplace : Sequence
             dialogueWindow.chatAnimator.SetBool("Player",false);
             dialogueWindow.chatAnimator.SetBool("MM",false);
             dialogueWindow.chatAnimator.SetBool("Option",true);
+            return;
+        }
+
+        if(dialogueObject == null)
+        {
+            GameSceneManager.instance.StartCoroutine(PresentDialogue());
             return;
         }
 
@@ -236,7 +243,7 @@ public class DialogueReplace : Sequence
         GameSceneManager.instance.GamePaused = false;
         Destroy(dialogueObject);
     }
-private IEnumerator PresentDialogue()
+private IEnumerator PresentDialogue()   
     {
         DialoguePresentting = true;
         yield return new WaitForSeconds(1.0f);
