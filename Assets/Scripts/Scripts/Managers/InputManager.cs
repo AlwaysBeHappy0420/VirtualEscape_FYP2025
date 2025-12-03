@@ -13,10 +13,7 @@ public class InputManager : MonoBehaviour
 
         if(Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Space)) KeyDownEventHappened = true;
         else KeyDownEventHappened = false;
-
-
-        if (!GameSceneManager.instance.GameStarted) return;
-
+        
         if(GameSceneManager.instance.GameStarted && !GameSceneManager.instance.GamePaused && GameSaveData.instance.settingsSO.HideCursorWhenInGame)
         {
             Cursor.lockState = CursorLockMode.Locked;
@@ -27,6 +24,9 @@ public class InputManager : MonoBehaviour
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
+
+        if (!GameSceneManager.instance.GameStarted) return;
+
 
         if (Input.GetKeyDown(KeyCode.Escape))
         {

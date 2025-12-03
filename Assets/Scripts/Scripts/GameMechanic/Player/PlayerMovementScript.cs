@@ -60,7 +60,6 @@ public class PlayerMovementScript : MonoBehaviour
         if (GameSceneManager.instance.GamePaused)
         {
             IsRunning = false;
-            AnimatorInput();
             return;
         }
         CheckCondition();
@@ -155,10 +154,6 @@ public class PlayerMovementScript : MonoBehaviour
             if(transform.position.y <= -20.0f)
             {
             GameEventsManager.TriggerEvent(GameSceneManager._playerDeadEventName, false);
-            animator.SetFloat("_veloY", -1);
-            animator.SetBool("IsJumping", false);
-            animator.SetBool("IsRunning", false);
-            animator.SetFloat("_landDistance", -0.1f);
             }
         }
 
@@ -236,7 +231,7 @@ public class PlayerMovementScript : MonoBehaviour
 
             if (hit.collider != null)
             {
-                if(hit.distance <= Collider.size.y - 0.25f)
+                if(hit.distance <= Collider.size.y - 0.225f)
                 {
                     return -0.01f;
                 }
@@ -316,7 +311,7 @@ public class PlayerMovementScript : MonoBehaviour
 
             if (hit.collider != null)
             {
-                if(hit.distance <= Collider.size.y)
+                if(hit.distance <= Collider.size.y - 0.225f)
                 {
                     return -0.01f;
                 }
@@ -378,10 +373,6 @@ public class PlayerMovementScript : MonoBehaviour
         {
             SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_Dying"));
             GameEventsManager.TriggerEvent(GameSceneManager._playerDeadEventName, InstantLock);
-            animator.SetFloat("_veloY", -1);
-            animator.SetBool("IsJumping", false);
-            animator.SetBool("IsRunning", false);
-            animator.SetFloat("_landDistance", -0.1f);
         }
         //some mannual kill player events
     }

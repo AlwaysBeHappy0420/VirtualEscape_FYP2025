@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 061a63d2a63aa7d4992b0bf29e6560c6, type: 3}
   m_Name: GameSettingsSO
   m_EditorClassIdentifier: 
-  MasterVolume: 99
+  MasterVolume: 50
   BGMVolume: 100
-  SFXVolume: 0
+  SFXVolume: 100
   GameTextSpeedScale: 0.01
   HideCursorWhenInGame: 1
   Jumping: 119

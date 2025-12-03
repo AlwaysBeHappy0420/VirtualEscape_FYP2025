@@ -667,7 +667,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 1
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: -0.19367766}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -677,7 +677,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 1, y: 0.6126447}
   m_EdgeRadius: 0
 --- !u!1001 &1888096433471895260
 PrefabInstance:
@@ -941,11 +941,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4353943904746250358, guid: c1632f8b2fad08841bf057b4b00be8b7, type: 3}
       propertyPath: m_Size.x
-      value: 0.49831375
+      value: 0.6974604
       objectReference: {fileID: 0}
     - target: {fileID: 4353943904746250358, guid: c1632f8b2fad08841bf057b4b00be8b7, type: 3}
       propertyPath: m_Size.y
-      value: 0.14868665
+      value: 0.3396399
       objectReference: {fileID: 0}
     - target: {fileID: 4353943904746250358, guid: c1632f8b2fad08841bf057b4b00be8b7, type: 3}
       propertyPath: m_Enabled
@@ -953,11 +953,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4353943904746250358, guid: c1632f8b2fad08841bf057b4b00be8b7, type: 3}
       propertyPath: m_Offset.x
-      value: -0.087907925
+      value: -0.08421999
       objectReference: {fileID: 0}
     - target: {fileID: 4353943904746250358, guid: c1632f8b2fad08841bf057b4b00be8b7, type: 3}
       propertyPath: m_Offset.y
-      value: -0.11287932
+      value: -0.017402671
       objectReference: {fileID: 0}
     - target: {fileID: 4353943904746250358, guid: c1632f8b2fad08841bf057b4b00be8b7, type: 3}
       propertyPath: m_CompositeOperation

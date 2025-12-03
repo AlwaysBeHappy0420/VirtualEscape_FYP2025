@@ -180,19 +180,21 @@ public class GameSceneManager : MonoBehaviour
         yield return new WaitForEndOfFrame();
         SetCorpseList(corpse);
         PreviewRespawnAnimation();
-
-        yield return PreviewDone();
+        yield return new WaitForSeconds(0.1f);
+        PreviewDone();
 
 
         PausedAction = false;
+
+
         void PreviewRespawnAnimation()
         {
             PlayerMovementScript.instance.GetComponentInChildren<SpriteRenderer>().enabled = false;
             PlayerMovementScript.instance.GetComponentInChildren<Rigidbody2D>().simulated = false;
-            PlayerMovementScript.instance.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+            PlayerMovementScript.instance.GetComponent<Rigidbody2D>().linearVelocityX = 0;
             PlayerMovementScript.instance.transform.position = SaveSystem.GetData(SceneManager.GetActiveScene().name).SavedPosition;
         }
-        IEnumerator PreviewDone()
+        void PreviewDone()
         {
             // GameObject portal = Instantiate(Resources.Load<GameObject>("New/Prefabs/Animations/RespawnPortal"), PlayerMovementScript.instance.transform);
             // portal.transform.SetParent(null);
@@ -201,9 +203,7 @@ public class GameSceneManager : MonoBehaviour
             // yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).normalizedTime > 0.95f);
             PlayerMovementScript.instance.GetComponentInChildren<SpriteRenderer>().enabled = true;
             PlayerMovementScript.instance.GetComponentInChildren<Rigidbody2D>().simulated = true;
-            yield return new WaitForSeconds(0.5f);
             // animator.SetTrigger("Stop");
-            yield return new WaitForSeconds(0.5f);
             DeadCount ++;
             // Destroy(portal);
         }

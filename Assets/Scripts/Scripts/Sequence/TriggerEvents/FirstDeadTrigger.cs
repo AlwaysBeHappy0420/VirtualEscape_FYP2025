@@ -21,6 +21,7 @@ public class FirstDeadTrigger : TriggerEvent
     {
         finished = false;
         GameSceneManager.instance.GamePaused = true;
+        
         Player = GameObject.FindGameObjectWithTag("Player");
         Player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
         Player.GetComponent<PlayerMovementScript>().enabled = false;

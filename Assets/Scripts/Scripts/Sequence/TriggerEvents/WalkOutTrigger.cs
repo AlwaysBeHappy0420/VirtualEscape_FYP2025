@@ -11,6 +11,10 @@ public class WalkOutTrigger : TriggerEvent
     GameObject Player;
     GameObject WalkOutDestination;
 
+    KeyCode temp;
+    KeyCode temp1;
+    KeyCode temp2;
+
     private bool ConversationOnGoing = false;
     public override bool Condition()
     {
@@ -29,8 +33,13 @@ public class WalkOutTrigger : TriggerEvent
         finished = false;
         GameSceneManager.instance.GamePaused = true;
         Player = GameObject.FindGameObjectWithTag("Player");
-        Player.GetComponent<PlayerMovementScript>().enabled = false;
-        Player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+        temp = GameSaveData.instance.settingsSO.MovingLeft;
+        temp1 = GameSaveData.instance.settingsSO.MovingRight;
+        temp2 = GameSaveData.instance.settingsSO.Jumping;
+        GameSaveData.instance.settingsSO.MovingLeft = KeyCode.Keypad1;
+        GameSaveData.instance.settingsSO.MovingRight = KeyCode.Keypad1;
+        GameSaveData.instance.settingsSO.Jumping = KeyCode.Keypad1;
+        Player.GetComponent<Rigidbody2D>().linearVelocityX = 0;
         if(ConversationNeeded)
         {
             if(dialogues == null) Debug.LogError("No Dialogue Found");
@@ -56,20 +65,25 @@ public class WalkOutTrigger : TriggerEvent
         yield return new WaitUntil(()=> ConversationOnGoing == false);
 
         Player = GameObject.FindGameObjectWithTag("Player");
-        yield return new WaitForSeconds(3.0f);
+        yield return new WaitForSeconds(2.0f);
 
         WalkOutDestination = GameObject.FindGameObjectWithTag("WalkOutDestination");
         Player.GetComponentInChildren<Animator>().SetBool("WalkIn", true);
         float distance = WalkOutDestination.transform.position.x - Player.transform.position.x;
         while (distance >= 0.1f)
         {
+            if(distance<= 2f)
+            {
+                GameSaveData.instance.settingsSO.MovingLeft = temp;
+                GameSaveData.instance.settingsSO.MovingRight = temp1;
+                GameSaveData.instance.settingsSO.Jumping = temp2;
+            }
             distance = WalkOutDestination.transform.position.x - Player.transform.position.x;
             Player.transform.position += new Vector3(3.0f * Time.deltaTime, 0, 0);
             yield return null;
         }
 
         Player.GetComponentInChildren<Animator>().SetBool("WalkIn", false);
-         Player.GetComponent<PlayerMovementScript>().enabled = true;
         finished = true;
         GameSceneManager.instance.GamePaused = false;
     }

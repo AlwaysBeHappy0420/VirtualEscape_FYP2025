@@ -10,6 +10,7 @@ public class WallCollider : MonoBehaviour
     void Start()
     {
         GetComponent<BoxCollider2D>().excludeLayers = layerMask;
+        StartCoroutine(WaitForGameStart());
     }
 
     IEnumerator WaitForGameStart()

@@ -11,8 +11,6 @@ public class PauseMenu : MonoBehaviour
 
     void OnEnable()
     {
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
         Resume.onClick.AddListener(() => ResumeGame());
         Settings.onClick.AddListener(() => AddSettingsWindow());
         MainMenu.onClick.AddListener(() => SceneManager.LoadScene("MainMenu"));

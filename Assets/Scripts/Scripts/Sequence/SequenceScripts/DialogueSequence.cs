@@ -127,9 +127,9 @@ public class DialogueSequence : Sequence
         if(dialogueWindow != null)dialogueWindow.Content.text = "";
         if(currentDialogue.section == Section.Option)
         {
-            OptionWindow = Instantiate(Resources.Load<GameObject>("New/Prefabs/UI_Prefabs/Options"),dialogueObject.transform);
+            OptionWindow = Instantiate(Resources.Load<GameObject>("New/Prefabs/UI_Prefabs/Options"),GameObject.FindGameObjectWithTag("MainCanvas").transform);
             int index = 0;
-            Destroy(dialogueWindow);
+            Destroy(dialogueObject);
             foreach(Button button in OptionWindow.GetComponentsInChildren<Button>(true))
             {
                 if(button.gameObject.CompareTag("Option"))
@@ -214,7 +214,7 @@ public class DialogueSequence : Sequence
     {
         if(currentDialogue.section == Section.Option)
         {
-            dialogueWindow.chatAnimator.SetBool("Option",false);
+            if(dialogueWindow != null) dialogueWindow.chatAnimator.SetBool("Option",false);
             if(OptionWindow!=null)
             {
                 OptionWindow.GetComponent<Animator>().SetTrigger("Leave");
