@@ -236,7 +236,7 @@ public class PlayerMovementScript : MonoBehaviour
 
             if (hit.collider != null)
             {
-                if(hit.distance <= Collider.size.y)
+                if(hit.distance <= Collider.size.y - 0.25f)
                 {
                     return -0.01f;
                 }
@@ -311,26 +311,18 @@ public class PlayerMovementScript : MonoBehaviour
 
             float CheckForGroundDistance()
             {
-                if (OnGround) return 1.0f;
+                 float maxDistance = 10.0f;
+            RaycastHit2D hit = Physics2D.Raycast(new Vector2(transform.position.x, transform.position.y), Vector2.down, maxDistance, GameSceneManager.instance.MixedLayer);
 
-                float maxDistance = 10.0f;
-                RaycastHit2D hit = Physics2D.Raycast(new Vector2(transform.position.x, transform.position.y - Collider.size.y / 2), Vector2.down, maxDistance, GameSceneManager.instance.GroundLayer);
-
-                if (hit.collider != null)
+            if (hit.collider != null)
+            {
+                if(hit.distance <= Collider.size.y)
                 {
-                    float estimatedDistance = 0.0f;
-
-                    if (hit.distance <= 1)
-                    {
-                        estimatedDistance = 1.0f;
-                    }
-                    else
-                    {
-                        estimatedDistance = hit.distance;
-                    }
-                    return Mathf.Pow(estimatedDistance, playerStatsReference.gravityScaleBoost);
+                    return -0.01f;
                 }
-                return 10.0f;
+                return hit.distance;
+            }
+            return maxDistance;
             }
             // IEnumerator Hold_JumpAction()
             // {

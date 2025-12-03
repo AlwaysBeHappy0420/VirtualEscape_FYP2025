@@ -17,7 +17,7 @@ MonoBehaviour:
   SFXVolume: 0
   GameTextSpeedScale: 0.01
   HideCursorWhenInGame: 1
-  Jumping: 273
-  MovingLeft: 276
-  MovingRight: 275
+  Jumping: 119
+  MovingLeft: 97
+  MovingRight: 100
   CameraMoveSpeed: 0.75

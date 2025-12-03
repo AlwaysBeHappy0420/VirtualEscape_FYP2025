@@ -28,13 +28,15 @@ public class GameDirector : MonoBehaviour
             switch(currentSequence)
             {
                 case DialogueSequence DialogueSeq when currentSequence is DialogueSequence:
-                    if(DialogueSeq.currentDialogue.section == Section.Option) break;
                     DialogueSeq = (DialogueSequence)currentSequence;
+                    if(DialogueSeq.DialoguePresentting) break;
+                    if(DialogueSeq.currentDialogue.section == Section.Option) break;
                     DialogueSeq.NextDialogue();
                     break;
                 case DialogueReplace DialogueRep when currentSequence is DialogueReplace:
-                    if(DialogueRep.currentDialogue.section == Section.Option) break;
                     DialogueRep = (DialogueReplace)currentSequence;
+                    if(DialogueRep.DialoguePresentting) break;
+                    if(DialogueRep.currentDialogue.section == Section.Option) break;
                     DialogueRep.NextDialogue();
                     break;
             }

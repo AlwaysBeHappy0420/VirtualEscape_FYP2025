@@ -42,7 +42,7 @@ public class DialogueSequence : Sequence
     public DialogueBox currentDialogue;
     private GameObject OptionWindow;
     private bool ChangeCharacterTrigger = false;
-    private bool DialoguePresentting = false;
+    public bool DialoguePresentting = false;
 
     public override void Execute()
     {
@@ -123,11 +123,13 @@ public class DialogueSequence : Sequence
         }
 
         currentDialogue = dialogues[currentIndex];
-        dialogueWindow.Content.text = "";
+        
+        if(dialogueWindow != null)dialogueWindow.Content.text = "";
         if(currentDialogue.section == Section.Option)
         {
             OptionWindow = Instantiate(Resources.Load<GameObject>("New/Prefabs/UI_Prefabs/Options"),dialogueObject.transform);
             int index = 0;
+            Destroy(dialogueWindow);
             foreach(Button button in OptionWindow.GetComponentsInChildren<Button>(true))
             {
                 if(button.gameObject.CompareTag("Option"))
