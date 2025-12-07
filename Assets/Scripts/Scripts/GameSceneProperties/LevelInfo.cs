@@ -35,8 +35,13 @@ public class LevelInfo : MonoBehaviour
         LoadLevelInfo();
     }
 
-    void LoadNextLevel()
+    public void LoadNextLevel()
     {
+        if(SceneManager.GetActiveScene().name == "Level3Stage2")
+        {
+            SceneManager.LoadScene("Credit");
+            return;
+        }
         SceneManager.LoadScene(CurrentLevelInfo.NextLevelName);
     }
 

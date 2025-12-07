@@ -615,6 +615,17 @@ MonoBehaviour:
   LevelButton: {fileID: 3541423974860649005}
   GreyDot: {fileID: 652354289548594608, guid: 8d23fd91c37c31a4594f86aa1b2ee594, type: 3}
   WhiteDot: {fileID: -6159479282749533568, guid: 46bc1ca0ebb9abc4ca2c8da4b4bd2065, type: 3}
+  bonus: {fileID: 2749345869931259147}
+  LevelImages:
+  - {fileID: -2521409195606705084, guid: 79f37bd57d31fb4439263e75cc553047, type: 3}
+  - {fileID: 8053899242462091416, guid: 4e89c6eb448b73f45b1c212ce54e279f, type: 3}
+  - {fileID: 4653932814348791077, guid: 10c19c8a491ee1341b89cdc68de6928d, type: 3}
+  - {fileID: 690243772044861111, guid: dc09a3ab2983c004c831e559029b2e80, type: 3}
+  - {fileID: -6360116305524664329, guid: 1aec1c429b50cf644b8f65dc1daed466, type: 3}
+  - {fileID: 5858479730459764560, guid: 3f37f8e8ca9abf249991693d119c8368, type: 3}
+  - {fileID: -5389705431057896473, guid: 2bd481ec7b39dfd4eb29288e9f601b33, type: 3}
+  - {fileID: 4349194590612477393, guid: 057448d6d3c731d4589730f641dc698d, type: 3}
+  - {fileID: 8685835791614800407, guid: a00e902eb8d4a6648808d9f9fb727834, type: 3}
 --- !u!1 &6950558118465928715
 GameObject:
   m_ObjectHideFlags: 0
@@ -797,6 +808,81 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1 &8840081426646686310
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5598227716513316409}
+  - component: {fileID: 439874291537697561}
+  - component: {fileID: 2749345869931259147}
+  m_Layer: 5
+  m_Name: BonusStart
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &5598227716513316409
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8840081426646686310}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1902655664260498328}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 50, y: 50}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &439874291537697561
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8840081426646686310}
+  m_CullTransparentMesh: 1
+--- !u!114 &2749345869931259147
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8840081426646686310}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 60c271767da77974db4e8ac04c98309a, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &9062696739399178869
 GameObject:
   m_ObjectHideFlags: 0
@@ -827,7 +913,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 5598227716513316409}
   m_Father: {fileID: 8612273254811867790}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -863,8 +950,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: -2521409195606705084, guid: 79f37bd57d31fb4439263e75cc553047, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4

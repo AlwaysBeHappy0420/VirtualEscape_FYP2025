@@ -11,6 +11,13 @@ public class CountDown : MonoBehaviour
         StartCoroutine(WaitForcountdown());
     }
 
+    private void Update() {
+        if(Input.GetKeyDown(KeyCode.Escape))
+        {
+            SceneManager.LoadScene("MainMenu");
+        }
+    }
+
     IEnumerator WaitForcountdown()
     {
         yield return new WaitForSeconds(WaitTime);

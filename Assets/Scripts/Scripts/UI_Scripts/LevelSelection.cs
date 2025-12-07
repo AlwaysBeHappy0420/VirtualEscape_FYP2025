@@ -15,9 +15,13 @@ public class LevelSelection : MonoBehaviour
 
     [SerializeField] Sprite GreyDot;
     [SerializeField] Sprite WhiteDot;
+    [SerializeField] Image bonus;
     List<GameObject> LevelsPages = new();
+    
     int currentPage = 0;
     
+    [SerializeField] Sprite[] LevelImages = new Sprite[9];
+
     string[] LevelText = {"Tutorial",
             "Level1Stage1",
             "Level1Stage2",
@@ -49,6 +53,18 @@ public class LevelSelection : MonoBehaviour
         else
         NextButton.gameObject.SetActive(true);
         CurrentPageText.text = LevelText[currentPage];
+        
+        LevelButton.image.sprite = LevelImages[currentPage];
+        if(LevelText[currentPage] == "Tutorial") 
+        {
+            bonus.gameObject.SetActive(false);
+            return;
+        }
+        bonus.gameObject.SetActive(true);
+        if(GameSaveData.CollectedSkull.Contains(LevelText[currentPage])) bonus.color = new Color(1,1,1,1);
+        else  bonus.color = new Color(0,0,0,1);
+        
+        
     }
 
     void ClosePage()
@@ -60,32 +76,53 @@ public class LevelSelection : MonoBehaviour
     {
         currentPage++;
         PrevButton.gameObject.SetActive(true);
-        
+        LevelButton.image.sprite = LevelImages[currentPage];
         if(currentPage == GameSaveData.GameProgression)
         {
             NextButton.gameObject.SetActive(false);
+
         }
+
                 CurrentPageText.text = LevelText[currentPage];
         for(int i = 0;i<=GameSaveData.GameProgression;i++) //Level Counts
         {
             if(i == currentPage) LevelsPages[i].GetComponent<Image>().sprite = WhiteDot;
             else LevelsPages[i].GetComponent<Image>().sprite = GreyDot;
         }
+        if(LevelText[currentPage] == "Tutorial") 
+        {
+            bonus.gameObject.SetActive(false);
+            return;
+        }
+        bonus.gameObject.SetActive(true);
+        if(GameSaveData.CollectedSkull.Contains(LevelText[currentPage])) bonus.color = new Color(1,1,1,1);
+        else  bonus.color = new Color(0,0,0,1);
     }
 
     void PrevPage()
     {
         currentPage--;
+                    NextButton.gameObject.SetActive(true);
+        LevelButton.image.sprite = LevelImages[currentPage];
         if(currentPage == 0)
         {
             PrevButton.gameObject.SetActive(false);
         }
+
         CurrentPageText.text = LevelText[currentPage];
         for(int i = 0;i<=GameSaveData.GameProgression;i++) //Level Counts
         {
             if(i == currentPage) LevelsPages[i].GetComponent<Image>().sprite = WhiteDot;
             else LevelsPages[i].GetComponent<Image>().sprite = GreyDot;
         }
+        if(LevelText[currentPage] == "Tutorial") 
+        {
+            bonus.gameObject.SetActive(false);
+            return;
+        }
+        bonus.gameObject.SetActive(true);
+        if(GameSaveData.CollectedSkull.Contains(LevelText[currentPage])) bonus.color = new Color(1,1,1,1);
+        else  bonus.color = new Color(0,0,0,1);
     }
 
     void LoadLevel()

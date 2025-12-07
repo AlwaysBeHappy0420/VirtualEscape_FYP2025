@@ -21,10 +21,9 @@ public class Obs_Collectable : MonoBehaviour
     }
     void OnTriggerEnter2D(Collider2D collision)
     {
-        if(collision.gameObject.layer == GameSceneManager.instance.PlayerLayerIndex)
-        {
-            GameSaveData.CollectedSkull.Add(SceneManager.GetActiveScene().name);
-        }
+        if(collision.gameObject.layer != GameSceneManager.instance.PlayerLayerIndex) return;
+        
+        GameSaveData.CollectedSkull.Add(SceneManager.GetActiveScene().name);
         AudioSource SFXplayer = gameObject.AddComponent<AudioSource>();
         SFXplayer.playOnAwake = false;
         GameSaveData.instance.SFXList.Add(SFXplayer);

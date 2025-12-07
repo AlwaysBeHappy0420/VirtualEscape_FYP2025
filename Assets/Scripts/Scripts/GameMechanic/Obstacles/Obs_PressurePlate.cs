@@ -6,6 +6,7 @@ public class Obs_PressurePlate : Obstacles
 {
     public bool _inverse = false;
     public bool SwitchingUse = false;
+    public bool DontActivatebyOther = false;
     private bool once = false;
 
     [SerializeField] Sprite ActivatedSprite;
@@ -36,7 +37,7 @@ public class Obs_PressurePlate : Obstacles
     {
         if(other.gameObject.CompareTag("BigBoss")) 
         {
-            Activated = !_inverse;
+            if(!DontActivatebyOther) Activated = !_inverse;
             return;
         }
         switch (other.collider.gameObject.layer)
@@ -78,7 +79,7 @@ public class Obs_PressurePlate : Obstacles
     {
         if(other.gameObject.CompareTag("BigBoss")) 
         {
-            Activated = !_inverse;
+            if(!DontActivatebyOther)Activated = !_inverse;
             return;
         }
         switch (other.collider.gameObject.layer)
@@ -99,7 +100,7 @@ public class Obs_PressurePlate : Obstacles
 
         if(other.gameObject.CompareTag("BigBoss")) 
         {
-            Activated = !_inverse;
+            if(!DontActivatebyOther)Activated = !_inverse;
             return;
         }
         switch (other.collider.gameObject.layer)

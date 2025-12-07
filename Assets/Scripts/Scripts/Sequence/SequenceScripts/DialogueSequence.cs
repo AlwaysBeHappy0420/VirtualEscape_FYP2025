@@ -9,7 +9,6 @@ using UnityEngine.UI;
 public class DialogueBox
 {
     public Section section;
-    public Sprite sprite;
     public Character character;
     [Range(1, 2)]
     public int Position;
@@ -31,7 +30,6 @@ public enum Section
 public class DialogueSequence : Sequence
 {
     [Header("Dialogue Setting")]
-    public bool OneManShow = false;
     public bool Skippable = true;
     public List<DialogueBox> dialogues;
 
@@ -53,12 +51,12 @@ public class DialogueSequence : Sequence
         dialogueObject = Instantiate(Resources.Load<GameObject>("New/Prefabs/UI_Prefabs/DialogueWindow"), GameObject.FindGameObjectWithTag("MainCanvas").transform);
         dialogueWindow = dialogueObject.GetComponent<DialogueWindow>();
 
-        dialogueWindow.SkipButton.gameObject.SetActive(Skippable);
+        //dialogueWindow.SkipButton.gameObject.SetActive(Skippable);
 
         currentDialogue = dialogues[currentIndex];
         dialogueWindow.Content.text = "";
         dialogueWindow.DisplayButton.onClick.AddListener(() => NextDialogue());
-        dialogueWindow.SkipButton.onClick.AddListener(() => FinishDialogue());
+        dialogueWindow.SkipButton.onClick.AddListener(() => SkipDialogue());
 
         if(currentDialogue.Position == 1)
         {
@@ -71,27 +69,19 @@ public class DialogueSequence : Sequence
             dialogueWindow.chatAnimator.SetBool("MM",true);
         }
 
-
-        if (OneManShow)
-        {
-            dialogueWindow.Pos1.sprite = currentDialogue.sprite;
-        }
-        else
-        {
+        
             switch(currentDialogue.Position)
             {
                 case 1:
                     dialogueWindow.Pos1.color = new Color(1, 1, 1, 1.0f);
-                    dialogueWindow.Pos1.sprite = currentDialogue.sprite;
                     dialogueWindow.Pos2.color = new Color(0, 0, 0, 0.5f);
                     break;
                 case 2:
                     dialogueWindow.Pos2.color = new Color(1, 1, 1, 1.0f);
-                    dialogueWindow.Pos2.sprite = currentDialogue.sprite;
                     dialogueWindow.Pos1.color = new Color(0, 0, 0, 0.5f);
                     break;
             }
-        }
+        
 
         if(currentIndex + 1 < dialogues.Count)
         {
@@ -210,6 +200,31 @@ public class DialogueSequence : Sequence
         }
     }
 
+    private void SkipDialogue()
+    {
+        for(int i = 0; i < dialogues.Count;i++)
+        {
+            if(dialogues[i].section == Section.Option)
+            {
+                currentIndex = i - 1;
+                break;
+            }
+            else
+            {
+                currentIndex = dialogues.Count;
+            }
+        }
+        if(currentIndex < dialogues.Count) 
+        {
+            NextDialogue();
+            dialogueWindow.SkipButton.gameObject.SetActive(false);
+        }
+        else
+        {
+            FinishDialogue();
+        }
+    }
+
     private void FinishDialogue()
     {
         if(currentDialogue.section == Section.Option)
@@ -241,26 +256,19 @@ public class DialogueSequence : Sequence
         DialoguePresentting = true;
         yield return new WaitForSeconds(1.5f);
                 
-        if (OneManShow)
-        {
-            dialogueWindow.Pos1.sprite = currentDialogue.sprite;
-        }
-        else
-        {
+        
             switch(currentDialogue.Position)
             {
                 case 1:
                     dialogueWindow.Pos1.color = new Color(1, 1, 1, 1.0f);
-                    dialogueWindow.Pos1.sprite = currentDialogue.sprite;
                     dialogueWindow.Pos2.color = new Color(0, 0, 0, 0.5f);
                     break;
                 case 2:
                     dialogueWindow.Pos2.color = new Color(1, 1, 1, 1.0f);
-                    dialogueWindow.Pos2.sprite = currentDialogue.sprite;
                     dialogueWindow.Pos1.color = new Color(0, 0, 0, 0.5f);
                     break;
             }
-        }
+        
 
         //dialogueWindow.Content.text = currentDialogue.content;
         char[] chars = currentDialogue.content.ToCharArray();
