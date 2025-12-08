@@ -35,12 +35,20 @@ public class MainMenuController : MonoBehaviour
 
     void PlayGameFromZero()
     {
-        SceneManager.LoadScene("Level1Stage1");
+        if(!GameSaveData.instance.settingsSO.DontShowTutorial)
+        {
+            Instantiate(Resources.Load<GameObject>("New/Prefabs/UI_Prefabs/Confirm"), GameObject.FindGameObjectWithTag("MainCanvas").transform);
+        }
+        else 
+        {
+            GameSaveData.STEVE_GUARD = false;
+            GameSaveData.STEVE_JOKE = false;
+            GameSaveData.STEVE_OPENED_UP = false;
+            SceneManager.LoadScene("Level1Stage1");
+        }
 
         //reset
-        GameSaveData.STEVE_GUARD = false;
-        GameSaveData.STEVE_JOKE = false;
-        GameSaveData.STEVE_OPENED_UP = false;
+
     }
 
     void LevelSelection()

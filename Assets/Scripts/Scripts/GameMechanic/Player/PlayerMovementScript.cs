@@ -371,7 +371,7 @@ public class PlayerMovementScript : MonoBehaviour
     {
         if (KIO)
         {
-            SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_Dying"));
+            SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_ManDie"));
             GameEventsManager.TriggerEvent(GameSceneManager._playerDeadEventName, InstantLock);
         }
         //some mannual kill player events
