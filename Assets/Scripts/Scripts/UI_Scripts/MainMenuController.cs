@@ -15,6 +15,8 @@ public class MainMenuController : MonoBehaviour
 
     void Start()
     {
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
         Play.onClick.AddListener(() => PlayGameFromZero());
         Levels.onClick.AddListener(() => LevelSelection());
         Quit.onClick.AddListener(() => QuitAction());
