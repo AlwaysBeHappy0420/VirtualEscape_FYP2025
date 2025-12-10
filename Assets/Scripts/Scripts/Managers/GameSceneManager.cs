@@ -49,7 +49,6 @@ public class GameSceneManager : MonoBehaviour
     public static GameSceneManager instance;
 
     private AudioSource BGM;
-    private AudioSource RandomFactorySoundplayer;
 
     private void Awake()
     {
@@ -88,17 +87,11 @@ public class GameSceneManager : MonoBehaviour
         if(GetComponent<AudioSource>() == null)
         {
             BGM = gameObject.AddComponent<AudioSource>();
-            RandomFactorySoundplayer = gameObject.AddComponent<AudioSource>();
             GameSaveData.instance.BGMList.Add(BGM);
-            GameSaveData.instance.BGMList.Add(RandomFactorySoundplayer);
             BGM.playOnAwake = false;
-            RandomFactorySoundplayer.playOnAwake = false;
             BGM.loop = true;
-            RandomFactorySoundplayer.loop = true;
             BGM.clip = Resources.Load<AudioClip>("New/SoundEffects/Finished_GameActualBGM");
-            RandomFactorySoundplayer.clip = Resources.Load<AudioClip>("New/SoundEffects/Finished_FactorySound");
             BGM.Play();
-            RandomFactorySoundplayer.Play();
             GameSaveData.instance.RefreshBGMSourceVolume();
         }
         SaveSystem.Save(SceneManager.GetActiveScene().name, stageInfo.PlayerStartPos.gameObject);
@@ -109,10 +102,6 @@ public class GameSceneManager : MonoBehaviour
     }
     private void Update()
     {
-        if(RandomFactorySoundplayer.volume >= 0.2f)
-        {
-            RandomFactorySoundplayer.volume = 0.2f;
-        }
         if (!GameStarted) return;
         if (GamePaused) return;
         PlayerMovementScript.instance.enabled = !PausedAction;

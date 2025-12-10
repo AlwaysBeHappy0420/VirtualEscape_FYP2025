@@ -657,7 +657,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Continue with Tutorial?
+  m_text: Do you want a tutorial?
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c3ce788bb2e635e46b47ba02efa7e74f, type: 2}
   m_sharedMaterial: {fileID: -7261366231419344640, guid: c3ce788bb2e635e46b47ba02efa7e74f, type: 2}
