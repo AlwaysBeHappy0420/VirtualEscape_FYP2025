@@ -212,11 +212,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1071287307518261012, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -20.951134
+      value: -22.72891
       objectReference: {fileID: 0}
     - target: {fileID: 1071287307518261012, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.7451792
+      value: 1.4152792
       objectReference: {fileID: 0}
     - target: {fileID: 1472970261505208899, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: m_Name
@@ -228,7 +228,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5942173026812421182, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: orthographic size
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6370189883321713850, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: m_LocalPosition.x
@@ -276,7 +276,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6398631817826052920, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.9152796
+      value: 1.4152796
       objectReference: {fileID: 0}
     - target: {fileID: 6679698023051670170, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: m_LocalScale.x
@@ -304,7 +304,7 @@ PrefabInstance:
       objectReference: {fileID: 650370631}
     - target: {fileID: 7933475979965906947, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: Lens.OrthographicSize
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7933475979965906947, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: Target.TrackingTarget
@@ -312,7 +312,7 @@ PrefabInstance:
       objectReference: {fileID: 650370631}
     - target: {fileID: 8001764728269036818, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: FollowOffset.y
-      value: 1
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 9114324794570926867, guid: 7e654b26a1e1efa46aefe0774b566378, type: 3}
       propertyPath: m_Size.x
