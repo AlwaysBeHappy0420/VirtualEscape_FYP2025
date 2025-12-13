@@ -5,8 +5,6 @@ public class InputManager : MonoBehaviour
 {
     private GameObject CurrentShownGameObject;
     public static bool KeyDownEventHappened = false;
-    float HoldTime = 0.0f;
-    private bool holding = false;
     void Update()
     {
 
@@ -94,22 +92,11 @@ public class InputManager : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.R))
         {
-            holding = true;
             PlayerMovementScript.instance.RefreshPlayerSetting();
             GameSceneManager.instance.RefreshSceneSetting();
-        }
-        else if (Input.GetKeyUp(KeyCode.R))
-        {
-            holding = false;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
 
-
-        if(holding)
-        {
-            HoldTime+= Time.deltaTime;
-            if(HoldTime >= 1.5f) SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-        }
-        else HoldTime = 0.0f;
         
 
         if (Input.GetKeyDown(KeyCode.Q))
