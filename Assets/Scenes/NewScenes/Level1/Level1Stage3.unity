@@ -129334,7 +129334,7 @@ MonoBehaviour:
   enableSpawning: 1
   _objectPrefab: {fileID: 99100809939130537, guid: 7ba47731c81ea3a49a5bbb93fa8cff9a, type: 3}
   enableMultipleObjects: 0
-  enableFirstSpawn: 1
+  enableFirstSpawn: 0
   dontDestroyObject: 1
   _gapToSpawn: 5
   _timeOutLimit: 10
