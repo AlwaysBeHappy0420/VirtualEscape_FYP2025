@@ -61,15 +61,15 @@ MonoBehaviour:
   m_NormalMapDistance: 3
   m_NormalMapQuality: 2
   m_UseNormalMap: 0
-  m_ShadowsEnabled: 1
+  m_ShadowsEnabled: 0
   m_ShadowIntensity: 0.75
   m_ShadowSoftness: 0.3
   m_ShadowSoftnessFalloffIntensity: 0.5
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: -0.00025001168, y: 0.06749998, z: 0}
-    m_Extent: {x: 0.47035, y: 0.5171, z: 0}
+    m_Center: {x: -0.117299974, y: -0.24820006, z: 0}
+    m_Extent: {x: 1.4528, y: 2.4318, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0
@@ -80,13 +80,13 @@ MonoBehaviour:
   m_ShapeLightFalloffSize: 0.2
   m_ShapeLightFalloffOffset: {x: 0, y: 0}
   m_ShapePath:
-  - {x: -0.19952066, y: -0.24026328, z: 0}
-  - {x: 0.18424208, y: -0.25044945, z: 0}
-  - {x: 0.27296546, y: 0.2417482, z: 0}
-  - {x: 0.17226699, y: 0.33341986, z: 0}
-  - {x: 0.0135011915, y: 0.38393614, z: 0}
-  - {x: -0.13804758, y: 0.35506976, z: 0}
-  - {x: -0.2723253, y: 0.24748017, z: 0}
+  - {x: -1.2249851, y: -2.3271763, z: 0}
+  - {x: 1.1017647, y: -2.4812882, z: 0}
+  - {x: 1.1365166, y: 1.6090364, z: 0}
+  - {x: 0.6400223, y: 1.8626237, z: 0}
+  - {x: -0.07645035, y: 1.9851022, z: 0}
+  - {x: -0.87566566, y: 1.8662829, z: 0}
+  - {x: -1.369751, y: 1.5068247, z: 0}
 --- !u!1 &1830241139335074189
 GameObject:
   m_ObjectHideFlags: 0
@@ -148,7 +148,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -12.01, y: 0.76, z: 0}
-  m_LocalScale: {x: 2.5, y: 2.5, z: 1}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.2}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 7911309198855043897}
@@ -202,7 +202,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 5525398310931653138, guid: fd4ef3327edee5f46a3555a90849c1be, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 23e4af23fc797644f92edc69c1050d4a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -247,17 +247,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: -0.0000014305115, y: -0.22866333}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.64, y: 0.57}
+    oldSize: {x: 5, y: 5}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.75, y: 1}
+  m_Size: {x: 2.7622392, y: 4.0183563}
   m_EdgeRadius: 0
 --- !u!114 &5699227273888184870
 MonoBehaviour:
