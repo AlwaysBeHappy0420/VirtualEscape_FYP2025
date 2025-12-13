@@ -37,8 +37,6 @@ public class Obs_Conveyor : Obstacles
     
     private Vector2 ConveyDirection;
 
-    private AudioSource SFXplayer;
-
     void OnValidate()
     {
         RightHead.transform.localPosition = new Vector3(BeltLength + 1, 0, 0);
@@ -56,17 +54,7 @@ public class Obs_Conveyor : Obstacles
             belt.transform.localPosition = new Vector3(i, 0, 0);
         }
 
-                
-        if(SFXplayer == null) 
-        {
-            SFXplayer = gameObject.AddComponent<AudioSource>();
-            GameSaveData.instance.SFXList.Add(SFXplayer);
-            SFXplayer.playOnAwake = false;
-            SFXplayer.loop = true;
-            SFXplayer.clip = Resources.Load<AudioClip>("New/SoundEffects/Finished_Conveyor");
-            SFXplayer.Play();
-            GameSaveData.instance.RefreshSFXSourceVolume();
-        }
+            
         StartCoroutine(WaitForStart());
 
     }
@@ -136,7 +124,6 @@ public class Obs_Conveyor : Obstacles
     }
     void Update()
     {
-        SFXplayer.volume = Mathf.Min(SFXplayer.volume, 0.05f);
         if (!enableConnection) return;
         if (obs_PressurePlate == null)
         {

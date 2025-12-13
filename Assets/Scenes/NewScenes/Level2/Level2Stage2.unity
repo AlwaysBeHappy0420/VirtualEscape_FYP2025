@@ -2601,9 +2601,6 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 125760054499625380, guid: bfb757ff4a28a954b8068c62fccf2da6, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 468645741}
-    - targetCorrespondingSourceObject: {fileID: 125760054499625380, guid: bfb757ff4a28a954b8068c62fccf2da6, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 468645750}
   m_SourcePrefab: {fileID: 100100000, guid: bfb757ff4a28a954b8068c62fccf2da6, type: 3}
 --- !u!1 &468645740 stripped
@@ -2611,33 +2608,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 125760054499625380, guid: bfb757ff4a28a954b8068c62fccf2da6, type: 3}
   m_PrefabInstance: {fileID: 468645739}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &468645741
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 468645740}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: af0a1f167dc15e443b370f1a0a6233c6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InGameEvents
-  _currentEventName: FlameController
-  func: 2
-  newName: 
-  _triggered: 1
-  enableToggleClosedGround: 0
-  enableToggleFlameController: 1
-  enableLightChanging: 0
-  _closedGround: {fileID: 0}
-  DestroyIt: 0
-  DestroyThis: 0
-  style: 1
-  OpenedObject: {fileID: 6449100}
-  _activeStatus: 0
-  _converyorAsWell: 1
-  volume: {fileID: 0}
 --- !u!4 &468645745 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8240243490747828455, guid: bfb757ff4a28a954b8068c62fccf2da6, type: 3}

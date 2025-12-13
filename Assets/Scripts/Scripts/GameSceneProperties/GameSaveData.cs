@@ -9,7 +9,7 @@ public class GameSaveData : MonoBehaviour
     public static bool STEVE_JOKE = true;
     public static bool STEVE_GUARD = false;
 
-    public static int GameProgression = 0;
+    public static int GameProgression = 2;
 
     public static List<string> CollectedSkull = new();
 

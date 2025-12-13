@@ -4,7 +4,6 @@ using UnityEngine.SceneManagement;
 public class InputManager : MonoBehaviour
 {
     private GameObject CurrentShownGameObject;
-
     public static bool KeyDownEventHappened = false;
     float HoldTime = 0.0f;
     private bool holding = false;
@@ -13,7 +12,12 @@ public class InputManager : MonoBehaviour
 
         if(Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Space)) KeyDownEventHappened = true;
         else KeyDownEventHappened = false;
-        
+        if(GameDirector.instance.currentSequence != null) 
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            return;
+        }
         if(GameSceneManager.instance.GameStarted && !GameSceneManager.instance.GamePaused && GameSaveData.instance.settingsSO.HideCursorWhenInGame)
         {
             Cursor.lockState = CursorLockMode.Locked;
@@ -31,7 +35,7 @@ public class InputManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             GameSceneManager.instance.GamePaused = !GameSceneManager.instance.GamePaused;
-            if (GameSceneManager.instance.GamePaused)
+            if (GameSceneManager.instance.GamePaused && CurrentShownGameObject == null)
             {
                 CurrentShownGameObject = Instantiate(Resources.Load<GameObject>("New/Prefabs/UI_Prefabs/PauseWindow"), GameObject.FindGameObjectWithTag("MainCanvas").transform);
                 return;
@@ -40,6 +44,7 @@ public class InputManager : MonoBehaviour
             if (CurrentShownGameObject != null)
             {
                 Destroy(CurrentShownGameObject);
+                CurrentShownGameObject = null;
             }
         }
 

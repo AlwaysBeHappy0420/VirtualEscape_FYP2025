@@ -11,10 +11,6 @@ public class WalkOutTrigger : TriggerEvent
     GameObject Player;
     GameObject WalkOutDestination;
 
-    KeyCode temp;
-    KeyCode temp1;
-    KeyCode temp2;
-
     private bool ConversationOnGoing = false;
     public override bool Condition()
     {
@@ -33,12 +29,6 @@ public class WalkOutTrigger : TriggerEvent
         finished = false;
         GameSceneManager.instance.GamePaused = true;
         Player = GameObject.FindGameObjectWithTag("Player");
-        temp = GameSaveData.instance.settingsSO.MovingLeft;
-        temp1 = GameSaveData.instance.settingsSO.MovingRight;
-        temp2 = GameSaveData.instance.settingsSO.Jumping;
-        GameSaveData.instance.settingsSO.MovingLeft = KeyCode.Keypad1;
-        GameSaveData.instance.settingsSO.MovingRight = KeyCode.Keypad1;
-        GameSaveData.instance.settingsSO.Jumping = KeyCode.Keypad1;
         Player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
         if(ConversationNeeded)
         {
@@ -70,17 +60,8 @@ public class WalkOutTrigger : TriggerEvent
         WalkOutDestination = GameObject.FindGameObjectWithTag("WalkOutDestination");
         Player.GetComponentInChildren<Animator>().SetBool("WalkIn", true);
         float distance = WalkOutDestination.transform.position.x - Player.transform.position.x;
-        GameSaveData.instance.settingsSO.MovingLeft = temp;
-        GameSaveData.instance.settingsSO.MovingRight = temp1;
-        GameSaveData.instance.settingsSO.Jumping = temp2;
         while (distance >= 0.1f)
         {
-            if(distance<= 2f)
-            {
-                GameSaveData.instance.settingsSO.MovingLeft = temp;
-                GameSaveData.instance.settingsSO.MovingRight = temp1;
-                GameSaveData.instance.settingsSO.Jumping = temp2;
-            }
             distance = WalkOutDestination.transform.position.x - Player.transform.position.x;
             Player.transform.position += new Vector3(3.0f * Time.deltaTime, 0, 0);
             yield return null;

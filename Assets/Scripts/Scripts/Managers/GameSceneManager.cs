@@ -163,7 +163,7 @@ public class GameSceneManager : MonoBehaviour
 
         PausedAction = true;
         GameObject corpse = Instantiate(CorpsePrefab);
-        corpse.GetComponent<Corpse>()._instantLock = (bool)o;
+        corpse.GetComponent<Corpse>()._instantLock = PlayerMovementScript.instance.Lock;
         corpse.SetActive(true);
         corpse.transform.position = PlayerMovementScript.instance.transform.position;
         yield return new WaitForEndOfFrame();

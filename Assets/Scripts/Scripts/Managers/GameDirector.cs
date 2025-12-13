@@ -11,7 +11,7 @@ public class GameDirector : MonoBehaviour
     private TriggerEvent triggerEvent;
     private bool triggerOnGoing = false;
 
-    Sequence currentSequence;
+    public Sequence currentSequence;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -84,6 +84,7 @@ public class GameDirector : MonoBehaviour
             
             yield return null;
         }
+        currentSequence = null;
         triggerEvent = null;
         triggerOnGoing = false;
     }

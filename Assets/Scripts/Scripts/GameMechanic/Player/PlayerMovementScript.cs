@@ -44,6 +44,7 @@ public class PlayerMovementScript : MonoBehaviour
         rb.linearDamping = 0.5f;
     }
 
+    public bool Lock = false;
     private void Start()
     {
         GravityScale = playerStatsReference.GravityScale;
@@ -80,7 +81,7 @@ public class PlayerMovementScript : MonoBehaviour
             }
             else if (IsDoingJump)
             {
-                SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_Jumping"));
+                //SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_Jumping"));
             }
         }
 
@@ -369,6 +370,7 @@ public class PlayerMovementScript : MonoBehaviour
     /// <param name="KIO">Killed in Obstacles, default is true because player wont die except obstacles </param>
     public void SetPlayerStatus(bool KIO, bool InstantLock = false)
     {
+        Lock = InstantLock;
         if (KIO)
         {
             SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_ManDie"));
