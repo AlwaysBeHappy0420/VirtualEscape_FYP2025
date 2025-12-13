@@ -31,6 +31,19 @@ public class LevelSelection : MonoBehaviour
             "Level2Stage3",
             "Level3Stage1",
             "Level3Stage2"};
+
+    string [] LevelNameText =
+    {
+        "Tutorial",
+        "Level 1-1 ",
+        "Level 1-2",
+        "Level 1-3",
+        "Level 2-1",
+        "Level 2-2",
+        "Level 2-3",
+        "Level 3-1",
+        "Level 3-2"
+    };
     void Start()
     {
         CloseButton.onClick.AddListener(()=> ClosePage());
@@ -52,7 +65,7 @@ public class LevelSelection : MonoBehaviour
         NextButton.gameObject.SetActive(false);
         else
         NextButton.gameObject.SetActive(true);
-        CurrentPageText.text = LevelText[currentPage];
+        CurrentPageText.text = LevelNameText[currentPage];
         
         LevelButton.image.sprite = LevelImages[currentPage];
         if(LevelText[currentPage] == "Tutorial") 
@@ -83,7 +96,7 @@ public class LevelSelection : MonoBehaviour
 
         }
 
-                CurrentPageText.text = LevelText[currentPage];
+        CurrentPageText.text = LevelNameText[currentPage];
         for(int i = 0;i<=GameSaveData.GameProgression;i++) //Level Counts
         {
             if(i == currentPage) LevelsPages[i].GetComponent<Image>().sprite = WhiteDot;
@@ -109,7 +122,7 @@ public class LevelSelection : MonoBehaviour
             PrevButton.gameObject.SetActive(false);
         }
 
-        CurrentPageText.text = LevelText[currentPage];
+        CurrentPageText.text = LevelNameText[currentPage];
         for(int i = 0;i<=GameSaveData.GameProgression;i++) //Level Counts
         {
             if(i == currentPage) LevelsPages[i].GetComponent<Image>().sprite = WhiteDot;
