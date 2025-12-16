@@ -44,6 +44,8 @@ PlayerSettings:
     duration: 4
   - logo: {fileID: -4439154910981479654, guid: 8918a19724d28074eb46a61110530942, type: 3}
     duration: 4
+  - logo: {fileID: -1002699823557183852, guid: 5824beacb119cd04faf0c3e72bf2a179, type: 3}
+    duration: 4
   m_VirtualRealitySplashScreen: {fileID: 0}
   m_HolographicTrackingLossScreen: {fileID: 0}
   defaultScreenWidth: 1920
@@ -300,7 +302,7 @@ PlayerSettings:
   - m_BuildTarget: 
     m_Icons:
     - serializedVersion: 2
-      m_Icon: {fileID: 2800000, guid: 61f9252ee13ba8c4ea237bc1a4c81712, type: 3}
+      m_Icon: {fileID: 2800000, guid: 19ffcf5502d230d40be00f2731142e04, type: 3}
       m_Width: 128
       m_Height: 128
       m_Kind: 0
