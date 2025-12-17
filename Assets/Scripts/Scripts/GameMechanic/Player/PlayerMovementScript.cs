@@ -373,7 +373,25 @@ public class PlayerMovementScript : MonoBehaviour
         Lock = InstantLock;
         if (KIO)
         {
-            SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_ManDie"));
+            int Rand = Random.Range(1,4);
+            switch(Rand)
+            {
+                case 1:
+                SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Finished_ManDie"));
+                break;
+
+                case 2:
+                SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Die1"));
+                break;
+
+                case 3:
+                SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Die2"));
+                break;
+
+                case 4:
+                SFXplayer.PlayOneShot(Resources.Load<AudioClip>("New/SoundEffects/Die3"));
+                break;
+            }
             GameEventsManager.TriggerEvent(GameSceneManager._playerDeadEventName, InstantLock);
         }
         //some mannual kill player events

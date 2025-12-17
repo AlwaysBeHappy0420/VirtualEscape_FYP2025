@@ -10,6 +10,7 @@ public class InputManager : MonoBehaviour
 
         if(Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Space)) KeyDownEventHappened = true;
         else KeyDownEventHappened = false;
+
         if(GameDirector.instance.currentSequence != null) 
         {
             Cursor.lockState = CursorLockMode.None;
