@@ -9,6 +9,6 @@ PhysicsMaterial2D:
   m_Name: Rough
   serializedVersion: 2
   friction: 0.7
-  bounciness: 1
+  bounciness: 0
   m_FrictionCombine: 0
   m_BounceCombine: 3

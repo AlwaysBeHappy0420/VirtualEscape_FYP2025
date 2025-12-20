@@ -22286,6 +22286,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 1094361488}
     m_Modifications:
     - target: {fileID: 909097104262288268, guid: f0e8719db1e15b84bbf895d6a3edb765, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 6200000, guid: 52e464306f46651418a8476f9ad35d0a, type: 2}
+    - target: {fileID: 909097104262288268, guid: f0e8719db1e15b84bbf895d6a3edb765, type: 3}
       propertyPath: m_CompositePaths.m_Paths.Array.size
       value: 7
       objectReference: {fileID: 0}
@@ -48301,6 +48305,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4978216090094570761, guid: f0e8719db1e15b84bbf895d6a3edb765, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 6200000, guid: 52e464306f46651418a8476f9ad35d0a, type: 2}
     - target: {fileID: 5999724467071267517, guid: f0e8719db1e15b84bbf895d6a3edb765, type: 3}
       propertyPath: m_Size.x
       value: 118
