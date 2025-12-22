@@ -13,8 +13,7 @@ public class LevelName : Sequence
     IEnumerator effect()
     {
         GameObject obj = Instantiate(Resources.Load<GameObject>("New/Prefabs/UI_Prefabs/LevelTextPanel"), GameObject.FindGameObjectWithTag("MainCanvas").transform);
-        yield return new WaitForSeconds(2.0f);
-        Destroy(obj);
+        yield return new WaitForSeconds(2.5f);
         finished = true;
     }
 
