@@ -56,5 +56,5 @@
         "temp/": true,
         "Temp/": true
     },
-    "dotnet.defaultSolution": "GoAgain_FYP2025.sln"
+    "dotnet.defaultSolution": "VirtualEscape_FYP2025.sln"
 }

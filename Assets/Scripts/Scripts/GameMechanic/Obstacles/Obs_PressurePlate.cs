@@ -64,6 +64,7 @@ public class Obs_PressurePlate : Obstacles
     IEnumerator ChangeCameraView()
     {
         GameSceneManager.instance.GamePaused = true;
+        GameSceneManager.instance.GameInstantStop = true;
         Camera.SetActive(true);
         once = true;
 
@@ -72,6 +73,7 @@ public class Obs_PressurePlate : Obstacles
         Camera.SetActive(false);
         yield return new WaitForSeconds(2.0f);
         GameSceneManager.instance.GamePaused = false;
+                GameSceneManager.instance.GameInstantStop = false;
         
     }
 

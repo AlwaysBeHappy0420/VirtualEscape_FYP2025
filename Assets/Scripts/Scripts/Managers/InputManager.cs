@@ -8,6 +8,7 @@ public class InputManager : MonoBehaviour
     void Update()
     {
 
+
         if(Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Space)) KeyDownEventHappened = true;
         else KeyDownEventHappened = false;
 
@@ -29,7 +30,7 @@ public class InputManager : MonoBehaviour
         }
 
         if (!GameSceneManager.instance.GameStarted) return;
-
+        if(GameSceneManager.instance.GameInstantStop) return;
 
         if (Input.GetKeyDown(KeyCode.Escape))
         {

@@ -15,6 +15,7 @@ public class GameSceneManager : MonoBehaviour
     [Header("Game Info")]
     public bool GameStarted = false;
     public bool GamePaused = false;
+    public bool GameInstantStop = false;
     public bool PausedAction = false;
 
     [Header("Camera Data")]
@@ -141,7 +142,11 @@ public class GameSceneManager : MonoBehaviour
     }
     private void Update()
     {
-        if (!GameStarted) return;
+        if (!GameStarted) 
+        {
+            Destroy(GameObject.FindGameObjectWithTag("BigBoss"));
+            return;
+        }
         if (GamePaused) return;
         PlayerMovementScript.instance.enabled = !PausedAction;
 
